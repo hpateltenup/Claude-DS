@@ -1,0 +1,1 @@
+(function (s) { 'use strict'; if (location.protocol === 'file:' && s.fileKey === '565e88bd-fced-4a80-b2bf-b92de4d3c911') s.fileData = ":root{--app-radius-sm:4px;--app-radius-md:8px;--app-radius-lg:12px;--app-radius-btn:6px;--app-qp-radius-avatar:10px;--app-wh-40:40px;--app-sidebar-width:72px;}\n"; })(document.currentScript);

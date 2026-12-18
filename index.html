@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="565e88bd-fced-4a80-b2bf-b92de4d3c911" data-libraries="react react-dom babel"></script>
+<meta charset="utf-8" />
+<title>QPAY POS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
+
+<!-- Tailwind Play CDN with custom theme -->
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/styles.css">
+<link rel="stylesheet" href="vendor/primeicons/primeicons.css">
+<style>
+.qp-toast{max-width:360px;margin-bottom:8px;border:1px solid transparent;border-radius:12px;box-shadow:var(--app-shadow-qp-lg);font-family:var(--app-font-sans);white-space:pre-line}
+.qp-toast__content{display:flex;align-items:center;padding:12px 16px;gap:12px}
+.qp-toast__icon{display:grid;place-items:center;height:24px;width:24px;flex-shrink:0;border-radius:9999px}
+.qp-toast__icon svg{width:14px;height:14px}
+.qp-toast__body{display:flex;flex:1 1 auto;gap:8px;line-height:24px;flex-direction:column}
+.qp-toast__summary{font-size:var(--app-qp-fontsize-13);letter-spacing:var(--app-tracking-qp-tight-4);font-weight:600}
+.qp-toast__detail{font-size:var(--app-qp-fontsize-13);letter-spacing:var(--app-tracking-qp-tight-4);font-weight:400;color:var(--p-surface-500)}
+.qp-toast__close{display:flex;align-items:center;justify-content:center;width:16px;height:16px;padding:0;border:0;background:transparent;color:currentColor;opacity:.6;cursor:pointer;transition:opacity .2s;flex-shrink:0}
+.qp-toast__close:hover{opacity:1}
+.qp-toast__close svg{width:16px;height:16px}
+.qp-toast--success{background:var(--p-sage-50);border-color:var(--p-sage-200);color:var(--p-sage-600)}
+.qp-toast__icon--success{background:var(--p-sage-500);color:#fff}
+.qp-toast--danger{background:var(--p-surface-0);border-color:color-mix(in srgb,var(--p-red-500) 30%,transparent);color:var(--app-qp-color-black)}
+.qp-toast__icon--danger{background:var(--p-red-500);color:#fff}
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: ['class', '[data-theme="dark"]'],
+    theme: {
+      extend: {
+        colors: {
+          // Brand
+          'qp-white':    '#FFFFFF',
+          'qp-black':    '#181812',
+          'qp-red':      'var(--qp-red)',
+          'qp-yellow':   '#FAAE42',
+          'qp-offwhite': '#F6F4F0',
+          'qp-orange':   '#E45526',
+          'qp-green':    '#529452',
+          'qp-sage':     '#168B6A',
+          'qp-moss':     '#0F3D35',
+          // Semantic
+          'bg':            'var(--bg)',
+          'surface':       'var(--surface)',
+          'surface-2':     'var(--surface-2)',
+          'border-soft':   'var(--border)',
+          'border-strong': 'var(--border-strong)',
+          'text-1':        'var(--text)',
+          'text-2':        'var(--text-2)',
+          'text-3':        'var(--text-3)',
+          'highlight':     'var(--highlight)',
+        },
+        fontFamily: {
+          sans: ['Geist', 'Inter', 'system-ui', 'sans-serif'],
+          mono: ['Geist Mono', 'JetBrains Mono', 'ui-monospace', 'monospace'],
+        },
+        boxShadow: {
+          'qp-sm': '0 1px 2px rgba(24,24,18,0.04), 0 1px 1px rgba(24,24,18,0.03)',
+          'qp-md': '0 4px 14px rgba(24,24,18,0.06), 0 1px 3px rgba(24,24,18,0.04)',
+          'qp-lg': '0 20px 50px rgba(24,24,18,0.14), 0 6px 16px rgba(24,24,18,0.08)',
+          'qp-stage': '0 40px 120px rgba(0,0,0,0.55), 0 10px 40px rgba(0,0,0,0.35)',
+          'qp-btn': '0 1px 0 rgba(0,0,0,0.08), 0 6px 14px -6px rgba(185,35,29,0.55)',
+        },
+        letterSpacing: {
+          'tight-1': '-0.005em',
+          'tight-2': '-0.02em',
+          'tight-3': '-0.04em',
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  /* Design tokens — light/dark themes */
+  :root {
+    --qp-red: #B9231D;
+    --bg: #F6F4F0;
+    --surface: #FFFFFF;
+    --surface-2: #FAF8F4;
+    --border: #E8E4DC;
+    --border-strong: #D6D0C4;
+    --text: #181812;
+    --text-2: #5A5A55;
+    --text-3: #8A8A82;
+    --highlight: rgba(250, 174, 66, 0.18);
+    /* SmartPay financing accent (QPAY sage/green) */
+    --sp-tint: #E7F1EC; --sp-tintB: #B9D9CC; --sp-deep: #0F3D35; --sp-title: #181812; --sp-muted: #5A5A55; --sp-basebg: #FFFFFF; --sp-basefg: #168B6A; --sp-baseborder: #B9D9CC;
+  }
+  [data-theme="dark"] {
+    --qp-red: #D94A43;
+    --bg: #0B0B08;
+    --surface: #151510;
+    --surface-2: #1D1D17;
+    --border: #2A2A22;
+    --border-strong: #3A3A30;
+    --text: #F6F4F0;
+    --text-2: #B5B3AB;
+    --text-3: #7D7B73;
+    --highlight: rgba(250, 174, 66, 0.14);
+    --sp-tint: rgba(22,139,106,0.13); --sp-tintB: rgba(22,139,106,0.32); --sp-deep: #7FCBB0; --sp-title: #F6F4F0; --sp-muted: #9c9a90; --sp-basebg: rgba(22,139,106,0.10); --sp-basefg: #7FCBB0; --sp-baseborder: rgba(22,139,106,0.38);
+  }
+  html, body { margin: 0; padding: 0; overflow: hidden; letter-spacing: -0.005em; }
+  body { font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif; background: #1a1a15; }
+  button { font: inherit; }
+  /* Override the user-agent blue focus ring on form controls — we use our own */
+  input:focus, textarea:focus, select:focus,
+  input:focus-visible, textarea:focus-visible, select:focus-visible,
+  button:focus, button:focus-visible { outline: none; }
+  /* Force native option-list rendering to match our light popups (prevents white-on-white hover text) */
+  select { color-scheme: light; }
+  [data-theme="dark"] select { color-scheme: dark; }
+  /* Hide native number spinners */
+  input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type=number] { -moz-appearance: textfield; }
+  /* Scrollbar */
+  .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+  .scroll-thin::-webkit-scrollbar-track { background: transparent; }
+  .scroll-thin { overflow-anchor: none; }
+  /* Animation */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .anim-in { animation: fadeIn .25s ease-out; }
+  @keyframes drawerSlide { from { transform: translateX(100%); } to { transform: none; } }
+  .anim-drawer { animation: drawerSlide .28s cubic-bezier(.2,.8,.2,1); }
+  @keyframes backdropFade { from { opacity: 0; } to { opacity: 1; } }
+  .anim-backdrop { animation: backdropFade .2s ease-out; }
+  @keyframes qSpin { to { transform: rotate(360deg); } }
+  .q-spin { animation: qSpin .9s linear infinite; }
+  /* Step indicator separator bar */
+  .step-bar { width: 14px; height: 1px; background: var(--border); flex-shrink: 0; }
+  /* Cart group accordion — smooth height reveal + staggered row cascade */
+  .acc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s cubic-bezier(.32,.72,0,1); }
+  .acc[data-open="true"] { grid-template-rows: 1fr; }
+  .acc-clip { overflow: hidden; }
+  .acc-row { opacity: 0; transform: translateY(-5px); transition: opacity .22s ease, transform .26s cubic-bezier(.32,.72,0,1); }
+  .acc[data-open="true"] .acc-row { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .acc { transition: none; }
+    .acc-row { transition: none; transform: none; opacity: 1; }
+  }
+
+  /* Dark-mode accent corrections — brand hues lifted for legibility on dark surfaces */
+  [data-theme="dark"] .text-qp-sage{color:#6FC7A6}
+  [data-theme="dark"] .text-qp-sage\/80{color:rgba(111,199,166,.8)}
+  [data-theme="dark"] .text-qp-moss{color:#8FD8BC}
+  [data-theme="dark"] .bg-qp-moss{background-color:#17453C}
+  [data-theme="dark"] .text-qp-red{color:#E8635C}
+  [data-theme="dark"] .text-qp-green{color:#84C384}
+  [data-theme="dark"] .text-qp-orange{color:#F2865C}
+  [data-theme="dark"] .text-\[\#8A6A00\]{color:#E9B85C}
+  [data-theme="dark"] [style*="8A6A00"]{color:#E9B85C!important}
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/_ds_bundle.js"></script>
+<script src="image-slot.js"></script>
+</head>
+<body>
+  <div class="fixed inset-0 grid place-items-center overflow-hidden" style="background: radial-gradient(ellipse at center, #222 0%, #0b0b08 100%);">
+    <div id="stage" class="relative origin-center overflow-hidden rounded-[22px] shadow-qp-stage" style="width:1280px; height:800px; background: var(--bg); color: var(--text); transform: translateZ(0);">
+      <div id="root" class="w-full h-full"></div>
+<div id="__tw-warmup" style="display:none" aria-hidden="true" class="px-6 pt-5 pb-4 mt-1 break-words place-items-center py-5 mt-0 mb-4 mb-1.5 ml-0.5 sr-only px-3 placeholder:text-text-3 outline-none focus-visible:ring-[rgba(185,35,29,0.25)] disabled:bg-surface-2 disabled:text-text-2 pr-8 py-2.5 resize-y mt-1.5 py-4 px-5 active:translate-y-px anim-drawer flex flex-col gap-5 items-end gap-4 flex-wrap min-w-0 flex-1 text-[22px] sm:text-[26px] font-bold tracking-tight-3 text-text-1 m-0 leading-tight text-[13px] text-text-2 items-center gap-2.5 w-4 h-4 inline-flex gap-2 h-11 rounded-xl border border-border-soft bg-surface hover:bg-surface-2 hover:border-border transition-colors focus-visible:ring-2 focus-visible:ring-qp-red text-[12.5px] font-semibold gap-1.5 justify-center min-w-[20px] h-5 rounded-full text-[10px] font-mono bg-qp-red text-white bg-surface-2 text-text-3 gap-1 p-1 w-full sm:w-fit overflow-x-auto scroll-thin rounded-lg whitespace-nowrap transition-all shadow-qp-sm hover:text-text-1 justify-between gap-3 p-3.5 text-[10.5px] uppercase tracking-wider text-[11.5px] font-extrabold leading-none w-9 h-9 grid flex-shrink-0 w-[18px] h-[18px] items-start text-[12px] tracking-wide leading-snug text-right rounded-md overflow-hidden group w-7 h-7 text-[14px] hover:bg-surface disabled:opacity-35 disabled:hover:bg-transparent min-w-[30px] text-center w-8 h-8 hover:text-qp-red hover:border-qp-red bg-text-1 text-bg bg-qp-sage text-bg/60 hover:text-bg border-qp-red/30 bg-qp-yellow text-[#3A2C00] pointer-events-auto shadow-qp-lg max-w-[360px] w-6 h-6 w-3.5 h-3.5 rounded fixed z-[95] absolute top-0 right-0 h-full border-l border-b text-[16px] overflow-y-auto border-t block h-3 bg-border-soft w-[22px] h-[22px] w-12 h-12 opacity-50 text-qp-red max-w-[46ch] hover:border-border-strong text-left text-[9px] opacity-100 opacity-30 focus:border-qp-red w-11 disabled:cursor-not-allowed min-w-[56px] tracking-[0.08em] text-[11px] appearance-none bg-no-repeat p-3 relative disabled:opacity-40 bg-border-strong top-0.5 w-5 bg-white shadow left-[22px] left-0.5 cursor-pointer bg-qp-sage/12 text-qp-sage border-qp-sage/30 bg-qp-yellow/15 text-[#8A6A00] border-qp-yellow/40 bg-qp-moss/10 text-qp-moss border-qp-moss/25 text-[9.5px] hover:bg-qp-sage/10 hover:border-qp-sage/40 hover:bg-qp-yellow/15 hover:border-qp-yellow/50 cursor-not-allowed min-w-[24px] h-[20px] justify-end rounded-2xl min-w-[200px] left-3 top-1/2 pointer-events-none border-qp-red hover:brightness-110 min-w-[180px] hidden md:block last:border-b-0 md:hidden p-4 h-[104px] text-[13.5px] items-baseline grid-cols-2 gap-x-3 gap-y-1 h-auto grid-cols-1 md:grid-cols-2 text-[15px] tracking-tight-2 p-0 p-5 shadow-qp-btn hover:brightness-95 disabled:bg-border-strong disabled:text-text-3 disabled:shadow-none border-qp-yellow/45 bg-qp-yellow/12 max-w-[220px] focus-visible:ring-offset-2 max-h-[220px] hover:bg-qp-red/10 disabled:opacity-30 w-14 bg-transparent border-0 focus:outline-none w-10 h-10 h-[52px] bg-qp-sage/10 text-[20px] sm:inline border-2 border-dashed border-border-strong max-w-[340px] bg-qp-sage/[0.05] w-16 h-16 max-h-[180px] h-2 min-h-0 grid-cols-3 w-3 bg-qp-black opacity-75 h-[116px] grid-cols-4 min-[560px]:grid-cols-2 min-[560px]:col-span-2 h-[68px] font-normal tracking-normal bottom-4 left-4 md:left-[88px] z-[120] text-qp-yellow hover:brightness-125 blocked h-14 z-30 left-0 p-2 w-2/3 animate-pulse h-2.5 w-1/3 max-h-[420px] max-h-[240px] opacity-45 text-[17px] h-[220px] h-[150px] bg-black/40 z-40 z-50 left-1/2 w-[92%] sm:w-[560px] max-h-[88%] min-h-[380px] sm:w-[460px] w-[94%] max-w-[920px] min-h-[480px] grid-cols-[1fr_360px] p-7 border-r bg-surface-2/40 text-[26px] bottom-0 max-h-[78%] rounded-t-3xl h-1.5 max-w-[420px] text-[18px] px-4 !h-11 ml-auto mr-1.5 top-5 right-5 z-[100] max-w-[calc(100vw-2.5rem)] py-3 ml-2 inset-0 py-3.5 py-14 mx-auto mb-3.5 bg-[rgba(185,35,29,0.10)] mb-3 mb-0 mt-4 tabular-nums px-2 px-1 rotate-180 mt-0.5 px-1.5 py-0.5 pr-1 -translate-y-1/2 py-2 pl-4 pr-3 mt-2.5 break-all mt-3 w-[320px] max-w-full py-6 max-h-[280px] truncate px-3.5 pt-3 mb-2 list-none !px-6 self-start border-[rgba(185,35,29,0.38)] bg-[rgba(185,35,29,0.08)] mt-2 pr-4 !px-3 py-10 py-1 py-8 mt-6 normal-case px-2.5 w-[318px] max-w-[calc(100vw-2rem)] max-h-[min(78vh,660px)] mb-1 pb-2.5 pt-0 list-disc space-y-1.5"></div>
+    </div>
+  </div>
+
+  <script type="text/babel" src="icons.jsx"></script>
+  <script type="text/babel" src="data.jsx"></script>
+  <script type="text/babel" src="inventory-store.jsx"></script>
+  <script type="text/babel" src="ui.jsx"></script>
+  <script type="text/babel" src="inventory-add-modal.jsx"></script>
+  <script type="text/babel" src="inventory-add-options.jsx"></script>
+  <script type="text/babel" src="smartpay-cart-drawer.jsx"></script>
+  <script type="text/babel" src="shell.jsx"></script>
+  <script type="text/babel" src="home.jsx"></script>
+  <script type="text/babel" src="carrierhub.jsx"></script>
+  <script type="text/babel" src="refill.jsx"></script>
+  <script type="text/babel" src="accountlookup.jsx"></script>
+  <script type="text/babel" src="servicepay.jsx"></script>
+  <script type="text/babel" src="smartpay-2.jsx"></script>
+  <script type="text/babel" src="smartpay-activation.jsx"></script>
+  <script type="text/babel" src="activation.jsx"></script>
+  <script type="text/babel" src="cricket-accountlookup.jsx"></script>
+  <script type="text/babel" src="cricket-activation.jsx"></script>
+  <script type="text/babel" src="cricket-quickpay.jsx"></script>
+  <script type="text/babel" src="ultra-quickpay-data.jsx"></script>
+  <script type="text/babel" src="ultra-quickpay-parts.jsx"></script>
+  <script type="text/babel" src="ultra-quickpay.jsx"></script>
+  <script type="text/babel" src="sp-data.jsx"></script>
+  <script type="text/babel" src="sp-parts.jsx"></script>
+  <script type="text/babel" src="sp-flow.jsx"></script>
+  <script type="text/babel" src="gm-data.jsx"></script>
+  <script type="text/babel" src="gm-parts.jsx"></script>
+  <script type="text/babel" src="gm-addons-block.jsx"></script>
+<script type="text/babel" src="gm-flow.jsx"></script>
+  <script type="text/babel" src="ga-data.jsx"></script>
+  <script type="text/babel" src="ga-parts.jsx"></script>
+  <script type="text/babel" src="ga-flow.jsx"></script>
+  <script type="text/babel" src="tf-data.jsx"></script>
+  <script type="text/babel" src="tf-parts.jsx"></script>
+  <script type="text/babel" src="tf-flow.jsx"></script>
+  <script type="text/babel" src="genmobile-shared.jsx"></script>
+  <script type="text/babel" src="simple-shared.jsx"></script>
+  <script type="text/babel" src="simple-steps-a.jsx"></script>
+  <script type="text/babel" src="simple-steps-b.jsx"></script>
+  <script type="text/babel" src="simple-activation.jsx"></script>
+  <script type="text/babel" src="simple-services.jsx"></script>
+  <script type="text/babel" src="simple-services-b.jsx"></script>
+  <script type="text/babel" src="simple-quickpay.jsx"></script>
+  <script type="text/babel" src="sm-ref-parts.jsx"></script>
+  <script type="text/babel" src="tu-brands.jsx"></script>
+  <script type="text/babel" src="tu-data.jsx"></script>
+  <script type="text/babel" src="tu-parts.jsx"></script>
+  <script type="text/babel" src="tu-flow.jsx"></script>
+  <script type="text/babel" src="bulk-activation-redesign-c.jsx"></script>
+  <script type="text/babel" src="billpay.jsx"></script>
+  <script type="text/babel" src="spifd-inv-data.jsx"></script>
+  <script type="text/babel" src="spifd-inv-core.jsx"></script>
+  <script type="text/babel" src="spifd-inv-list.jsx"></script>
+  <script type="text/babel" src="spifd-inv-import.jsx"></script>
+  <script type="text/babel" src="spifd-inv-skus.jsx"></script>
+  <script type="text/babel" src="spifd-inv-tweaks.jsx"></script>
+  <script type="text/babel" src="spifd-inv-app.jsx"></script>
+  <script type="text/babel" src="pending-orders.jsx"></script>
+  <script type="text/babel" src="invoices.jsx"></script>
+  <script type="text/babel" src="invoice-detail.jsx"></script>
+  <script type="text/babel" src="transactions.jsx"></script>
+  <script type="text/babel" src="user-preference.jsx"></script>
+  <script type="text/babel" src="user-preference-advanced.jsx"></script>
+  <script src="resale-forms.js"></script>
+  <script type="text/babel" src="add-store-data.jsx"></script>
+  <script type="text/babel" src="add-store-docs.jsx"></script>
+  <script type="text/babel" src="add-store-review.jsx"></script>
+  <script type="text/babel" src="add-store-flow.jsx"></script>
+  <script type="text/babel" src="user-preference-c.jsx"></script>
+  <script type="text/babel" src="payment.jsx"></script>
+  <script type="text/babel" src="tweaks.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>

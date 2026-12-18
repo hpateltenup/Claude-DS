@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><script src="./_runtime/open-from-disk.js" data-key="565e88bd-fced-4a80-b2bf-b92de4d3c911" data-libraries="react react-dom babel"></script>
+<meta charset="utf-8" />
+<title>QPAY · Add Inventory — Options</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: ['class', '[data-theme="dark"]'],
+    theme: { extend: {
+      colors: {
+        'qp-white': '#FFFFFF', 'qp-black': '#181812', 'qp-red': 'var(--qp-red)',
+        'qp-yellow': '#FAAE42', 'qp-offwhite': '#F6F4F0', 'qp-orange': '#E45526',
+        'qp-green': '#529452', 'qp-sage': '#168B6A', 'qp-moss': '#0F3D35',
+        'bg': 'var(--bg)', 'surface': 'var(--surface)', 'surface-2': 'var(--surface-2)',
+        'border-soft': 'var(--border)', 'border-strong': 'var(--border-strong)',
+        'text-1': 'var(--text)', 'text-2': 'var(--text-2)', 'text-3': 'var(--text-3)',
+        'highlight': 'var(--highlight)',
+      },
+      fontFamily: { sans: ['Geist', 'system-ui', 'sans-serif'], mono: ['Geist Mono', 'ui-monospace', 'monospace'] },
+      boxShadow: {
+        'qp-sm': '0 1px 2px rgba(24,24,18,0.04), 0 1px 1px rgba(24,24,18,0.03)',
+        'qp-md': '0 4px 14px rgba(24,24,18,0.06), 0 1px 3px rgba(24,24,18,0.04)',
+        'qp-lg': '0 20px 50px rgba(24,24,18,0.14), 0 6px 16px rgba(24,24,18,0.08)',
+        'qp-btn': '0 1px 0 rgba(0,0,0,0.08), 0 6px 14px -6px rgba(185,35,29,0.55)',
+      },
+      letterSpacing: { 'tight-1': '-0.005em', 'tight-2': '-0.02em', 'tight-3': '-0.04em' },
+    }},
+  };
+</script>
+<style>
+  :root { --qp-red:#B9231D; --bg:#F6F4F0; --surface:#FFFFFF; --surface-2:#FAF8F4; --border:#E8E4DC; --border-strong:#D6D0C4; --text:#181812; --text-2:#5A5A55; --text-3:#8A8A82; --highlight:rgba(250,174,66,0.18); }
+  [data-theme="dark"] { --qp-red:#D94A43; --bg:#0B0B08; --surface:#151510; --surface-2:#1D1D17; --border:#2A2A22; --border-strong:#3A3A30; --text:#F6F4F0; --text-2:#B5B3AB; --text-3:#7D7B73; --highlight:rgba(250,174,66,0.14); }
+  [data-theme="dark"] .text-qp-sage{color:#6FC7A6}
+  [data-theme="dark"] .text-qp-moss{color:#8FD8BC}
+  [data-theme="dark"] .bg-qp-moss{background-color:#17453C}
+  [data-theme="dark"] .text-qp-red{color:#E8635C}
+  [data-theme="dark"] .text-qp-green{color:#84C384}
+  [data-theme="dark"] .text-qp-orange{color:#F2865C}
+  html,body{margin:0;padding:0;letter-spacing:-0.005em}
+  body{font-family:'Geist','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  button{font:inherit}
+  input:focus,textarea:focus,select:focus,button:focus{outline:none}
+  .scroll-thin::-webkit-scrollbar{width:8px;height:8px}
+  .scroll-thin::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:8px}
+  .scroll-thin::-webkit-scrollbar-track{background:transparent}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .anim-in{animation:fadeIn .2s ease-out}
+  @keyframes drawerIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+  .anim-drawer{animation:drawerIn .28s cubic-bezier(0.22,1,0.36,1)}
+  @keyframes sheetIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  .anim-sheet{animation:sheetIn .3s cubic-bezier(0.22,1,0.36,1)}
+  .frame{position:relative;overflow:hidden;background:var(--bg);border:1px solid var(--border);border-radius:20px;box-shadow:var(--tw-shadow, 0 4px 14px rgba(24,24,18,0.06))}
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#B9231D"/><text x="30" y="115" font-family="sans-serif" font-size="72" fill="#fff">+</text></svg></template>
+
+  <div style="position:fixed;top:18px;left:18px;z-index:1000;display:flex;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:6px;box-shadow:0 4px 14px rgba(0,0,0,0.12)">
+    <button id="theme-light" style="height:34px;padding:0 14px;border-radius:8px;font-size:12px;font-weight:700;font-family:Geist,sans-serif;border:none;cursor:pointer;background:var(--qp-black);color:#fff">Light</button>
+    <button id="theme-dark" style="height:34px;padding:0 14px;border-radius:8px;font-size:12px;font-weight:700;font-family:Geist,sans-serif;border:1px solid var(--border);cursor:pointer;background:transparent;color:var(--text)">Dark</button>
+  </div>
+  <script>
+    document.getElementById('theme-light').onclick = () => document.documentElement.setAttribute('data-theme','light');
+    document.getElementById('theme-dark').onclick = () => document.documentElement.setAttribute('data-theme','dark');
+  </script>
+
+  <div id="root-b" class="frame" style="position:absolute;left:0px;top:60px;width:834px;height:800px"></div>
+  <div id="label-b" style="position:absolute;left:0px;top:20px;width:834px;white-space:nowrap;font-family:Geist,sans-serif;font-size:14px;font-weight:700;color:#8A8A82">Add Inventory — right drawer</div>
+
+  <script type="text/babel" src="icons.jsx"></script>
+  <script type="text/babel" src="ui.jsx"></script>
+  <script type="text/babel" src="inventory-add-modal.jsx"></script>
+  <script type="text/babel" src="inventory-add-options.jsx"></script>
+
+  <script type="text/babel" data-presets="env,react">
+    function MockChrome({ title }) {
+      return (
+        <div className="absolute inset-0 flex flex-col">
+          <div className="h-14 flex items-center justify-between px-6 border-b border-border-soft bg-surface flex-shrink-0">
+            <div className="text-[14px] font-bold text-text-1">{title}</div>
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-surface-2 border border-border-soft" />
+              <div className="w-8 h-8 rounded-full bg-qp-red/20" />
+            </div>
+          </div>
+          <div className="flex-1 grid grid-cols-3 gap-4 p-6 overflow-hidden">
+            {[0,1,2].map(i => <div key={i} className="rounded-2xl border border-border-soft bg-surface" />)}
+          </div>
+        </div>
+      );
+    }
+
+    function Harness({ id, title, Comp }) {
+      const [open, setOpen] = React.useState(true);
+      const [cart, setCart] = React.useState([]);
+      return (
+        <>
+          <MockChrome title={title} />
+          {!open && (
+            <button onClick={() => setOpen(true)}
+              className="absolute bottom-6 right-6 h-12 px-5 rounded-xl bg-qp-red text-white text-[13px] font-bold shadow-qp-btn hover:brightness-95 transition-all">
+              + Add Inventory
+            </button>
+          )}
+          {open && <Comp items={undefined} onClose={() => setOpen(false)} onAdd={(it) => setCart(c => [...c, it])} />}
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root-b')).render(<Harness title="POS · Home" Comp={AddInventoryDrawer} />);
+  </script>
+</body>
+</html>

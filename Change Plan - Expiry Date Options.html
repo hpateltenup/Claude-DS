@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><script src="./_runtime/open-from-disk.js" data-key="565e88bd-fced-4a80-b2bf-b92de4d3c911"></script>
+<meta charset="utf-8" />
+<title>QPAY · Change Plan — Expiry Date Options</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --qp-red: #B9231D; --qp-yellow: #FAAE42; --qp-sage: #168B6A;
+    --bg: #F6F4F0; --surface: #FFFFFF; --surface-2: #FAF8F4;
+    --border: #E8E4DC; --border-strong: #D6D0C4;
+    --text: #181812; --text-2: #5A5A55; --text-3: #8A8A82;
+    --highlight: rgba(250,174,66,0.18);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Geist','Inter',system-ui,sans-serif; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; color: var(--text); }
+  .mono { font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  .frame { position: absolute; background: var(--surface); border-radius: 18px; border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(24,24,18,0.06); padding: 28px; }
+  .flabel { position: absolute; top: -32px; left: 2px; font-size: 14px; font-weight: 700; letter-spacing: -0.02em; color: #4b4b46; }
+  .fnote { position: absolute; top: -32px; right: 2px; font-size: 12px; color: #7a7a72; max-width: 360px; text-align: right; }
+
+  /* ── card ── */
+  .pair { display: grid; grid-template-columns: 300px 40px 300px; align-items: stretch; gap: 0 14px; }
+  .col-label { grid-row: 1; align-self: end; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); padding-bottom: 8px; }
+  .col-label.cur { grid-column: 1; text-align: center; }
+  .col-label.new { grid-column: 3; text-align: center; color: var(--qp-red); }
+  .arrow { grid-row: 2; align-self: center; justify-self: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); display: grid; place-items: center; color: var(--text-2); }
+  .arrow svg { width: 16px; height: 16px; }
+
+  .card { grid-row: 2; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); overflow: hidden; display: flex; flex-direction: column; }
+  .card.sel { border-color: var(--qp-red); box-shadow: 0 4px 14px rgba(24,24,18,0.06); outline: 1px solid rgba(185,35,29,0.40); }
+  .chead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+  .card.sel .chead { background: var(--highlight); border-bottom-color: rgba(185,35,29,0.30); }
+  .cname { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; }
+  .cprice { display: flex; align-items: baseline; gap: 2px; }
+  .cprice .d { font-size: 11px; font-weight: 700; color: var(--text-2); }
+  .cprice .v { font-size: 22px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .cprice .u { font-size: 10px; font-weight: 600; color: var(--text-3); margin-left: 2px; }
+  .cbody { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+  .curline { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; color: var(--qp-sage); font-size: 11px; font-weight: 600; }
+  .curline svg { width: 14px; height: 14px; }
+  .feat { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--text); line-height: 1.35; }
+  .feat .ck { width: 16px; height: 16px; border-radius: 50%; background: rgba(22,139,106,0.14); color: var(--qp-sage); display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+  .feat .ck svg { width: 9px; height: 9px; }
+  .feats { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .more { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-size: 12px; }
+  .more .dots { width: 16px; height: 16px; border-radius: 50%; background: rgba(22,139,106,0.14); color: var(--qp-sage); display: grid; place-items: center; }
+  .more .dots svg { width: 10px; height: 10px; }
+  .cstats { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .stat .sl { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-3); }
+  .stat .sv { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
+
+  /* expiry treatments */
+  .exp-meta { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-2); }
+  .exp-meta svg { width: 13px; height: 13px; color: var(--text-3); }
+  .exp-meta b { font-weight: 700; color: var(--text); }
+
+  .exp-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 999px; }
+  .exp-pill svg { width: 12px; height: 12px; }
+  .exp-pill.warn { color: #8A5A00; background: rgba(250,174,66,0.20); }
+  .exp-pill.ok { color: var(--qp-sage); background: rgba(22,139,106,0.12); }
+  .exp-pill.neu { color: var(--text-2); background: var(--surface-2); border: 1px solid var(--border); }
+
+  .exp-strip { display: flex; align-items: center; gap: 8px; padding: 10px 16px; font-size: 11.5px; font-weight: 600; border-top: 1px solid var(--border); }
+  .exp-strip svg { width: 14px; height: 14px; }
+  .exp-strip.warn { color: #8A5A00; background: rgba(250,174,66,0.14); border-top-color: rgba(250,174,66,0.30); }
+  .exp-strip.neu { color: var(--text-2); background: var(--surface-2); }
+  .exp-strip .r { margin-left: auto; }
+  .exp-strip .r b { color: var(--text); }
+
+  .ribbon { position: absolute; top: 10px; right: 10px; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; padding: 3px 8px; border-radius: 999px; }
+  .ribbon.warn { color: #8A5A00; background: rgba(250,174,66,0.22); }
+
+  /* ── above/below the pair ── */
+  .stack { display: flex; flex-direction: column; }
+  .stack.rev { flex-direction: column-reverse; }
+
+  /* E: per-column chip row */
+  .chiprow { display: grid; grid-template-columns: 300px 40px 300px; gap: 0 14px; }
+  .chiprow > div { display: flex; justify-content: center; }
+  .datechip { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); }
+  .datechip svg { width: 12px; height: 12px; color: var(--text-3); }
+  .datechip b { color: var(--text); font-weight: 700; }
+  .datechip.warn { background: rgba(250,174,66,0.14); border-color: rgba(250,174,66,0.35); color: #8A5A00; } .datechip.warn svg { color: #8A5A00; }
+  .datechip.red { border-color: rgba(185,35,29,0.30); }
+  .datechip.solid { background: rgba(250,174,66,0.20); border-color: transparent; }
+  .datechip .dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+
+  /* labels-only + cards-only grids for above-the-card placements */
+  .labelrow, .cardsrow { display: grid; grid-template-columns: 300px 40px 300px; gap: 0 14px; align-items: center; }
+  .cardsrow .card { grid-row: 1; }
+  .cardsrow .arrow { grid-row: 1; }
+  .lbl { text-align: center; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); }
+  .lbl.new { color: var(--qp-red); }
+  .txtdate { text-align: center; font-size: 11px; font-weight: 600; color: var(--text-2); }
+  .txtdate b { color: var(--text); font-weight: 700; }
+  .txtdate.warn { color: #8A5A00; }
+
+  /* F: full-width summary banner */
+  .banner { display: flex; align-items: center; gap: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); padding: 12px 16px; }
+  .banner .bicon { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); color: var(--text-2); flex-shrink: 0; }
+  .banner .bicon svg { width: 16px; height: 16px; }
+  .banner .seg { font-size: 12px; color: var(--text-2); }
+  .banner .seg b { color: var(--text); font-weight: 700; }
+  .banner .seg .k { display: block; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-3); margin-bottom: 2px; }
+  .banner .div { width: 1px; align-self: stretch; background: var(--border); }
+  .banner .warnv b { color: #8A5A00; }
+
+  /* above/below captions (outside the card) */
+  .cap { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--text-2); }
+  .cap svg { width: 13px; height: 13px; color: var(--text-3); }
+  .cap b { color: var(--text); font-weight: 700; }
+  .cap.warn { color: #8A5A00; } .cap.warn svg { color: #8A5A00; }
+  .cap-above { grid-row: 1; align-self: end; justify-self: center; padding-bottom: 8px; }
+  .cap-above.cur { grid-column: 1; } .cap-above.new { grid-column: 3; }
+  .cap-below { grid-row: 3; justify-self: center; padding-top: 12px; }
+  .cap-below.cur { grid-column: 1; } .cap-below.new { grid-column: 3; }
+  .stack-label { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .stack-label .cap { margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ OPTION A — meta line under header ═══════════════ -->
+<div class="frame" style="left:60px; top:60px; width:720px;">
+  <span class="flabel">Option A — meta line under the header</span>
+  <span class="fnote">Quiet muted line right below the plan name/price. Least visual noise.</span>
+  <div class="pair">
+    <div class="col-label cur">CURRENT PLAN</div><div></div><div class="col-label new">NEW PLAN</div>
+    <!-- current -->
+    <div class="card">
+      <div class="chead"><span class="cname">Unlimited Plus</span><span class="cprice"><span class="d">$</span><span class="v">40</span><span class="u">/mo</span></span></div>
+      <div style="padding:8px 16px;border-bottom:1px solid var(--border);"><span class="exp-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Expires <b>Jul 28, 2026</b></span></div>
+      <div class="cbody">
+        <div class="curline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>This line's current plan</div>
+        <div class="feats">
+          <div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>25 GB high-speed data</div>
+          <div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>10 GB mobile hotspot</div>
+          <div class="more"><span class="dots"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>More...</div>
+        </div>
+        <div class="cstats"><div class="stat"><div class="sl">Talk</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Text</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Data</div><div class="sv">25 GB</div></div></div>
+      </div>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <!-- new -->
+    <div class="card sel">
+      <div class="chead"><span class="cname">Unlimited Premium</span><span class="cprice"><span class="d">$</span><span class="v">65</span><span class="u">/mo</span></span></div>
+      <div style="padding:8px 16px;border-bottom:1px solid rgba(185,35,29,0.20);"><span class="exp-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Renews <b>Aug 12, 2026</b></span></div>
+      <div class="cbody">
+        <div class="feats" style="margin-top:0;">
+          <div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>Truly unlimited high-speed data</div>
+          <div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>30 GB mobile hotspot</div>
+          <div class="more"><span class="dots"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>More...</div>
+        </div>
+        <div class="cstats"><div class="stat"><div class="sl">Talk</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Text</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Data</div><div class="sv">Unltd</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ OPTION B — status pill in body ═══════════════ -->
+<div class="frame" style="left:840px; top:60px; width:720px;">
+  <span class="flabel">Option B — status pill (with urgency color)</span>
+  <span class="fnote">Amber pill shows time-to-expiry; sits with the "current plan" line. Draws attention when expiring soon.</span>
+  <div class="pair">
+    <div class="col-label cur">CURRENT PLAN</div><div></div><div class="col-label new">NEW PLAN</div>
+    <div class="card">
+      <div class="chead"><span class="cname">Unlimited Plus</span><span class="cprice"><span class="d">$</span><span class="v">40</span><span class="u">/mo</span></span></div>
+      <div class="cbody">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+          <span class="exp-pill ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Current plan</span>
+          <span class="exp-pill warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Expires in 15 days</span>
+        </div>
+        <div class="feats">
+          <div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>25 GB high-speed data</div>
+          <div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>10 GB mobile hotspot</div>
+          <div class="more"><span class="dots"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>More...</div>
+        </div>
+        <div class="cstats"><div class="stat"><div class="sl">Talk</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Text</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Data</div><div class="sv">25 GB</div></div></div>
+      </div>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="card sel">
+      <div class="chead"><span class="cname">Unlimited Premium</span><span class="cprice"><span class="d">$</span><span class="v">65</span><span class="u">/mo</span></span></div>
+      <div class="cbody">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+          <span class="exp-pill neu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Renews Aug 12, 2026</span>
+        </div>
+        <div class="feats">
+          <div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>Truly unlimited high-speed data</div>
+          <div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>30 GB mobile hotspot</div>
+          <div class="more"><span class="dots"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>More...</div>
+        </div>
+        <div class="cstats"><div class="stat"><div class="sl">Talk</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Text</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Data</div><div class="sv">Unltd</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ OPTION C — date chips below each card ═══ -->
+<div class="frame" style="left:60px; top:560px; width:720px;">
+  <span class="flabel">Option C — date chip below each card</span>
+  <span class="fnote">A pill sits under each card, aligned to its column. Card body stays clean.</span>
+  <div class="pair">
+    <div class="col-label cur">CURRENT PLAN</div><div></div><div class="col-label new">NEW PLAN</div>
+    <div class="card">
+      <div class="chead"><span class="cname">Unlimited Plus</span><span class="cprice"><span class="d">$</span><span class="v">40</span><span class="u">/mo</span></span></div>
+      <div class="cbody">
+        <div class="curline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>This line's current plan</div>
+        <div class="feats">
+          <div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>25 GB high-speed data</div>
+          <div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>10 GB mobile hotspot</div>
+          <div class="more"><span class="dots"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>More...</div>
+        </div>
+        <div class="cstats"><div class="stat"><div class="sl">Talk</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Text</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Data</div><div class="sv">25 GB</div></div></div>
+      </div>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="card sel">
+      <div class="chead"><span class="cname">Unlimited Premium</span><span class="cprice"><span class="d">$</span><span class="v">65</span><span class="u">/mo</span></span></div>
+      <div class="cbody">
+        <div class="feats" style="margin-top:0;">
+          <div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>Truly unlimited high-speed data</div>
+          <div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>30 GB mobile hotspot</div>
+          <div class="more"><span class="dots"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>More...</div>
+        </div>
+        <div class="cstats"><div class="stat"><div class="sl">Talk</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Text</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Data</div><div class="sv">Unltd</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="chiprow" style="margin-top:12px;">
+    <div><span class="datechip warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Expires <b>Jul 28, 2026</b></span></div>
+    <div></div>
+    <div><span class="datechip red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Renews <b>Aug 12, 2026</b></span></div>
+  </div>
+</div>
+
+<!-- ═══ OPTION D — date chip above each card (under the label) ═══ -->
+<div class="frame" style="left:60px; top:1080px; width:720px;">
+  <span class="flabel">Option D — chip above the card, under the label</span>
+  <span class="fnote">Bordered pill between the plan label and the card top.</span>
+  <div class="labelrow" style="margin-bottom:6px;"><div class="lbl">CURRENT PLAN</div><div></div><div class="lbl new">NEW PLAN</div></div>
+  <div class="chiprow" style="margin-bottom:10px;">
+    <div><span class="datechip warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Expires <b>Jul 28, 2026</b></span></div>
+    <div></div>
+    <div><span class="datechip red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Renews <b>Aug 12, 2026</b></span></div>
+  </div>
+  <div class="cardsrow">
+    <div class="card">
+      <div class="chead"><span class="cname">Unlimited Plus</span><span class="cprice"><span class="d">$</span><span class="v">40</span><span class="u">/mo</span></span></div>
+      <div class="cbody">
+        <div class="curline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>This line's current plan</div>
+        <div class="feats"><div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>25 GB high-speed data</div><div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>10 GB mobile hotspot</div><div class="more"><span class="dots"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>More...</div></div>
+        <div class="cstats"><div class="stat"><div class="sl">Talk</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Text</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Data</div><div class="sv">25 GB</div></div></div>
+      </div>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="card sel">
+      <div class="chead"><span class="cname">Unlimited Premium</span><span class="cprice"><span class="d">$</span><span class="v">65</span><span class="u">/mo</span></span></div>
+      <div class="cbody"><div class="feats" style="margin-top:0;"><div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>Truly unlimited high-speed data</div><div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>30 GB mobile hotspot</div><div class="more"><span class="dots"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>More...</div></div>
+        <div class="cstats"><div class="stat"><div class="sl">Talk</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Text</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Data</div><div class="sv">Unltd</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ OPTION E — solid status chip w/ days below each card ═══ -->
+<div class="frame" style="left:840px; top:1080px; width:720px;">
+  <span class="flabel">Option E — solid status chip below (with days left)</span>
+  <span class="fnote">Filled chip + dot shows urgency and days remaining under each card.</span>
+  <div class="pair">
+    <div class="col-label cur">CURRENT PLAN</div><div></div><div class="col-label new">NEW PLAN</div>
+    <div class="card">
+      <div class="chead"><span class="cname">Unlimited Plus</span><span class="cprice"><span class="d">$</span><span class="v">40</span><span class="u">/mo</span></span></div>
+      <div class="cbody">
+        <div class="curline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>This line's current plan</div>
+        <div class="feats"><div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>25 GB high-speed data</div><div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>10 GB mobile hotspot</div><div class="more"><span class="dots"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>More...</div></div>
+        <div class="cstats"><div class="stat"><div class="sl">Talk</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Text</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Data</div><div class="sv">25 GB</div></div></div>
+      </div>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="card sel">
+      <div class="chead"><span class="cname">Unlimited Premium</span><span class="cprice"><span class="d">$</span><span class="v">65</span><span class="u">/mo</span></span></div>
+      <div class="cbody"><div class="feats" style="margin-top:0;"><div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>Truly unlimited high-speed data</div><div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>30 GB mobile hotspot</div><div class="more"><span class="dots"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>More...</div></div>
+        <div class="cstats"><div class="stat"><div class="sl">Talk</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Text</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Data</div><div class="sv">Unltd</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="chiprow" style="margin-top:12px;">
+    <div><span class="datechip warn solid"><span class="dot"></span>Expires in 15 days · <b>Jul 28</b></span></div>
+    <div></div>
+    <div><span class="datechip"><span class="dot" style="background:var(--qp-sage);"></span>Renews <b>Aug 12, 2026</b></span></div>
+  </div>
+</div>
+
+<!-- ═══ OPTION F — text-only date above, under the label ═══ -->
+<div class="frame" style="left:60px; top:1600px; width:720px;">
+  <span class="flabel">Option F — text-only date under the label</span>
+  <span class="fnote">Minimal: plain dated line beneath each plan label, no chrome.</span>
+  <div class="labelrow" style="margin-bottom:4px;"><div class="lbl">CURRENT PLAN</div><div></div><div class="lbl new">NEW PLAN</div></div>
+  <div class="labelrow" style="margin-bottom:10px;"><div class="txtdate warn">Expires <b>Jul 28, 2026</b></div><div></div><div class="txtdate">Renews <b>Aug 12, 2026</b></div></div>
+  <div class="cardsrow">
+    <div class="card">
+      <div class="chead"><span class="cname">Unlimited Plus</span><span class="cprice"><span class="d">$</span><span class="v">40</span><span class="u">/mo</span></span></div>
+      <div class="cbody">
+        <div class="curline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>This line's current plan</div>
+        <div class="feats"><div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>25 GB high-speed data</div><div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>10 GB mobile hotspot</div><div class="more"><span class="dots"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>More...</div></div>
+        <div class="cstats"><div class="stat"><div class="sl">Talk</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Text</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Data</div><div class="sv">25 GB</div></div></div>
+      </div>
+    </div>
+    <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="card sel">
+      <div class="chead"><span class="cname">Unlimited Premium</span><span class="cprice"><span class="d">$</span><span class="v">65</span><span class="u">/mo</span></span></div>
+      <div class="cbody"><div class="feats" style="margin-top:0;"><div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>Truly unlimited high-speed data</div><div class="feat"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>30 GB mobile hotspot</div><div class="more"><span class="dots"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>More...</div></div>
+        <div class="cstats"><div class="stat"><div class="sl">Talk</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Text</div><div class="sv">Unltd</div></div><div class="stat"><div class="sl">Data</div><div class="sv">Unltd</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

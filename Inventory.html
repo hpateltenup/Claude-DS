@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><script src="./_runtime/open-from-disk.js" data-key="565e88bd-fced-4a80-b2bf-b92de4d3c911" data-libraries="react react-dom babel"></script>
+<meta charset="utf-8" />
+<title>QPAY · Inventory</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/primeicons/primeicons.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: ['class', '[data-theme="dark"]'],
+    theme: { extend: {
+      colors: {
+        'qp-white': '#FFFFFF', 'qp-black': '#181812', 'qp-red': 'var(--qp-red)',
+        'qp-yellow': '#FAAE42', 'qp-offwhite': '#F6F4F0', 'qp-orange': '#E45526',
+        'qp-green': '#529452', 'qp-sage': '#168B6A', 'qp-moss': '#0F3D35',
+        'bg': 'var(--bg)', 'surface': 'var(--surface)', 'surface-2': 'var(--surface-2)',
+        'border-soft': 'var(--border)', 'border-strong': 'var(--border-strong)',
+        'text-1': 'var(--text)', 'text-2': 'var(--text-2)', 'text-3': 'var(--text-3)',
+        'highlight': 'var(--highlight)',
+      },
+      fontFamily: { sans: ['Geist', 'system-ui', 'sans-serif'], mono: ['Geist Mono', 'ui-monospace', 'monospace'] },
+      boxShadow: {
+        'qp-sm': '0 1px 2px rgba(24,24,18,0.04), 0 1px 1px rgba(24,24,18,0.03)',
+        'qp-md': '0 4px 14px rgba(24,24,18,0.06), 0 1px 3px rgba(24,24,18,0.04)',
+        'qp-lg': '0 20px 50px rgba(24,24,18,0.14), 0 6px 16px rgba(24,24,18,0.08)',
+        'qp-btn': '0 1px 0 rgba(0,0,0,0.08), 0 6px 14px -6px rgba(185,35,29,0.55)',
+      },
+      letterSpacing: { 'tight-1': '-0.005em', 'tight-2': '-0.02em', 'tight-3': '-0.04em' },
+    }},
+  };
+</script>
+<style>
+  :root { --qp-red:#B9231D; --bg:#F6F4F0; --surface:#FFFFFF; --surface-2:#FAF8F4; --border:#E8E4DC; --border-strong:#D6D0C4; --text:#181812; --text-2:#5A5A55; --text-3:#8A8A82; --highlight:rgba(250,174,66,0.18); }
+  [data-theme="dark"] { --qp-red:#D94A43; --bg:#0B0B08; --surface:#151510; --surface-2:#1D1D17; --border:#2A2A22; --border-strong:#3A3A30; --text:#F6F4F0; --text-2:#B5B3AB; --text-3:#7D7B73; --highlight:rgba(250,174,66,0.14); }
+  /* Dark-mode accent corrections — brand hues lifted for legibility on dark surfaces */
+  [data-theme="dark"] .text-qp-sage{color:#6FC7A6}
+  [data-theme="dark"] .bg-qp-sage{background-color:#1E8467}
+  [data-theme="dark"] .text-qp-moss{color:#8FD8BC}
+  [data-theme="dark"] .bg-qp-moss{background-color:#17453C}
+  [data-theme="dark"] .text-qp-red{color:#E8635C}
+  [data-theme="dark"] .text-qp-green{color:#84C384}
+  [data-theme="dark"] .text-qp-orange{color:#F2865C}
+  [data-theme="dark"] .text-\[\#8A6A00\]{color:#E9B85C}
+  [data-theme="dark"] [style*="8A6A00"]{color:#E9B85C!important}
+  html,body{margin:0;padding:0;height:100%;letter-spacing:-0.005em}
+  body{font-family:'Geist','Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+  button{font:inherit}
+  input,select,textarea{font:inherit}
+  input:focus,textarea:focus,select:focus,button:focus{outline:none}
+  :focus-visible{outline:2px solid var(--qp-red);outline-offset:2px}
+  .scroll-thin::-webkit-scrollbar{width:8px;height:8px}
+  .scroll-thin::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:8px}
+  .scroll-thin::-webkit-scrollbar-track{background:transparent}
+  .step-bar{width:14px;height:1px;background:var(--border);flex-shrink:0}
+  a{color:var(--qp-red)}a:hover{color:color-mix(in srgb,var(--qp-red) 80%,#000)}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .anim-in{animation:fadeIn .25s ease-out}
+  @keyframes slideUp{from{transform:translateY(8px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .anim-toast{animation:slideUp .22s ease-out}
+  @keyframes poPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .po-pulse{animation:poPulse 1.4s ease-in-out infinite}
+  @keyframes drawerIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+  .anim-drawer{animation:drawerIn .28s cubic-bezier(0.32,0.72,0,1)}
+  .acc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+  .acc[data-open="true"]{grid-template-rows:1fr}
+  .acc-clip{overflow:hidden;min-height:0}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="icons.jsx"></script>
+  <script type="text/babel" src="data.jsx"></script>
+  <script type="text/babel" src="ui.jsx"></script>
+  <script type="text/babel" src="shell.jsx"></script>
+  <script type="text/babel" src="spifd-inv-data.jsx"></script>
+  <script type="text/babel" src="spifd-inv-core.jsx"></script>
+  <script type="text/babel" src="spifd-inv-list.jsx"></script>
+  <script type="text/babel" src="spifd-inv-import.jsx"></script>
+  <script type="text/babel" src="spifd-inv-skus.jsx"></script>
+  <script type="text/babel" src="spifd-inv-tweaks.jsx"></script>
+  <script type="text/babel" src="spifd-inv-app.jsx"></script>
+
+  <script type="text/babel" data-presets="env,react">
+    // Page chrome: shared Rail + a POS-safe header that sheds context items on
+    // narrow screens. Content is the SPIFD Inventory module.
+    function InventoryChrome() {
+      const [lang, setLang] = React.useState('en');
+      const [theme, setTheme] = React.useState('light');
+      const tr = t[lang];
+      React.useEffect(() => { window.LANG = lang; document.documentElement.setAttribute('data-theme', theme); }, [lang, theme]);
+
+      return (
+        <div className="w-full h-full grid grid-cols-1 md:grid-cols-[72px_1fr] grid-rows-[56px_1fr]" style={{ background: 'var(--bg)' }}>
+          <div className="hidden md:grid row-span-2 col-start-1 row-start-1">
+            <Rail active="inventory" onNav={(id) => { if (id !== 'inventory') goToPOS(id); }} />
+          </div>
+
+          <header className="col-start-1 md:col-start-2 row-start-1 h-14 bg-surface border-b border-border-soft flex items-center px-3 sm:px-5 gap-3 shadow-qp-sm">
+            <div className="flex items-center gap-1.5 text-xs text-text-2 whitespace-nowrap md:hidden">
+              <span className="w-[18px] h-[18px] inline-flex text-text-1">{Icon.inventory}</span>
+              <strong className="text-text-1 font-semibold">Inventory</strong>
+            </div>
+            <div className="hidden md:flex items-center gap-1.5 text-xs text-text-2 whitespace-nowrap">
+              <span className="w-3.5 h-3.5 inline-flex">{Icon.store}</span>
+              <strong className="text-text-1 font-semibold">{tr.store}</strong>
+            </div>
+            <div className="hidden lg:block w-px h-5 bg-border-soft" />
+            <div className="hidden lg:block text-xs text-text-2 whitespace-nowrap">{tr.branch}: <strong className="text-text-1 font-semibold">#74002222</strong></div>
+            <div className="hidden xl:block w-px h-5 bg-border-soft" />
+            <div className="hidden xl:block text-xs text-text-2 whitespace-nowrap">{tr.cashier}: <strong className="text-text-1 font-semibold">M. Alvarez</strong></div>
+
+            <div className="flex-1" />
+
+            <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-semibold text-qp-sage bg-qp-sage/10 px-2.5 py-1 rounded-full whitespace-nowrap">
+              <span className="w-1.5 h-1.5 rounded-full bg-qp-sage" />{tr.online}
+            </div>
+            <div role="radiogroup" aria-label="Language" className="flex bg-surface-2 border border-border-soft rounded-full p-0.5 text-[11px] font-semibold">
+              {['en', 'es'].map(l => (
+                <button key={l} role="radio" aria-checked={lang === l} onClick={() => setLang(l)}
+                  className={'px-2.5 py-1 rounded-full transition-colors ' + (lang === l ? 'bg-text-1 text-bg' : 'text-text-2 hover:text-text-1')}>{l.toUpperCase()}</button>
+              ))}
+            </div>
+            <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="w-11 h-11 grid place-items-center rounded-lg text-text-2 hover:bg-surface-2 hover:text-text-1 transition-colors flex-shrink-0">
+              <span className="w-[18px] h-[18px] inline-flex">{theme === 'dark' ? Icon.sun : Icon.moon}</span>
+            </button>
+            <button aria-label="Notifications" className="hidden sm:grid w-11 h-11 place-items-center rounded-lg text-text-2 hover:bg-surface-2 hover:text-text-1 transition-colors flex-shrink-0">
+              <span className="w-[18px] h-[18px] inline-flex">{Icon.bell}</span>
+            </button>
+          </header>
+
+          <main className="col-start-1 md:col-start-2 row-start-2 min-w-0 overflow-y-auto scroll-thin px-4 sm:px-6 lg:px-7 py-5 lg:py-6">
+            <SpifdToastHost>
+              <SpifdInventory theme={theme} setTheme={setTheme} onCancel={() => goToPOS('home')} />
+            </SpifdToastHost>
+          </main>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<InventoryChrome />);
+    const root = document.getElementById('root');
+    root.style.position = 'fixed'; root.style.inset = '0';
+  </script>
+</body>
+</html>

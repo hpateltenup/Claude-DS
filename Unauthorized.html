@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><script src="./_runtime/open-from-disk.js" data-key="565e88bd-fced-4a80-b2bf-b92de4d3c911"></script>
+<meta charset="utf-8" />
+<title>QPAY · Unauthorized</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --qp-red: #B9231D;
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-2: #FAF8F4;
+    --border: #E8E4DC;
+    --border-strong: #D6D0C4;
+    --text: #181812;
+    --text-2: #5A5A55;
+    --text-3: #8A8A82;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --qp-red: #D94A43;
+      --bg: #0B0B08;
+      --surface: #151510;
+      --surface-2: #1D1D17;
+      --border: #2A2A22;
+      --border-strong: #3A3A30;
+      --text: #F6F4F0;
+      --text-2: #B5B3AB;
+      --text-3: #7D7B73;
+    }
+  }
+  [data-theme="dark"] {
+    --qp-red: #D94A43;
+    --bg: #0B0B08;
+    --surface: #151510;
+    --surface-2: #1D1D17;
+    --border: #2A2A22;
+    --border-strong: #3A3A30;
+    --text: #F6F4F0;
+    --text-2: #B5B3AB;
+    --text-3: #7D7B73;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+  }
+  .stage {
+    width: 100%;
+    max-width: 560px;
+    padding: 48px 32px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .icon-wrap {
+    width: 84px;
+    height: 84px;
+    border-radius: 24px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--qp-red) 8%, var(--surface));
+    color: var(--qp-red);
+    margin-bottom: 28px;
+  }
+  .icon-wrap svg { width: 40px; height: 40px; }
+  h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin: 0;
+    color: var(--text);
+  }
+  .code {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .code .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--qp-red); }
+  p.msg {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-2);
+    margin: 18px 0 0;
+    max-width: 420px;
+    text-wrap: pretty;
+  }
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform .12s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn svg { width: 16px; height: 16px; }
+  .btn-primary {
+    background: var(--qp-red);
+    color: #fff;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.08), 0 6px 14px -6px rgba(185,35,29,0.55);
+  }
+  .btn-primary:hover { background: color-mix(in srgb, var(--qp-red) 90%, #000); }
+  .btn-ghost {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-ghost:hover { background: var(--surface-2); border-color: var(--border-strong); }
+
+  /* Dark-mode accent corrections — brand hues lifted for legibility on dark surfaces */
+  [data-theme="dark"] .text-qp-sage{color:#6FC7A6}
+  [data-theme="dark"] .text-qp-sage\/80{color:rgba(111,199,166,.8)}
+  [data-theme="dark"] .text-qp-moss{color:#8FD8BC}
+  [data-theme="dark"] .bg-qp-moss{background-color:#17453C}
+  [data-theme="dark"] .text-qp-red{color:#E8635C}
+  [data-theme="dark"] .text-qp-green{color:#84C384}
+  [data-theme="dark"] .text-qp-orange{color:#F2865C}
+  [data-theme="dark"] .text-\[\#8A6A00\]{color:#E9B85C}
+  [data-theme="dark"] [style*="8A6A00"]{color:#E9B85C!important}
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="icon-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /><path d="M12 15v2" />
+      </svg>
+    </div>
+
+    <h1>Access denied</h1>
+    <p class="msg">You don't have permission to view this page. Contact your administrator if you think this is a mistake.</p>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="location.href='QPAY POS.html'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a2 2 0 01-2 2h-4v-7h-6v7H5a2 2 0 01-2-2z" /></svg>
+        Go Home
+      </button>
+    </div>
+  </div>
+</body>
+</html>

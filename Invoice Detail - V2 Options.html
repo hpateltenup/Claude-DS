@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="565e88bd-fced-4a80-b2bf-b92de4d3c911" data-libraries="react react-dom babel"></script>
+<meta charset="utf-8" />
+<title>QPAY · Invoice Detail - V2 Options</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: ['class', '[data-theme="dark"]'],
+    theme: {
+      extend: {
+        colors: {
+          'qp-white':    '#FFFFFF',
+          'qp-black':    '#181812',
+          'qp-red':      'var(--qp-red)',
+          'qp-yellow':   '#FAAE42',
+          'qp-offwhite': '#F6F4F0',
+          'qp-orange':   '#E45526',
+          'qp-green':    '#529452',
+          'qp-sage':     '#168B6A',
+          'qp-moss':     '#0F3D35',
+          'bg':            'var(--bg)',
+          'surface':       'var(--surface)',
+          'surface-2':     'var(--surface-2)',
+          'border-soft':   'var(--border)',
+          'border-strong': 'var(--border-strong)',
+          'text-1':        'var(--text)',
+          'text-2':        'var(--text-2)',
+          'text-3':        'var(--text-3)',
+          'highlight':     'var(--highlight)',
+        },
+        fontFamily: {
+          sans: ['Geist', 'Inter', 'system-ui', 'sans-serif'],
+          mono: ['Geist Mono', 'JetBrains Mono', 'ui-monospace', 'monospace'],
+        },
+        boxShadow: {
+          'qp-sm': '0 1px 2px rgba(24,24,18,0.04), 0 1px 1px rgba(24,24,18,0.03)',
+          'qp-md': '0 4px 14px rgba(24,24,18,0.06), 0 1px 3px rgba(24,24,18,0.04)',
+          'qp-lg': '0 20px 50px rgba(24,24,18,0.14), 0 6px 16px rgba(24,24,18,0.08)',
+          'qp-btn': '0 1px 0 rgba(0,0,0,0.08), 0 6px 14px -6px rgba(185,35,29,0.55)',
+        },
+        letterSpacing: {
+          'tight-1': '-0.005em',
+          'tight-2': '-0.02em',
+          'tight-3': '-0.04em',
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  :root {
+    --qp-red: #B9231D;
+    --bg: #F6F4F0;
+    --surface: #FFFFFF;
+    --surface-2: #FAF8F4;
+    --border: #E8E4DC;
+    --border-strong: #D6D0C4;
+    --text: #181812;
+    --text-2: #5A5A55;
+    --text-3: #8A8A82;
+    --highlight: rgba(250, 174, 66, 0.18);
+  }
+  [data-theme="dark"] {
+    --qp-red: #D94A43;
+    --bg: #0B0B08;
+    --surface: #151510;
+    --surface-2: #1D1D17;
+    --border: #2A2A22;
+    --border-strong: #3A3A30;
+    --text: #F6F4F0;
+    --text-2: #B5B3AB;
+    --text-3: #7D7B73;
+    --highlight: rgba(250, 174, 66, 0.14);
+  }
+  html, body { margin: 0; padding: 0; letter-spacing: -0.005em; min-height: 100%; }
+  body { font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+  button { font: inherit; }
+  input:focus, textarea:focus, select:focus, button:focus { outline: none; }
+  .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+  .scroll-thin::-webkit-scrollbar-track { background: transparent; }
+  .step-bar { width: 14px; height: 1px; background: var(--border); flex-shrink: 0; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .anim-in { animation: fadeIn .25s ease-out; }
+  @keyframes slideUp { from { transform: translate(-50%, 8px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+  .anim-toast { animation: slideUp .25s ease-out; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin-slow { animation: spin 1.6s linear infinite; }
+  @keyframes drawerIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  .anim-drawer { animation: drawerIn .28s cubic-bezier(0.32, 0.72, 0, 1); }
+
+  /* Dark-mode accent corrections — brand hues lifted for legibility on dark surfaces */
+  [data-theme="dark"] .text-qp-sage{color:#6FC7A6}
+  [data-theme="dark"] .text-qp-sage\/80{color:rgba(111,199,166,.8)}
+  [data-theme="dark"] .text-qp-moss{color:#8FD8BC}
+  [data-theme="dark"] .bg-qp-moss{background-color:#17453C}
+  [data-theme="dark"] .text-qp-red{color:#E8635C}
+  [data-theme="dark"] .text-qp-green{color:#84C384}
+  [data-theme="dark"] .text-qp-orange{color:#F2865C}
+  [data-theme="dark"] .text-\[\#8A6A00\]{color:#E9B85C}
+  [data-theme="dark"] [style*="8A6A00"]{color:#E9B85C!important}
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root" style="width:100vw; height:100vh;"></div>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="invd-v2-lofi.jsx"></script>
+
+  <script type="text/babel" data-presets="env,react">
+    const Art = ({ children, fold }) => (
+      <div style={{ position: 'relative', height: '100%', background: '#EDEDEB' }}>
+        <style>{LF_CSS + LF2_CSS + LF3_CSS}</style>
+        {children}
+        {fold && <LfFold />}
+      </div>
+    );
+
+    function V2Lofi() {
+      return (
+        <DesignCanvas>
+          <DCSection id="r3" title="Round 3 · A1, compact" subtitle="A1 with a header about half the height. Two ways to handle the right panel: A1·1 is only as tall as its content and stays stuck to the top while the invoice scrolls (no empty space inside it). A1·2 fills the column and keeps the money block (totals, Due today, reason, Take payment) together at the bottom, at hand height on the POS.">
+            <DCArtboard id="a1a-pos" label="A1·1 · Two-column letterhead · compact panel · POS 1280" width={1280} height={820}><Art fold><LofiA1a /></Art></DCArtboard>
+            <DCArtboard id="a1b-pos" label="A1·2 · One-band header · money block at bottom · prints on the invoice · POS 1280" width={1280} height={820}><Art fold><LofiA1b /></Art></DCArtboard>
+            <DCArtboard id="a1a-phone" label="A1·1 · Phone 390" width={390} height={1950}><Art><LofiA1a /></Art></DCArtboard>
+            <DCArtboard id="a1b-phone" label="A1·2 · Phone 390" width={390} height={1950}><Art><LofiA1b /></Art></DCArtboard>
+          </DCSection>
+          <DCSection id="r2" title="Round 2 · Option A variants" subtitle="All three start from Option A. Notes now sit in the invoice header under the store line, and the totals (Tax & fees, Order total, SmartPay lease, Plan paid through SmartPay) live in the right panel with SmartPay, Due today and the button. Same mock invoice, spec copy only.">
+            <DCArtboard id="a1-pos" label="A1 · Letterhead memo · POS 1280" width={1280} height={900}><Art fold><LofiA1 /></Art></DCArtboard>
+            <DCArtboard id="a2-pos" label="A2 · Bill-to header · POS 1280" width={1280} height={900}><Art fold><LofiA2 /></Art></DCArtboard>
+            <DCArtboard id="a3-pos" label="A3 · Three-zone lines + receipt tape · POS 1280" width={1280} height={900}><Art fold><LofiA3 /></Art></DCArtboard>
+            <DCArtboard id="a1-phone" label="A1 · Phone 390" width={390} height={2000}><Art><LofiA1 /></Art></DCArtboard>
+            <DCArtboard id="a2-phone" label="A2 · Phone 390" width={390} height={1800}><Art><LofiA2 /></Art></DCArtboard>
+            <DCArtboard id="a3-phone" label="A3 · Phone 390" width={390} height={2000}><Art><LofiA3 /></Art></DCArtboard>
+          </DCSection>
+          <DCSection id="a" title="Round 1 · Option A · Paper invoice" subtitle="The left block is a printed invoice sheet: letterhead with a status stamp, the editable name, the Invoice / Date & time / Branch grid, item lines, and the totals at the foot of the sheet like a real bill. The side card is only for paying: sale type, SmartPay, Due today, the reason it's blocked, and the button.">
+            <DCArtboard id="a-pos" label="A · POS 1280" width={1280} height={1220}><Art fold><LofiA /></Art></DCArtboard>
+            <DCArtboard id="a-phone" label="A · Phone 390" width={390} height={2050}><Art><LofiA /></Art></DCArtboard>
+          </DCSection>
+          <DCSection id="b" title="Round 1 · Option B · Ledger" subtitle="Classic invoice lines with dotted leaders running from each item to its amount, and the carrier details as a quiet second line. The right summary keeps every row the spec lists (Purchase details, totals, Due today), so it is the closest to the current spec.">
+            <DCArtboard id="b-pos" label="B · POS 1280" width={1280} height={1000}><Art fold><LofiB /></Art></DCArtboard>
+            <DCArtboard id="b-phone" label="B · Phone 390" width={390} height={2000}><Art><LofiB /></Art></DCArtboard>
+          </DCSection>
+          <DCSection id="c" title="Round 1 · Option C · Invoice + tear-off payment stub" subtitle="One piece of paper. The invoice on the left, and a perforated payment stub joined to its right edge — like the remittance slip on a utility bill. Totals, SmartPay and the pay button live on the stub and stay in view. On a phone the stub tears along the bottom instead.">
+            <DCArtboard id="c-pos" label="C · POS 1280" width={1280} height={900}><Art fold><LofiC /></Art></DCArtboard>
+            <DCArtboard id="c-phone" label="C · Phone 390" width={390} height={1900}><Art><LofiC /></Art></DCArtboard>
+          </DCSection>
+        </DesignCanvas>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<V2Lofi />);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1492 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="565e88bd-fced-4a80-b2bf-b92de4d3c911"></script>
+<meta charset="utf-8" />
+<title>QPAY · UI Design System</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: ['class', '[data-theme="dark"]'],
+    theme: {
+      extend: {
+        colors: {
+          'qp-white':    '#FFFFFF',
+          'qp-black':    '#181812',
+          'qp-red':      'var(--qp-red)',
+          'qp-yellow':   '#FAAE42',
+          'qp-offwhite': '#F6F4F0',
+          'qp-orange':   '#E45526',
+          'qp-green':    '#529452',
+          'qp-sage':     '#168B6A',
+          'qp-moss':     '#0F3D35',
+          'bg':            'var(--bg)',
+          'surface':       'var(--surface)',
+          'surface-2':     'var(--surface-2)',
+          'border-soft':   'var(--border)',
+          'border-strong': 'var(--border-strong)',
+          'text-1':        'var(--text)',
+          'text-2':        'var(--text-2)',
+          'text-3':        'var(--text-3)',
+          'highlight':     'var(--highlight)',
+        },
+        fontFamily: {
+          sans: ['Geist', 'Inter', 'system-ui', 'sans-serif'],
+          mono: ['Geist Mono', 'JetBrains Mono', 'ui-monospace', 'monospace'],
+        },
+        boxShadow: {
+          'qp-sm': '0 1px 2px rgba(24,24,18,0.04), 0 1px 1px rgba(24,24,18,0.03)',
+          'qp-md': '0 4px 14px rgba(24,24,18,0.06), 0 1px 3px rgba(24,24,18,0.04)',
+          'qp-lg': '0 20px 50px rgba(24,24,18,0.14), 0 6px 16px rgba(24,24,18,0.08)',
+          'qp-btn': '0 1px 0 rgba(0,0,0,0.08), 0 6px 14px -6px rgba(185,35,29,0.55)',
+        },
+        letterSpacing: {
+          'tight-1': '-0.005em',
+          'tight-2': '-0.02em',
+          'tight-3': '-0.04em',
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  :root {
+    --qp-red: #B9231D;
+    --bg: #F6F4F0;
+    --surface: #FFFFFF;
+    --surface-2: #FAF8F4;
+    --border: #E8E4DC;
+    --border-strong: #D6D0C4;
+    --text: #181812;
+    --text-2: #5A5A55;
+    --text-3: #8A8A82;
+    --highlight: rgba(250, 174, 66, 0.18);
+  }
+  [data-theme="dark"] {
+    --qp-red: #D94A43;
+    --bg: #0B0B08;
+    --surface: #151510;
+    --surface-2: #1D1D17;
+    --border: #2A2A22;
+    --border-strong: #3A3A30;
+    --text: #F6F4F0;
+    --text-2: #B5B3AB;
+    --text-3: #7D7B73;
+    --highlight: rgba(250, 174, 66, 0.14);
+  }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); letter-spacing: -0.005em; }
+  button { font: inherit; }
+  input:focus, textarea:focus, select:focus, button:focus { outline: none; }
+  .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+  .scroll-thin::-webkit-scrollbar-track { background: transparent; }
+  .step-bar { width: 14px; height: 1px; background: var(--border); flex-shrink: 0; }
+
+  /* Checkerboard for transparency / spec demos */
+  .checker {
+    background-image:
+      linear-gradient(45deg, rgba(0,0,0,0.05) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(0,0,0,0.05) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.05) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.05) 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+  }
+
+  /* Section anchor offset for fixed-ish nav */
+  section[id] { scroll-margin-top: 24px; }
+
+  /* Sidebar active link */
+  .ds-link.active { color: var(--text); background: var(--surface-2); border-color: var(--border); }
+  .ds-link:hover { color: var(--text); }
+
+  /* Mono numerics */
+  .num { font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  /* Subtle stripe (loading skeleton) */
+  @keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface-2) 0%, var(--border) 50%, var(--surface-2) 100%);
+    background-size: 800px 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+
+  /* Spinner */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin { animation: spin 0.9s linear infinite; }
+
+  /* Toast slide-in */
+  @keyframes slideUp { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .anim-toast { animation: slideUp .25s ease-out; }
+
+  /* Logo theme swap */
+  .logo-light { display: inline-block; }
+  .logo-dark  { display: none; }
+  [data-theme="dark"] .logo-light { display: none; }
+  [data-theme="dark"] .logo-dark  { display: inline-block; }
+
+  /* Tooltip */
+  .tt { position: relative; }
+  .tt[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text); color: var(--bg);
+    font-size: 11px; font-weight: 600; letter-spacing: -0.005em;
+    padding: 5px 9px; border-radius: 6px; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity .12s ease;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  }
+  .tt[data-tip]:hover::after { opacity: 1; }
+</style>
+</head>
+
+<body class="min-h-screen">
+
+<!-- ─── ICON SPRITE ──────────────────────────────────────── -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a2 2 0 01-2 2h-4v-7h-6v7H5a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sales" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 4 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M22 18c0-3-2-5-5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-reports" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12v5M12 8v9M16 14v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9 1.65 1.65 0 004.27 7.18l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 003.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-refill" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7M21 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-activate" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sim" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="9" y="11" width="6" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 11V7a5 5 0 0110 0v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 11V7a5 5 0 019.9-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M7 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="20" cy="21" r="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M1 1h4l2.7 13.4A2 2 0 009.7 16h9.7a2 2 0 002-1.6L23 6H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 10v.01M18 14v.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 10h20M6 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 14h3v3h-3zM20 14v7M17 20h4M14 20h0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tap" viewBox="0 0 24 24"><path d="M8 12V6a4 4 0 118 0v6M4 15c2 0 4 1 4 3M20 15c-2 0-4 1-4 3M12 14v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M21 4H8l-6 8 6 8h13a2 2 0 002-2V6a2 2 0 00-2-2zM18 9l-6 6M12 9l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="9" width="18" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 14h12v8H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5M4 9v12h16V9M9 21v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bill" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8h6M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.5C8 8 5 11.5 5 15a7 7 0 0014 0c0-3.5-3-7-7-12.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 0-7 1-10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a16 16 0 0120 0M5 13a11 11 0 0114 0M8.5 16.5a6 6 0 017 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="20" r="1" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 12h20M12 2c3 3 4.5 7 4.5 10S15 19 12 22M12 2c-3 3-4.5 7-4.5 10S9 19 12 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 7h6M9 11h6M9 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-inventory" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M3 5v14M6 5v14M9 5v10M12 5v14M15 5v10M18 5v14M21 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="6" width="13" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 9h4l3 4v4h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 113 3L7 19l-4 1 1-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 9v6l-4-2v-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M14 6h7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M3 12h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v.01M11 12h1v5h1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-x-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15 9l-6 6M9 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ─── TOP BAR ──────────────────────────────────────────── -->
+<header class="sticky top-0 z-30 bg-surface/95 backdrop-blur border-b border-border-soft">
+  <div class="max-w-[1280px] mx-auto px-6 h-14 flex items-center gap-4">
+    <a href="#" class="flex items-center gap-2.5">
+      <img src="brand/qpay-black.png" alt="Qpay" class="logo-light h-6 object-contain" />
+      <img src="brand/qpay-white.png" alt="Qpay" class="logo-dark  h-6 object-contain" />
+      <span class="text-text-3">/</span>
+      <span class="text-[14px] font-semibold tracking-tight-2 text-text-1">UI Design System</span>
+      <span class="ml-2 text-[10px] font-mono font-bold uppercase tracking-wider text-text-3 bg-surface-2 border border-border-soft rounded px-1.5 py-0.5">v1.0</span>
+    </a>
+    <div class="flex-1"></div>
+    <div class="hidden md:flex items-center gap-1.5 text-[11px] font-semibold text-qp-sage bg-qp-sage/10 px-2.5 py-1 rounded-full">
+      <span class="w-1.5 h-1.5 rounded-full bg-qp-sage shadow-[0_0_0_3px_rgba(22,139,106,0.18)]"></span>
+      Live · synced with QPAY POS.html
+    </div>
+    <button id="themeToggle" class="w-9 h-9 grid place-items-center rounded-lg text-text-2 hover:bg-surface-2 hover:text-text-1 transition-colors" title="Toggle theme">
+      <svg id="themeIcon" class="w-[18px] h-[18px]"><use href="#i-moon"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ─── LAYOUT ──────────────────────────────────────────── -->
+<div class="max-w-[1280px] mx-auto px-6 py-10 grid grid-cols-[200px_1fr] gap-10">
+
+  <!-- SIDEBAR -->
+  <aside class="sticky top-20 self-start h-fit">
+    <nav class="flex flex-col gap-0.5 text-[12px] font-medium text-text-2">
+      <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 px-2.5 pb-1.5 pt-1">Foundations</div>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#brand">Brand</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#colors">Colors</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#typography">Typography</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#spacing">Spacing &amp; radii</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#elevation">Elevation</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#icons">Iconography</a>
+
+      <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 px-2.5 pb-1.5 pt-4">Controls</div>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#buttons">Buttons</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#inputs">Inputs &amp; fields</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#selection">Selection</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#segmented">Segmented &amp; tabs</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#keypad">Numeric keypad</a>
+
+      <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 px-2.5 pb-1.5 pt-4">Display</div>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#badges">Badges &amp; pills</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#avatars">Avatars &amp; logos</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#cards">Cards</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#kpi">KPI &amp; metrics</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#tiles">Service tiles</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#tables">Tables</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#receipt">Receipt</a>
+
+      <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 px-2.5 pb-1.5 pt-4">Feedback</div>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#alerts">Alerts</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#toasts">Toasts</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#empty">Empty &amp; loading</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#progress">Progress</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#tooltips">Tooltips</a>
+
+      <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 px-2.5 pb-1.5 pt-4">Surfaces</div>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#stepper">Step indicator</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#nav">Navigation</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#modal">Modal</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#drawer">Drawer</a>
+      <a class="ds-link px-2.5 py-1.5 rounded-md border border-transparent" href="#pagination">Pagination</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="space-y-16 min-w-0">
+
+    <!-- HERO -->
+    <section>
+      <div class="text-[10px] font-bold uppercase tracking-[0.12em] text-qp-red mb-3">QPAY · UI System</div>
+      <h1 class="text-[44px] font-extrabold tracking-tight-3 leading-[1.05] text-text-1 m-0 max-w-[640px]">A single source of truth for every screen we ship.</h1>
+      <p class="mt-4 text-[15px] text-text-2 leading-relaxed max-w-[640px]">Every primitive used in the QPAY POS &mdash; tokens, controls, layout patterns &mdash; plus the additional building blocks (alerts, switches, pagination, tooltips, avatars) you&apos;ll need as the product grows. Tokens map 1:1 to the Tailwind theme defined in <span class="font-mono text-text-1 bg-surface-2 border border-border-soft rounded px-1.5 py-0.5 text-[12px]">QPAY POS.html</span>.</p>
+      <div class="mt-6 flex flex-wrap items-center gap-2">
+        <a href="QPAY POS.html" class="h-10 px-4 inline-flex items-center gap-2 rounded-xl bg-qp-red text-white text-[13px] font-bold shadow-qp-btn hover:brightness-95 transition-all">Open POS &rarr;</a>
+        <a href="#colors" class="h-10 px-4 inline-flex items-center rounded-xl text-[13px] font-semibold text-text-2 hover:bg-surface-2 hover:text-text-1 transition-colors">Jump to tokens</a>
+      </div>
+      <div class="mt-10 grid grid-cols-4 gap-3">
+        <div class="bg-surface border border-border-soft rounded-2xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-text-3">Tokens</div>
+          <div class="text-[24px] font-extrabold tracking-tight-3 num mt-1">42</div>
+        </div>
+        <div class="bg-surface border border-border-soft rounded-2xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-text-3">Icons</div>
+          <div class="text-[24px] font-extrabold tracking-tight-3 num mt-1">48</div>
+        </div>
+        <div class="bg-surface border border-border-soft rounded-2xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-text-3">Components</div>
+          <div class="text-[24px] font-extrabold tracking-tight-3 num mt-1">36</div>
+        </div>
+        <div class="bg-surface border border-border-soft rounded-2xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-text-3">Themes</div>
+          <div class="text-[24px] font-extrabold tracking-tight-3 num mt-1">02</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── BRAND ─────────────────────────────────────── -->
+    <section id="brand">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Brand</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">A single calligraphic <em>Q</em> with a swooping tail, paired with a bold <em>pay.</em> and a closing period. The dot is part of the mark, never a punctuation &mdash; never remove it.</p>
+
+      <h3 class="mt-7 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Primary wordmark</h3>
+      <div class="mt-3 grid grid-cols-3 gap-3">
+        <div class="bg-surface border border-border-soft rounded-2xl px-8 py-10 flex items-center justify-center min-h-[200px]">
+          <img src="brand/qpay-color.png" alt="Qpay full color" class="max-w-[80%] max-h-24 object-contain" />
+        </div>
+        <div class="bg-qp-black rounded-2xl px-8 py-10 flex items-center justify-center min-h-[200px]">
+          <img src="brand/qpay-color.png" alt="Qpay full color on black" class="max-w-[80%] max-h-24 object-contain" />
+        </div>
+        <div class="bg-qp-offwhite rounded-2xl px-8 py-10 flex items-center justify-center min-h-[200px] border border-border-soft">
+          <img src="brand/qpay-black.png" alt="Qpay black" class="max-w-[80%] max-h-24 object-contain" />
+        </div>
+      </div>
+      <div class="mt-3 grid grid-cols-3 gap-3">
+        <div class="rounded-2xl px-8 py-8 flex items-center justify-center min-h-[150px]" style="background:var(--qp-red);">
+          <img src="brand/qpay-white.png" alt="Qpay white on red" class="max-w-[80%] max-h-20 object-contain" />
+        </div>
+        <div class="bg-qp-sage rounded-2xl px-8 py-8 flex items-center justify-center min-h-[150px]">
+          <img src="brand/qpay-white.png" alt="Qpay white on sage" class="max-w-[80%] max-h-20 object-contain" />
+        </div>
+        <div class="bg-qp-yellow rounded-2xl px-8 py-8 flex items-center justify-center min-h-[150px]">
+          <img src="brand/qpay-black.png" alt="Qpay black on yellow" class="max-w-[80%] max-h-20 object-contain" />
+        </div>
+      </div>
+
+      <h3 class="mt-8 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Icon mark &middot; for tight spaces, app icons &amp; the side rail</h3>
+      <div class="mt-3 grid grid-cols-6 gap-3">
+        <div class="bg-qp-black rounded-2xl aspect-square grid place-items-center">
+          <img src="brand/icon-q-white.png" alt="Q white" class="w-1/2 h-1/2 object-contain" />
+        </div>
+        <div class="bg-surface border border-border-soft rounded-2xl aspect-square grid place-items-center">
+          <img src="brand/icon-q-black.png" alt="Q black" class="w-1/2 h-1/2 object-contain" />
+        </div>
+        <div class="rounded-2xl aspect-square grid place-items-center" style="background:var(--qp-red);">
+          <img src="brand/icon-q-white.png" alt="Q white on red" class="w-1/2 h-1/2 object-contain" />
+        </div>
+        <div class="bg-qp-sage rounded-2xl aspect-square grid place-items-center">
+          <img src="brand/icon-q-white.png" alt="Q white on sage" class="w-1/2 h-1/2 object-contain" />
+        </div>
+        <div class="bg-qp-yellow rounded-2xl aspect-square grid place-items-center">
+          <img src="brand/icon-q-black.png" alt="Q black on yellow" class="w-1/2 h-1/2 object-contain" />
+        </div>
+        <div class="bg-qp-offwhite border border-border-soft rounded-2xl aspect-square grid place-items-center">
+          <img src="brand/icon-q-red.png" alt="Q red" class="w-1/2 h-1/2 object-contain" />
+        </div>
+      </div>
+
+      <h3 class="mt-8 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Clear space &amp; minimum size</h3>
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        <div class="bg-surface border border-border-soft rounded-2xl p-6 flex items-center gap-6">
+          <div class="relative">
+            <!-- Clear space guides -->
+            <div class="absolute -inset-4 border border-dashed border-qp-red/40 rounded"></div>
+            <img src="brand/qpay-black.png" alt="Qpay" class="h-14 object-contain logo-light" />
+            <img src="brand/qpay-white.png" alt="Qpay" class="h-14 object-contain logo-dark" />
+          </div>
+          <div class="text-[12px] text-text-2 max-w-[260px]">
+            <div class="font-bold text-text-1 text-[13px] mb-1">Clear space</div>
+            Maintain a margin equal to the height of the &ldquo;p&rdquo; on all sides. Never crop or overlap.
+          </div>
+        </div>
+        <div class="bg-surface border border-border-soft rounded-2xl p-6 flex items-center gap-6">
+          <div class="flex items-end gap-4">
+            <div class="flex flex-col items-center gap-2">
+              <img src="brand/qpay-black.png" alt="Qpay" class="h-4 object-contain logo-light" />
+              <img src="brand/qpay-white.png" alt="Qpay" class="h-4 object-contain logo-dark" />
+              <div class="font-mono text-[10px] text-text-3 num">16 px</div>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <img src="brand/qpay-black.png" alt="Qpay" class="h-6 object-contain logo-light" />
+              <img src="brand/qpay-white.png" alt="Qpay" class="h-6 object-contain logo-dark" />
+              <div class="font-mono text-[10px] text-text-3 num">24 px</div>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <img src="brand/qpay-black.png" alt="Qpay" class="h-10 object-contain logo-light" />
+              <img src="brand/qpay-white.png" alt="Qpay" class="h-10 object-contain logo-dark" />
+              <div class="font-mono text-[10px] text-text-3 num">40 px</div>
+            </div>
+          </div>
+          <div class="text-[12px] text-text-2 max-w-[220px]">
+            <div class="font-bold text-text-1 text-[13px] mb-1">Minimum size</div>
+            Never reproduce the wordmark below <strong>16 px</strong> tall on screen. Below that, use the icon mark.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── COLORS ────────────────────────────────────── -->
+    <section id="colors">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Colors</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Brand palette plus semantic tokens that adapt to the active theme. Always reach for semantic tokens (<span class="font-mono text-text-1 text-[12px]">surface</span>, <span class="font-mono text-text-1 text-[12px]">text-2</span>, &hellip;) in product UI; the named brand colors are for accents and intent.</p>
+
+      <h3 class="mt-7 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Brand palette</h3>
+      <div class="mt-3 grid grid-cols-4 gap-3" id="brandSwatches"></div>
+
+      <h3 class="mt-8 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Semantic surfaces &amp; text · light theme</h3>
+      <div class="mt-3 grid grid-cols-4 gap-3" id="lightSwatches"></div>
+
+      <h3 class="mt-8 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Semantic surfaces &amp; text · dark theme</h3>
+      <div data-theme="dark" class="mt-3 grid grid-cols-4 gap-3 rounded-2xl p-3 border" style="background:#0B0B08;border-color:#2A2A22;" id="darkSwatches"></div>
+
+      <h3 class="mt-8 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Intent &amp; status</h3>
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        <div class="bg-surface border border-border-soft rounded-xl p-4 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-lg bg-qp-sage/10 text-qp-sage grid place-items-center"><svg class="w-[18px] h-[18px]"><use href="#i-check"/></svg></span>
+          <div><div class="text-[13px] font-semibold">Success &middot; <span class="font-mono text-text-2 text-[11px]">qp-sage #168B6A</span></div><div class="text-[11px] text-text-3">Account found, sale complete, stock OK</div></div>
+        </div>
+        <div class="bg-surface border border-border-soft rounded-xl p-4 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-lg bg-qp-yellow/15 text-[#8A6A00] grid place-items-center"><svg class="w-[18px] h-[18px]"><use href="#i-warning"/></svg></span>
+          <div><div class="text-[13px] font-semibold">Warning &middot; <span class="font-mono text-text-2 text-[11px]">qp-yellow #FAAE42</span></div><div class="text-[11px] text-text-3">Low stock, near due date, PIN highlight</div></div>
+        </div>
+        <div class="bg-surface border border-border-soft rounded-xl p-4 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-lg bg-qp-red/10 text-qp-red grid place-items-center"><svg class="w-[18px] h-[18px]"><use href="#i-warning"/></svg></span>
+          <div><div class="text-[13px] font-semibold">Danger / primary &middot; <span class="font-mono text-text-2 text-[11px]">qp-red #B9231D</span></div><div class="text-[11px] text-text-3">Out of stock, overdue, primary CTA</div></div>
+        </div>
+        <div class="bg-surface border border-border-soft rounded-xl p-4 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-lg bg-qp-moss/10 text-qp-moss grid place-items-center"><svg class="w-[18px] h-[18px]"><use href="#i-info"/></svg></span>
+          <div><div class="text-[13px] font-semibold">Info &middot; <span class="font-mono text-text-2 text-[11px]">qp-moss #0F3D35</span></div><div class="text-[11px] text-text-3">Neutral informational accents</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TYPOGRAPHY ───────────────────────────────── -->
+    <section id="typography">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Typography</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]"><strong>Geist</strong> for everything UI; <strong>Geist Mono</strong> for amounts, account numbers, IMEIs and any field that needs to align in a column. Negative letter-spacing tightens with size.</p>
+
+      <div class="mt-6 grid grid-cols-2 gap-3">
+        <div class="bg-surface border border-border-soft rounded-2xl p-6">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-text-3 mb-3">Geist · Sans</div>
+          <div class="font-sans font-extrabold text-[56px] tracking-tight-3 leading-none">Aa</div>
+          <div class="mt-3 text-[12px] text-text-2 font-mono">300 / 400 / 500 / 600 / 700 / 800 / 900</div>
+        </div>
+        <div class="bg-surface border border-border-soft rounded-2xl p-6">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-text-3 mb-3">Geist Mono</div>
+          <div class="font-mono font-bold text-[56px] tracking-tight-3 leading-none num">$40.00</div>
+          <div class="mt-3 text-[12px] text-text-2 font-mono">400 / 500 / 600 / 700</div>
+        </div>
+      </div>
+
+      <h3 class="mt-8 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Scale</h3>
+      <div class="mt-3 bg-surface border border-border-soft rounded-2xl divide-y divide-border-soft">
+        <div class="flex items-baseline gap-6 px-5 py-4"><div class="w-32 shrink-0 text-[10px] font-mono text-text-3 uppercase tracking-wider">Hero · 44/extrabold/-0.04em</div><div class="text-[44px] font-extrabold tracking-tight-3 leading-none">A single source of truth</div></div>
+        <div class="flex items-baseline gap-6 px-5 py-4"><div class="w-32 shrink-0 text-[10px] font-mono text-text-3 uppercase tracking-wider">H1 · 28/extrabold</div><div class="text-[28px] font-extrabold tracking-tight-3">Section heading</div></div>
+        <div class="flex items-baseline gap-6 px-5 py-4"><div class="w-32 shrink-0 text-[10px] font-mono text-text-3 uppercase tracking-wider">H2 · 22/bold</div><div class="text-[22px] font-bold tracking-tight-3">Flow header</div></div>
+        <div class="flex items-baseline gap-6 px-5 py-4"><div class="w-32 shrink-0 text-[10px] font-mono text-text-3 uppercase tracking-wider">H3 · 16/bold</div><div class="text-[16px] font-bold tracking-tight-2">Card title</div></div>
+        <div class="flex items-baseline gap-6 px-5 py-4"><div class="w-32 shrink-0 text-[10px] font-mono text-text-3 uppercase tracking-wider">Body · 13/regular</div><div class="text-[13px]">Default body copy that explains a screen or row.</div></div>
+        <div class="flex items-baseline gap-6 px-5 py-4"><div class="w-32 shrink-0 text-[10px] font-mono text-text-3 uppercase tracking-wider">Caption · 11/regular</div><div class="text-[11px] text-text-2">Meta information, hints, account numbers</div></div>
+        <div class="flex items-baseline gap-6 px-5 py-4"><div class="w-32 shrink-0 text-[10px] font-mono text-text-3 uppercase tracking-wider">Label · 10/bold caps</div><div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">SECTION LABEL</div></div>
+        <div class="flex items-baseline gap-6 px-5 py-4"><div class="w-32 shrink-0 text-[10px] font-mono text-text-3 uppercase tracking-wider">Mono · 34/bold</div><div class="text-[34px] font-bold tracking-tight-3 num">(305) 555&middot;0198</div></div>
+      </div>
+    </section>
+
+    <!-- ─── SPACING ──────────────────────────────────── -->
+    <section id="spacing">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Spacing &amp; radii</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">QPAY uses the Tailwind 4 px base scale. Card radii stay between 12 and 22 px &mdash; small for inline controls, large for the stage and modals.</p>
+
+      <h3 class="mt-7 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Spacing scale</h3>
+      <div class="mt-3 bg-surface border border-border-soft rounded-2xl p-5 flex items-end gap-4 flex-wrap">
+        <!-- spacing bars filled by script -->
+        <div id="spaceScale" class="flex items-end gap-4 flex-wrap"></div>
+      </div>
+
+      <h3 class="mt-8 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Radii</h3>
+      <div class="mt-3 grid grid-cols-6 gap-3">
+        <div class="bg-surface border border-border-soft p-4 flex flex-col items-center gap-2" style="border-radius:6px;"><div class="w-14 h-14 bg-qp-red/15 border border-qp-red/30" style="border-radius:6px;"></div><div class="text-[10px] font-mono text-text-3">rounded · 6</div></div>
+        <div class="bg-surface border border-border-soft p-4 flex flex-col items-center gap-2 rounded-lg"><div class="w-14 h-14 bg-qp-red/15 border border-qp-red/30 rounded-lg"></div><div class="text-[10px] font-mono text-text-3">lg · 8</div></div>
+        <div class="bg-surface border border-border-soft p-4 flex flex-col items-center gap-2 rounded-xl"><div class="w-14 h-14 bg-qp-red/15 border border-qp-red/30 rounded-xl"></div><div class="text-[10px] font-mono text-text-3">xl · 12</div></div>
+        <div class="bg-surface border border-border-soft p-4 flex flex-col items-center gap-2 rounded-2xl"><div class="w-14 h-14 bg-qp-red/15 border border-qp-red/30 rounded-2xl"></div><div class="text-[10px] font-mono text-text-3">2xl · 16</div></div>
+        <div class="bg-surface border border-border-soft p-4 flex flex-col items-center gap-2" style="border-radius:22px;"><div class="w-14 h-14 bg-qp-red/15 border border-qp-red/30" style="border-radius:22px;"></div><div class="text-[10px] font-mono text-text-3">stage · 22</div></div>
+        <div class="bg-surface border border-border-soft p-4 flex flex-col items-center gap-2 rounded-full"><div class="w-14 h-14 bg-qp-red/15 border border-qp-red/30 rounded-full"></div><div class="text-[10px] font-mono text-text-3">full · pill</div></div>
+      </div>
+    </section>
+
+    <!-- ─── ELEVATION ────────────────────────────────── -->
+    <section id="elevation">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Elevation</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Four utility shadows plus one tinted CTA glow. Use the smallest possible shadow &mdash; <span class="font-mono text-[12px]">qp-sm</span> for resting cards, <span class="font-mono text-[12px]">qp-md</span> on hover, <span class="font-mono text-[12px]">qp-lg</span> for modals.</p>
+
+      <div class="mt-6 grid grid-cols-5 gap-4">
+        <div class="bg-surface rounded-2xl p-5 h-32 flex items-end shadow-qp-sm"><div><div class="text-[10px] font-bold uppercase tracking-wider text-text-3">Resting</div><div class="font-mono text-[11px] text-text-1 mt-0.5">shadow-qp-sm</div></div></div>
+        <div class="bg-surface rounded-2xl p-5 h-32 flex items-end shadow-qp-md"><div><div class="text-[10px] font-bold uppercase tracking-wider text-text-3">Hover</div><div class="font-mono text-[11px] text-text-1 mt-0.5">shadow-qp-md</div></div></div>
+        <div class="bg-surface rounded-2xl p-5 h-32 flex items-end shadow-qp-lg"><div><div class="text-[10px] font-bold uppercase tracking-wider text-text-3">Modal</div><div class="font-mono text-[11px] text-text-1 mt-0.5">shadow-qp-lg</div></div></div>
+        <div class="bg-qp-red rounded-2xl p-5 h-32 flex items-end shadow-qp-btn"><div><div class="text-[10px] font-bold uppercase tracking-wider text-white/70">CTA glow</div><div class="font-mono text-[11px] text-white mt-0.5">shadow-qp-btn</div></div></div>
+        <div class="bg-qp-black rounded-2xl p-5 h-32 flex items-end" style="box-shadow:0 40px 120px rgba(0,0,0,0.55),0 10px 40px rgba(0,0,0,0.35);"><div><div class="text-[10px] font-bold uppercase tracking-wider text-white/70">Stage</div><div class="font-mono text-[11px] text-white mt-0.5">shadow-qp-stage</div></div></div>
+      </div>
+    </section>
+
+    <!-- ─── ICONS ────────────────────────────────────── -->
+    <section id="icons">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Iconography</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">All icons are 24&times;24 line drawings with 1.8 px stroke and round joins/caps. Use them at 14&ndash;22 px in dense UI, up to 44 px in service tiles. Inherits <span class="font-mono text-[12px]">currentColor</span>.</p>
+      <div class="mt-6 grid grid-cols-6 gap-2 bg-surface border border-border-soft rounded-2xl p-3" id="iconGrid"></div>
+    </section>
+
+    <!-- ─── BUTTONS ──────────────────────────────────── -->
+    <section id="buttons">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Buttons</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Primary actions use the red brand color and the tinted CTA shadow. Ghost is the default low-emphasis style. Cashier-grade tap targets &mdash; minimum 44 px height.</p>
+
+      <h3 class="mt-7 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Primary &amp; ghost</h3>
+      <div class="mt-3 bg-surface border border-border-soft rounded-2xl p-6 flex flex-wrap items-center gap-3">
+        <button class="h-11 px-6 rounded-xl bg-qp-red text-white text-[13px] font-bold shadow-qp-btn hover:brightness-95 active:translate-y-px transition-all">Continue</button>
+        <button class="h-11 px-6 rounded-xl bg-qp-red text-white text-[13px] font-bold shadow-qp-btn inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4"><use href="#i-plus"/></svg> Add SKU
+        </button>
+        <button disabled class="h-11 px-6 rounded-xl bg-border-strong text-text-3 text-[13px] font-bold cursor-not-allowed">Disabled</button>
+        <button class="h-11 px-5 rounded-xl text-[13px] font-semibold text-text-2 hover:bg-surface-2 hover:text-text-1 inline-flex items-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4"><use href="#i-back"/></svg> Back
+        </button>
+        <button class="h-11 px-5 rounded-xl text-[13px] font-semibold text-text-2 hover:bg-surface-2 hover:text-text-1 transition-colors">Cancel</button>
+      </div>
+
+      <h3 class="mt-6 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Icon buttons</h3>
+      <div class="mt-3 bg-surface border border-border-soft rounded-2xl p-6 flex flex-wrap items-center gap-3">
+        <button class="w-10 h-10 grid place-items-center rounded-xl bg-surface border border-border-soft text-text-2 hover:text-text-1 hover:border-border-strong transition-colors" title="Back"><svg class="w-[18px] h-[18px]"><use href="#i-back"/></svg></button>
+        <button class="w-9 h-9 grid place-items-center rounded-lg text-text-2 hover:bg-surface-2 hover:text-text-1 transition-colors"><svg class="w-[18px] h-[18px]"><use href="#i-bell"/></svg></button>
+        <button class="w-11 h-11 grid place-items-center rounded-lg text-text-2 hover:bg-surface hover:text-qp-red transition-colors border border-border-soft hover:border-qp-red active:translate-y-px"><svg class="w-[18px] h-[18px]"><use href="#i-edit"/></svg></button>
+        <button class="w-12 h-[46px] rounded-lg bg-qp-black text-qp-yellow grid place-items-center hover:brightness-110 active:translate-y-px transition-all" title="Scan"><svg class="w-[18px] h-[18px]"><use href="#i-qr"/></svg></button>
+        <button class="w-11 h-11 grid place-items-center rounded-xl bg-qp-sage text-white shadow-qp-sm"><svg class="w-[18px] h-[18px]"><use href="#i-check"/></svg></button>
+      </div>
+
+      <h3 class="mt-6 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Mega CTA · cart total &amp; payment methods</h3>
+      <div class="mt-3 grid grid-cols-[1fr_360px] gap-3">
+        <button class="w-full h-[52px] rounded-xl bg-qp-red text-white text-sm font-bold tracking-tight-2 shadow-qp-btn hover:brightness-95 active:translate-y-px transition-all">Charge &middot; $148.42</button>
+        <div class="grid grid-cols-4 gap-2">
+          <button class="flex flex-col items-center justify-center gap-1.5 py-3.5 rounded-xl border bg-surface-2 border-border-soft text-text-2 hover:border-border-strong hover:text-text-1 transition-all"><svg class="w-6 h-6"><use href="#i-cash"/></svg><span class="text-[11px] font-semibold">Cash</span></button>
+          <button class="flex flex-col items-center justify-center gap-1.5 py-3.5 rounded-xl border bg-highlight border-qp-red text-text-1 shadow-qp-sm"><svg class="w-6 h-6"><use href="#i-card"/></svg><span class="text-[11px] font-semibold">Card</span></button>
+          <button class="flex flex-col items-center justify-center gap-1.5 py-3.5 rounded-xl border bg-surface-2 border-border-soft text-text-2"><svg class="w-6 h-6"><use href="#i-tap"/></svg><span class="text-[11px] font-semibold">Tap</span></button>
+          <button class="flex flex-col items-center justify-center gap-1.5 py-3.5 rounded-xl border bg-surface-2 border-border-soft text-text-2"><svg class="w-6 h-6"><use href="#i-qr"/></svg><span class="text-[11px] font-semibold">QR</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── INPUTS ───────────────────────────────────── -->
+    <section id="inputs">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Inputs &amp; fields</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">All inputs share the same ring style &mdash; <span class="font-mono text-[12px]">focus:border-qp-red focus:ring-2 focus:ring-[rgba(185,35,29,0.12)]</span>. Always pair with a 10&nbsp;px uppercase label.</p>
+
+      <div class="mt-6 grid grid-cols-2 gap-5">
+        <div class="bg-surface border border-border-soft rounded-2xl p-5">
+          <label class="block text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-1.5">Customer email</label>
+          <input value="alvarez@example.com" class="w-full bg-surface border border-border-soft rounded-lg text-[13px] py-3 px-3 text-text-1 placeholder:text-text-3 outline-none focus:border-qp-red focus:ring-2 focus:ring-[rgba(185,35,29,0.12)] transition-colors">
+          <div class="text-[11px] text-text-3 mt-1.5">Used for receipt and account creation.</div>
+        </div>
+
+        <div class="bg-surface border border-border-soft rounded-2xl p-5">
+          <label class="block text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-1.5">SIM &middot; ICCID</label>
+          <div class="flex gap-2">
+            <input value="8901 4104 2233 0091" class="w-full bg-surface border border-border-soft rounded-lg text-[13px] py-3 px-3 text-text-1 font-mono tabular-nums outline-none focus:border-qp-red focus:ring-2 focus:ring-[rgba(185,35,29,0.12)] transition-colors">
+            <button class="w-12 h-[46px] rounded-lg bg-qp-black text-qp-yellow grid place-items-center"><svg class="w-[18px] h-[18px]"><use href="#i-qr"/></svg></button>
+          </div>
+          <div class="text-[11px] text-text-3 mt-1.5">Scan the barcode on the SIM pack or enter manually.</div>
+        </div>
+
+        <div class="bg-surface border border-border-soft rounded-2xl p-5">
+          <label class="block text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-1.5">Big numeric · amount tendered</label>
+          <input value="40.00" class="w-full bg-surface border border-border-soft rounded-lg text-[22px] font-semibold py-3.5 px-4 tracking-[0.1em] font-mono tabular-nums text-text-1 outline-none focus:border-qp-red focus:ring-2 focus:ring-[rgba(185,35,29,0.12)] transition-colors">
+        </div>
+
+        <div class="bg-surface border border-border-soft rounded-2xl p-5">
+          <label class="block text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-1.5">Carrier</label>
+          <div class="relative">
+            <select class="w-full h-[46px] px-3 pr-9 bg-surface border border-border-soft rounded-lg text-[13px] text-text-1 appearance-none outline-none focus:border-qp-red focus:ring-2 focus:ring-[rgba(185,35,29,0.12)] transition-colors">
+              <option>AT&amp;T Prepaid</option><option>Cricket</option><option>T-Mobile</option><option>Verizon</option>
+            </select>
+            <svg class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-text-3 pointer-events-none"><use href="#i-chev-down"/></svg>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-border-soft rounded-2xl p-5 col-span-2">
+          <label class="block text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-1.5">IMEI list · multi-line</label>
+          <textarea rows="4" placeholder="One IMEI per line — scan or paste" class="w-full px-3 py-3 bg-surface border border-border-soft rounded-lg text-[12px] font-mono text-text-1 placeholder:text-text-3 outline-none focus:border-qp-red focus:ring-2 focus:ring-[rgba(185,35,29,0.12)] transition-colors resize-y">353218210943821
+353218210943922
+353218210943876</textarea>
+        </div>
+
+        <div class="bg-surface border border-border-soft rounded-2xl p-5">
+          <label class="block text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-1.5">Search · inline</label>
+          <div class="flex items-center gap-2 px-3.5 h-10 bg-surface border border-border-soft rounded-xl focus-within:border-qp-red focus-within:ring-2 focus-within:ring-[rgba(185,35,29,0.12)] transition-all">
+            <svg class="w-4 h-4 text-text-3"><use href="#i-search"/></svg>
+            <input class="flex-1 bg-transparent border-none outline-none text-[13px] text-text-1 placeholder:text-text-3" placeholder="Search services, customers&hellip;">
+            <kbd class="text-[10px] font-mono font-semibold text-text-3 bg-surface-2 border border-border-soft rounded px-1.5 py-0.5">&#8984;K</kbd>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-border-soft rounded-2xl p-5">
+          <label class="block text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-1.5">Field states</label>
+          <input placeholder="Empty state" class="w-full bg-surface border border-border-soft rounded-lg text-[13px] py-3 px-3 text-text-1 placeholder:text-text-3 outline-none">
+          <input value="Active &middot; focused" class="mt-2 w-full bg-surface rounded-lg text-[13px] py-3 px-3 text-text-1 outline-none border-2 border-qp-red ring-2 ring-[rgba(185,35,29,0.12)]">
+          <input value="Disabled" disabled class="mt-2 w-full bg-surface-2 border border-border-soft rounded-lg text-[13px] py-3 px-3 text-text-3 outline-none cursor-not-allowed">
+          <div class="mt-2 w-full bg-surface rounded-lg text-[13px] py-3 px-3 outline-none border-2 border-qp-red text-qp-red font-medium">Error &middot; account not found</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SELECTION ────────────────────────────────── -->
+    <section id="selection">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Selection</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Checkboxes, radios, and a toggle switch &mdash; all tinted with <span class="font-mono text-[12px]">qp-red</span> when active.</p>
+
+      <div class="mt-6 grid grid-cols-3 gap-3">
+        <!-- Checkbox card -->
+        <label class="flex items-start gap-3 p-3 bg-surface border border-border-soft rounded-xl cursor-pointer hover:border-border-strong transition-colors">
+          <input type="checkbox" checked class="mt-0.5 w-4 h-4 rounded border-border-strong text-qp-red focus:ring-[rgba(185,35,29,0.18)]">
+          <div class="min-w-0">
+            <div class="text-[13px] font-semibold text-text-1">Serialized SKU</div>
+            <div class="text-[11px] text-text-2 mt-0.5">Track each unit by IMEI/serial</div>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-3 p-3 bg-surface border border-border-soft rounded-xl cursor-pointer hover:border-border-strong transition-colors">
+          <input type="checkbox" class="mt-0.5 w-4 h-4 rounded border-border-strong text-qp-red focus:ring-[rgba(185,35,29,0.18)]">
+          <div class="min-w-0">
+            <div class="text-[13px] font-semibold text-text-1">Non-revenue (NR)</div>
+            <div class="text-[11px] text-text-2 mt-0.5">Promo or free items</div>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-3 p-3 bg-surface border border-border-soft rounded-xl cursor-pointer hover:border-border-strong transition-colors">
+          <input type="checkbox" checked class="mt-0.5 w-4 h-4 rounded border-border-strong text-qp-red focus:ring-[rgba(185,35,29,0.18)]">
+          <div class="min-w-0">
+            <div class="text-[13px] font-semibold text-text-1">Discounts allowed</div>
+            <div class="text-[11px] text-text-2 mt-0.5">Cashier override permitted</div>
+          </div>
+        </label>
+
+        <!-- Radio group -->
+        <div class="bg-surface border border-border-soft rounded-xl p-3 col-span-2">
+          <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-2.5">Number mode</div>
+          <div class="flex gap-2">
+            <label class="flex-1 flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-highlight border border-qp-red cursor-pointer">
+              <input type="radio" name="num" checked class="w-4 h-4 text-qp-red focus:ring-[rgba(185,35,29,0.18)]">
+              <span class="text-[13px] font-semibold">New number</span>
+            </label>
+            <label class="flex-1 flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-surface border border-border-soft cursor-pointer hover:border-border-strong">
+              <input type="radio" name="num" class="w-4 h-4 text-qp-red focus:ring-[rgba(185,35,29,0.18)]">
+              <span class="text-[13px] font-semibold text-text-2">Port-in</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Toggle switch -->
+        <div class="bg-surface border border-border-soft rounded-xl p-3 flex items-center gap-3">
+          <button id="sw1" class="relative w-11 h-6 rounded-full bg-qp-red transition-colors" onclick="this.classList.toggle('bg-qp-red');this.classList.toggle('bg-border-strong');this.firstElementChild.classList.toggle('translate-x-5');">
+            <span class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow translate-x-5 transition-transform"></span>
+          </button>
+          <div>
+            <div class="text-[13px] font-semibold">AutoPay enrollment</div>
+            <div class="text-[11px] text-text-3">Saves $5/mo next cycle</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="mt-7 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Choice rows · ChoiceList</h3>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Touch-first replacement for a segmented control when each option needs an explanation or the screen is used on a POS terminal. Rows are a minimum 52px tall, stack full-width (or two-up in a form grid), and carry a one-line consequence under the label. Use the compact radio group above only when the labels are self-explanatory and space is tight.</p>
+      <div class="mt-3 bg-surface-2 border border-border-soft rounded-2xl p-6">
+        <div class="max-w-[420px]">
+          <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-2">All transactions require</div>
+          <div class="grid gap-1.5" id="ds-choice">
+            <button type="button" class="ds-choice flex items-center gap-3 min-h-[52px] px-3.5 py-2.5 rounded-xl border text-left transition-all bg-surface border-border-soft hover:border-border-strong">
+              <span class="dot w-[18px] h-[18px] rounded-full border-2 border-border-strong grid place-items-center flex-shrink-0"></span>
+              <span class="min-w-0"><span class="lbl block text-[13px] font-semibold text-text-2">No authorization</span><span class="sub block text-[11.5px] text-text-3 leading-snug mt-0.5">Fastest checkout — sale completes straight away.</span></span>
+            </button>
+            <button type="button" class="ds-choice flex items-center gap-3 min-h-[52px] px-3.5 py-2.5 rounded-xl border text-left transition-all bg-highlight border-qp-red shadow-qp-sm" data-on>
+              <span class="dot w-[18px] h-[18px] rounded-full border-2 border-qp-red grid place-items-center flex-shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-qp-red"></span></span>
+              <span class="min-w-0"><span class="lbl block text-[13px] font-semibold text-text-1">Confirmation</span><span class="sub block text-[11.5px] text-text-2 leading-snug mt-0.5">Cashier taps to confirm before the sale posts.</span></span>
+            </button>
+            <button type="button" class="ds-choice flex items-center gap-3 min-h-[52px] px-3.5 py-2.5 rounded-xl border text-left transition-all bg-surface border-border-soft hover:border-border-strong">
+              <span class="dot w-[18px] h-[18px] rounded-full border-2 border-border-strong grid place-items-center flex-shrink-0"></span>
+              <span class="min-w-0"><span class="lbl block text-[13px] font-semibold text-text-2">Password</span><span class="sub block text-[11.5px] text-text-3 leading-snug mt-0.5">Account password required on every sale.</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <script>document.getElementById('ds-choice').addEventListener('click',function(e){var b=e.target.closest('.ds-choice');if(!b)return;this.querySelectorAll('.ds-choice').forEach(function(x){var on=x===b;x.className='ds-choice flex items-center gap-3 min-h-[52px] px-3.5 py-2.5 rounded-xl border text-left transition-all '+(on?'bg-highlight border-qp-red shadow-qp-sm':'bg-surface border-border-soft hover:border-border-strong');x.querySelector('.dot').className='dot w-[18px] h-[18px] rounded-full border-2 grid place-items-center flex-shrink-0 '+(on?'border-qp-red':'border-border-strong');x.querySelector('.dot').innerHTML=on?'<span class="w-2.5 h-2.5 rounded-full bg-qp-red"></span>':'';x.querySelector('.lbl').className='lbl block text-[13px] font-semibold '+(on?'text-text-1':'text-text-2');x.querySelector('.sub').className='sub block text-[11.5px] leading-snug mt-0.5 '+(on?'text-text-2':'text-text-3');});});</script>
+    </section>
+    <section id="segmented">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Segmented &amp; tabs</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Use the segmented control for 2&ndash;4 mutually-exclusive choices. Inactive tabs stay borderless on a tinted track.</p>
+
+      <h3 class="mt-7 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Segmented control · Seg</h3>
+      <div class="mt-3 bg-surface border border-border-soft rounded-2xl p-6 flex flex-wrap items-center gap-4">
+        <div class="flex bg-surface-2 border border-border-soft rounded-xl p-1 gap-0.5 w-fit">
+          <button class="px-4 py-2 rounded-lg text-[13px] font-semibold bg-surface text-text-1 shadow-qp-sm">My Inventory</button>
+          <button class="px-4 py-2 rounded-lg text-[13px] font-semibold text-text-2 hover:text-text-1">Receive</button>
+          <button class="px-4 py-2 rounded-lg text-[13px] font-semibold text-text-2 hover:text-text-1">SKUs</button>
+        </div>
+        <div class="flex bg-surface-2 border border-border-soft rounded-xl p-1 gap-0.5 w-fit">
+          <button class="px-4 py-2 rounded-lg text-[13px] font-semibold text-text-2">+ Add to stock</button>
+          <button class="px-4 py-2 rounded-lg text-[13px] font-semibold bg-surface text-text-1 shadow-qp-sm">&minus; Remove from stock</button>
+        </div>
+        <div role="tablist" class="flex bg-surface-2 border border-border-soft rounded-full p-0.5 text-[11px] font-semibold">
+          <button class="px-2.5 py-1 rounded-full bg-text-1 text-bg">EN</button>
+          <button class="px-2.5 py-1 rounded-full text-text-2">ES</button>
+        </div>
+      </div>
+
+      <h3 class="mt-6 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Category chips · Bill Pay</h3>
+      <div class="mt-3 bg-surface border border-border-soft rounded-2xl p-6 flex flex-wrap gap-1.5">
+        <button class="inline-flex items-center gap-2 px-3 h-9 rounded-full border bg-text-1 text-bg border-text-1 text-[12px] font-semibold">All <span class="text-[10px] font-bold px-1.5 rounded bg-bg/20">28</span></button>
+        <button class="inline-flex items-center gap-2 px-3 h-9 rounded-full border text-[12px] font-semibold" style="border-color:#E45526;background:#E4552614;color:#E45526;">Electric <span class="text-[10px] font-bold px-1.5 rounded" style="background:#E4552622;">7</span></button>
+        <button class="inline-flex items-center gap-2 px-3 h-9 rounded-full border bg-surface border-border-soft text-text-2 text-[12px] font-semibold hover:border-border-strong">Water <span class="text-[10px] font-bold px-1.5 rounded bg-surface-2 text-text-3">3</span></button>
+        <button class="inline-flex items-center gap-2 px-3 h-9 rounded-full border bg-surface border-border-soft text-text-2 text-[12px] font-semibold">Cable / Internet <span class="text-[10px] font-bold px-1.5 rounded bg-surface-2 text-text-3">5</span></button>
+        <button class="inline-flex items-center gap-2 px-3 h-9 rounded-full border bg-surface border-border-soft text-text-2 text-[12px] font-semibold">Wireless <span class="text-[10px] font-bold px-1.5 rounded bg-surface-2 text-text-3">4</span></button>
+        <button class="inline-flex items-center gap-2 px-3 h-9 rounded-full border bg-surface border-border-soft text-text-2 text-[12px] font-semibold">Insurance <span class="text-[10px] font-bold px-1.5 rounded bg-surface-2 text-text-3">2</span></button>
+        <button class="inline-flex items-center gap-2 px-3 h-9 rounded-full border bg-surface border-border-soft text-text-2 text-[12px] font-semibold">Government <span class="text-[10px] font-bold px-1.5 rounded bg-surface-2 text-text-3">3</span></button>
+      </div>
+    </section>
+
+    <!-- ─── KEYPAD ───────────────────────────────────── -->
+    <section id="keypad">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Numeric keypad</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">A 3&times;4 grid of 60&nbsp;px keys. Delete swaps to a red destructive state on hover. The matching display uses Geist Mono at 34&nbsp;px with a blinking caret.</p>
+
+      <div class="mt-6 grid grid-cols-[1fr_auto] gap-6 items-start bg-surface border border-border-soft rounded-2xl p-6">
+        <div class="bg-surface-2 border border-border-soft rounded-2xl p-5">
+          <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-2">Enter phone number</div>
+          <div class="font-mono text-[34px] font-bold tabular-nums tracking-tight-3 text-text-1 flex items-center gap-1">
+            <span>(305) 555-01</span><span class="text-text-3">&bull;&bull;</span><span class="inline-block w-0.5 h-7 bg-qp-red animate-pulse ml-1"></span>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 w-[260px]">
+          <button class="h-[60px] rounded-xl bg-surface-2 border border-border-soft text-text-1 text-xl font-semibold">1</button>
+          <button class="h-[60px] rounded-xl bg-surface-2 border border-border-soft text-text-1 text-xl font-semibold">2</button>
+          <button class="h-[60px] rounded-xl bg-surface-2 border border-border-soft text-text-1 text-xl font-semibold">3</button>
+          <button class="h-[60px] rounded-xl bg-surface-2 border border-border-soft text-text-1 text-xl font-semibold">4</button>
+          <button class="h-[60px] rounded-xl bg-surface-2 border border-border-soft text-text-1 text-xl font-semibold">5</button>
+          <button class="h-[60px] rounded-xl bg-surface-2 border border-border-soft text-text-1 text-xl font-semibold">6</button>
+          <button class="h-[60px] rounded-xl bg-surface-2 border border-border-soft text-text-1 text-xl font-semibold">7</button>
+          <button class="h-[60px] rounded-xl bg-surface-2 border border-border-soft text-text-1 text-xl font-semibold">8</button>
+          <button class="h-[60px] rounded-xl bg-surface-2 border border-border-soft text-text-1 text-xl font-semibold">9</button>
+          <div></div>
+          <button class="h-[60px] rounded-xl bg-surface-2 border border-border-soft text-text-1 text-xl font-semibold">0</button>
+          <button class="h-[60px] rounded-xl bg-qp-red/10 border border-qp-red/40 text-qp-red grid place-items-center"><svg class="w-5 h-5"><use href="#i-delete"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── BADGES & PILLS ─────────────────────────── -->
+    <section id="badges">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Badges &amp; pills</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Tiny status surfaces. The "Flag" pattern is uppercase 9&nbsp;px text on a 10% tint of the color. Status dot pills carry an outer glow.</p>
+
+      <h3 class="mt-7 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">SKU &amp; row flags</h3>
+      <div class="mt-3 bg-surface border border-border-soft rounded-2xl p-6 flex flex-wrap items-center gap-2">
+        <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-qp-sage/10 text-qp-sage">SN</span>
+        <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-qp-yellow/15 text-[#8A6A00]">DISC</span>
+        <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-text-3/10 text-text-3">NR</span>
+        <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-qp-red/10 text-qp-red">OFF</span>
+        <span class="text-[9px] font-bold uppercase tracking-wider text-qp-red bg-qp-red/10 px-1.5 py-0.5 rounded">Popular</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded" style="color:#E45526;background:#E4552614;">PHONES</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded" style="color:#168B6A;background:#168B6A14;">SIM</span>
+      </div>
+
+      <h3 class="mt-6 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Status pills</h3>
+      <div class="mt-3 bg-surface border border-border-soft rounded-2xl p-6 flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-qp-sage bg-qp-sage/10 px-2.5 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-qp-sage shadow-[0_0_0_3px_rgba(22,139,106,0.18)]"></span>
+          Online
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-qp-red bg-qp-red/10 px-2.5 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-qp-red shadow-[0_0_0_3px_rgba(185,35,29,0.18)]"></span>
+          Offline
+        </span>
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold border" style="color:#168B6A;background:rgba(22,139,106,0.12);border-color:rgba(22,139,106,0.3);">in 12d</span>
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold border" style="color:#8A6A00;background:rgba(250,174,66,0.2);border-color:rgba(250,174,66,0.4);">in 5d</span>
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold border bg-qp-red/12 text-qp-red border-qp-red/25">2d overdue</span>
+      </div>
+
+      <h3 class="mt-6 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Counter, kbd, keyboard hint</h3>
+      <div class="mt-3 bg-surface border border-border-soft rounded-2xl p-6 flex flex-wrap items-center gap-3">
+        <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-qp-red text-white text-[10px] font-bold">3</span>
+        <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-text-1 text-bg text-[10px] font-bold">12</span>
+        <kbd class="text-[10px] font-mono font-semibold text-text-3 bg-surface-2 border border-border-soft rounded px-1.5 py-0.5">F2</kbd>
+        <kbd class="text-[10px] font-mono font-semibold text-text-3 bg-surface-2 border border-border-soft rounded px-1.5 py-0.5">&#8984;K</kbd>
+        <kbd class="text-[10px] font-mono font-semibold text-text-3 bg-surface-2 border border-border-soft rounded px-1.5 py-0.5">&crarr; F2</kbd>
+      </div>
+    </section>
+
+    <!-- ─── AVATARS / LOGOS ───────────────────────── -->
+    <section id="avatars">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Avatars &amp; brand tiles</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Customer initials, biller logos, and the cashier avatar all follow the same pattern: tinted square, initials in extrabold, optional category-badge corner.</p>
+
+      <div class="mt-6 grid grid-cols-2 gap-3">
+        <!-- Customer avatars -->
+        <div class="bg-surface border border-border-soft rounded-2xl p-5">
+          <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-3">Customer avatars</div>
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full grid place-items-center font-extrabold tracking-tight-2 text-[14px]" style="background:#B9231D14;color:#B9231D;border:1px solid #B9231D33;">MA</div>
+            <div class="w-11 h-11 rounded-full grid place-items-center font-extrabold tracking-tight-2 text-[14px]" style="background:#168B6A14;color:#168B6A;border:1px solid #168B6A33;">JM</div>
+            <div class="w-11 h-11 rounded-full grid place-items-center font-extrabold tracking-tight-2 text-[14px]" style="background:#E4552614;color:#E45526;border:1px solid #E4552633;">RS</div>
+            <div class="w-11 h-11 rounded-full grid place-items-center font-extrabold tracking-tight-2 text-[14px]" style="background:#0F3D3514;color:#0F3D35;border:1px solid #0F3D3533;">KL</div>
+            <div class="w-11 h-11 rounded-full grid place-items-center text-text-3 bg-surface-2 border border-border-soft"><svg class="w-5 h-5"><use href="#i-users"/></svg></div>
+          </div>
+        </div>
+
+        <!-- Biller logo -->
+        <div class="bg-surface border border-border-soft rounded-2xl p-5">
+          <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-3">Biller logo · square + category dot</div>
+          <div class="flex items-center gap-4">
+            <div class="grid place-items-center font-extrabold tracking-tight-2 relative" style="width:44px;height:44px;border-radius:10px;background:#E4552614;border:1px solid #E4552633;color:#E45526;font-size:15px;">
+              <span>FP</span>
+              <span class="absolute grid place-items-center text-white" style="right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:#E45526;box-shadow:0 0 0 2px var(--surface);"><svg style="width:10px;height:10px;"><use href="#i-bolt"/></svg></span>
+            </div>
+            <div class="grid place-items-center font-extrabold tracking-tight-2 relative" style="width:44px;height:44px;border-radius:10px;background:#168B6A14;border:1px solid #168B6A33;color:#168B6A;font-size:15px;">
+              <span>WS</span>
+              <span class="absolute grid place-items-center text-white" style="right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:#168B6A;box-shadow:0 0 0 2px var(--surface);"><svg style="width:10px;height:10px;"><use href="#i-drop"/></svg></span>
+            </div>
+            <div class="grid place-items-center font-extrabold tracking-tight-2 relative" style="width:44px;height:44px;border-radius:10px;background:#0F3D3514;border:1px solid #0F3D3533;color:#0F3D35;font-size:15px;">
+              <span>XF</span>
+              <span class="absolute grid place-items-center text-white" style="right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:#0F3D35;box-shadow:0 0 0 2px var(--surface);"><svg style="width:10px;height:10px;"><use href="#i-wifi"/></svg></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carrier placeholder tiles -->
+        <div class="bg-surface border border-border-soft rounded-2xl p-5 col-span-2">
+          <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-3">Carrier logo · placeholder while real logos load</div>
+          <div class="grid grid-cols-6 gap-2.5">
+            <div class="bg-surface-2 border border-border-soft rounded-xl py-[18px] grid place-items-center min-h-[72px]"><div class="font-extrabold text-[14px]" style="color:#00A8E0;">AT&amp;T</div></div>
+            <div class="bg-surface-2 border border-border-soft rounded-xl py-[18px] grid place-items-center min-h-[72px]"><div class="font-extrabold text-[14px]" style="color:#E20074;">T&middot;Mobile</div></div>
+            <div class="bg-surface-2 border border-border-soft rounded-xl py-[18px] grid place-items-center min-h-[72px]"><div class="font-extrabold text-[14px]" style="color:#CD040B;">Verizon</div></div>
+            <div class="bg-surface-2 border border-border-soft rounded-xl py-[18px] grid place-items-center min-h-[72px]"><div class="font-extrabold text-[14px]" style="color:#62B845;">Cricket</div></div>
+            <div class="bg-surface-2 border border-border-soft rounded-xl py-[18px] grid place-items-center min-h-[72px]"><div class="font-extrabold text-[14px]" style="color:#FF7900;">Metro</div></div>
+            <div class="bg-surface-2 border border-border-soft rounded-xl py-[18px] grid place-items-center min-h-[72px]"><div class="font-extrabold text-[14px]" style="color:#B9231D;">Boost</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CARDS ────────────────────────────────────── -->
+    <section id="cards">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Cards</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Three card densities &mdash; the elevated FlowCard, the inset FlowSection on a tinted surface, and the compact ReviewCard for summary grids.</p>
+
+      <div class="mt-6 grid grid-cols-2 gap-4">
+        <!-- FlowCard -->
+        <div class="bg-surface border border-border-soft rounded-2xl shadow-qp-sm p-6">
+          <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-1">FlowCard</div>
+          <div class="text-[15px] font-bold tracking-tight-2">Select carrier</div>
+          <p class="text-[12px] text-text-2 mt-1">Pick the wireless carrier you&apos;re activating service on.</p>
+          <div class="mt-4 h-16 rounded-xl bg-surface-2 border border-border-soft"></div>
+        </div>
+
+        <!-- FlowSection -->
+        <div class="bg-surface-2 border border-border-soft rounded-xl p-5">
+          <div class="flex items-start gap-3 mb-3.5">
+            <div class="w-7 h-7 rounded-full bg-text-1 text-bg grid place-items-center text-[12px] font-bold">1</div>
+            <div>
+              <div class="text-[14px] font-bold tracking-tight-2 text-text-1">SIM Type</div>
+              <div class="text-[11px] text-text-2 mt-0.5">Physical SIM or eSIM QR</div>
+            </div>
+          </div>
+          <div class="h-12 rounded-lg bg-surface border border-border-soft"></div>
+        </div>
+
+        <!-- ReviewCard -->
+        <div class="bg-surface-2 border border-border-soft rounded-xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-1.5">Plan</div>
+          <div class="text-[15px] font-semibold text-text-1">Unlimited Premium</div>
+          <div class="text-[11px] text-text-2 mt-1">Unlimited talk &middot; text &middot; 50 GB high-speed</div>
+        </div>
+
+        <!-- Found-card -->
+        <div class="rounded-xl p-5" style="background:rgba(22,139,106,0.06);border:1px solid rgba(22,139,106,0.25);">
+          <div class="inline-flex items-center gap-2 mb-3 text-[11px] font-bold uppercase tracking-wider text-qp-sage">
+            <span class="w-2 h-2 rounded-full bg-qp-sage shadow-[0_0_0_3px_rgba(22,139,106,0.18)]"></span>
+            Account found
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div><div class="text-[10px] font-bold uppercase text-text-3">Customer</div><div class="text-[14px] font-semibold mt-1">M. ALVAREZ</div></div>
+            <div><div class="text-[10px] font-bold uppercase text-text-3">Balance</div><div class="text-[18px] font-extrabold num mt-1">$84.20</div></div>
+            <div><div class="text-[10px] font-bold uppercase text-text-3">Due</div><div class="text-[14px] font-semibold mt-1">May 20, 2026</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── KPI ─────────────────────────────────────── -->
+    <section id="kpi">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">KPI &amp; metrics</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">The KPI card mixes a 10&nbsp;px uppercase label, a 24&nbsp;px mono value, and an inline 16&nbsp;px icon. Tint the border in red when the metric is in alert.</p>
+
+      <div class="mt-6 grid grid-cols-5 gap-3">
+        <div class="bg-surface border border-border-soft rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3"><div class="text-[10px] font-bold uppercase tracking-wider text-text-3">Active SKUs</div><svg class="w-4 h-4 text-text-1"><use href="#i-barcode"/></svg></div>
+          <div class="text-[24px] font-extrabold tracking-tight-3 num text-text-1">182</div>
+        </div>
+        <div class="bg-surface border border-border-soft rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3"><div class="text-[10px] font-bold uppercase tracking-wider text-text-3">On hand</div><svg class="w-4 h-4 text-text-1"><use href="#i-box"/></svg></div>
+          <div class="text-[24px] font-extrabold tracking-tight-3 num text-text-1">2,341</div>
+        </div>
+        <div class="bg-surface border border-border-soft rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3"><div class="text-[10px] font-bold uppercase tracking-wider text-text-3">Value</div><svg class="w-4 h-4 text-qp-sage"><use href="#i-trend"/></svg></div>
+          <div class="text-[24px] font-extrabold tracking-tight-3 num text-qp-sage">$48,210</div>
+        </div>
+        <div class="bg-surface border-qp-red border rounded-2xl p-4 shadow-qp-sm">
+          <div class="flex items-center justify-between mb-3"><div class="text-[10px] font-bold uppercase tracking-wider text-text-3">Low stock</div><svg class="w-4 h-4 text-qp-red"><use href="#i-warning"/></svg></div>
+          <div class="text-[24px] font-extrabold tracking-tight-3 num text-qp-red">7</div>
+        </div>
+        <div class="bg-surface border border-border-soft rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3"><div class="text-[10px] font-bold uppercase tracking-wider text-text-3">Serialized</div><svg class="w-4 h-4 text-text-1"><use href="#i-sim"/></svg></div>
+          <div class="text-[24px] font-extrabold tracking-tight-3 num text-text-1">46</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TILES ───────────────────────────────────── -->
+    <section id="tiles">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Service tiles</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Big tap targets on the home screen. Each tile gets a tinted icon halo (one of six accents) and a keyboard shortcut in the top-right.</p>
+
+      <div class="mt-6 grid grid-cols-3 gap-3">
+        <button class="group relative bg-surface border border-border-soft rounded-2xl p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-qp-md">
+          <div class="w-11 h-11 rounded-xl grid place-items-center mb-3.5 bg-qp-red/10 text-qp-red"><svg class="w-[22px] h-[22px]"><use href="#i-refill"/></svg></div>
+          <h4 class="text-[15px] font-bold tracking-tight-2">Refill / Top-up</h4>
+          <p class="text-[12px] text-text-2 mt-1">Recharge an active prepaid line</p>
+          <div class="absolute top-4 right-4 text-[10px] font-mono font-semibold text-text-3 bg-surface-2 border border-border-soft rounded px-1.5 py-0.5">F2</div>
+        </button>
+        <button class="group relative bg-surface border border-border-soft rounded-2xl p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-qp-md">
+          <div class="w-11 h-11 rounded-xl grid place-items-center mb-3.5 bg-qp-yellow/15 text-[#8A6A00]"><svg class="w-[22px] h-[22px]"><use href="#i-activate"/></svg></div>
+          <h4 class="text-[15px] font-bold tracking-tight-2">New Activation</h4>
+          <p class="text-[12px] text-text-2 mt-1">Activate a SIM or eSIM</p>
+          <div class="absolute top-4 right-4 text-[10px] font-mono font-semibold text-text-3 bg-surface-2 border border-border-soft rounded px-1.5 py-0.5">F3</div>
+        </button>
+        <button class="group relative bg-surface border border-border-soft rounded-2xl p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-qp-md">
+          <div class="w-11 h-11 rounded-xl grid place-items-center mb-3.5 bg-qp-sage/10 text-qp-sage"><svg class="w-[22px] h-[22px]"><use href="#i-bill"/></svg></div>
+          <h4 class="text-[15px] font-bold tracking-tight-2">Bill Pay</h4>
+          <p class="text-[12px] text-text-2 mt-1">Pay utility, credit, &amp; gov bills</p>
+          <div class="absolute top-4 right-4 text-[10px] font-mono font-semibold text-text-3 bg-surface-2 border border-border-soft rounded px-1.5 py-0.5">F4</div>
+        </button>
+        <button class="group relative bg-surface border border-border-soft rounded-2xl p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-qp-md">
+          <div class="w-11 h-11 rounded-xl grid place-items-center mb-3.5 bg-qp-moss/10 text-qp-moss"><svg class="w-[22px] h-[22px]"><use href="#i-pin"/></svg></div>
+          <h4 class="text-[15px] font-bold tracking-tight-2">PIN / Voucher</h4>
+          <p class="text-[12px] text-text-2 mt-1">Print carrier PINs &amp; vouchers</p>
+          <div class="absolute top-4 right-4 text-[10px] font-mono font-semibold text-text-3 bg-surface-2 border border-border-soft rounded px-1.5 py-0.5">F5</div>
+        </button>
+        <button class="group relative bg-surface border border-border-soft rounded-2xl p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-qp-md">
+          <div class="w-11 h-11 rounded-xl grid place-items-center mb-3.5 bg-qp-orange/10 text-qp-orange"><svg class="w-[22px] h-[22px]"><use href="#i-plan"/></svg></div>
+          <h4 class="text-[15px] font-bold tracking-tight-2">Change Plan</h4>
+          <p class="text-[12px] text-text-2 mt-1">Upgrade or switch plan</p>
+          <div class="absolute top-4 right-4 text-[10px] font-mono font-semibold text-text-3 bg-surface-2 border border-border-soft rounded px-1.5 py-0.5">F6</div>
+        </button>
+        <button class="group relative bg-surface border border-border-soft rounded-2xl p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-qp-md">
+          <div class="w-11 h-11 rounded-xl grid place-items-center mb-3.5 bg-qp-black/10 text-qp-black"><svg class="w-[22px] h-[22px]"><use href="#i-sim"/></svg></div>
+          <h4 class="text-[15px] font-bold tracking-tight-2">SIM / eSIM</h4>
+          <p class="text-[12px] text-text-2 mt-1">Sell blank SIM or eSIM QR</p>
+          <div class="absolute top-4 right-4 text-[10px] font-mono font-semibold text-text-3 bg-surface-2 border border-border-soft rounded px-1.5 py-0.5">F7</div>
+        </button>
+      </div>
+
+      <h3 class="mt-8 text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Plan card · selectable</h3>
+      <div class="mt-3 grid grid-cols-4 gap-3">
+        <button class="relative p-4 rounded-xl border bg-surface border-border-soft text-left">
+          <div class="flex items-center gap-2"><span class="text-[14px] font-bold">$15</span></div>
+          <div class="text-[11px] text-text-2 mt-1">1 GB &middot; 30 days</div>
+          <div class="text-[20px] font-extrabold tracking-tight-3 mt-2">$15</div>
+        </button>
+        <button class="relative p-4 rounded-xl border bg-highlight border-qp-red shadow-qp-md text-left">
+          <div class="flex items-center gap-2"><span class="text-[14px] font-bold">$30</span><span class="text-[9px] font-bold uppercase tracking-wider text-qp-red bg-qp-red/10 px-1.5 py-0.5 rounded">Popular</span></div>
+          <div class="text-[11px] text-text-2 mt-1">15 GB &middot; Unlimited talk</div>
+          <div class="text-[20px] font-extrabold tracking-tight-3 mt-2">$30</div>
+        </button>
+        <button class="relative p-4 rounded-xl border bg-surface border-border-soft text-left">
+          <div class="flex items-center gap-2"><span class="text-[14px] font-bold">$45</span></div>
+          <div class="text-[11px] text-text-2 mt-1">Unlimited &middot; 25 GB hi-speed</div>
+          <div class="text-[20px] font-extrabold tracking-tight-3 mt-2">$45</div>
+        </button>
+        <button class="relative p-4 rounded-xl border bg-surface border-border-soft text-left">
+          <div class="flex items-center gap-2"><span class="text-[14px] font-bold">$60</span></div>
+          <div class="text-[11px] text-text-2 mt-1">Premium &middot; 50 GB hotspot</div>
+          <div class="text-[20px] font-extrabold tracking-tight-3 mt-2">$60</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ─── TABLES ──────────────────────────────────── -->
+    <section id="tables">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Tables</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Dense tables with a sticky header, mono numeric columns, and 9&nbsp;px uppercase column labels. Stock levels carry a red/yellow dot when out/low.</p>
+
+      <div class="mt-6 bg-surface border border-border-soft rounded-2xl overflow-hidden shadow-qp-sm">
+        <div class="px-4 py-3 border-b border-border-soft flex items-center gap-3">
+          <div class="relative flex-1 max-w-[260px]">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-3 pointer-events-none"><use href="#i-search"/></svg>
+            <input placeholder="Search SKUs, UPCs, names&hellip;" class="w-full h-10 pl-9 pr-3 bg-surface-2 border border-border-soft rounded-lg text-[13px] outline-none focus:border-qp-red transition-colors">
+          </div>
+          <div class="flex bg-surface-2 border border-border-soft rounded-xl p-1 gap-0.5">
+            <button class="px-4 py-2 rounded-lg text-[13px] font-semibold bg-surface text-text-1 shadow-qp-sm">All</button>
+            <button class="px-4 py-2 rounded-lg text-[13px] font-semibold text-text-2">Low</button>
+            <button class="px-4 py-2 rounded-lg text-[13px] font-semibold text-text-2">Serialized</button>
+          </div>
+        </div>
+        <table class="w-full text-[12px]">
+          <thead class="bg-surface">
+            <tr class="text-text-3 text-[10px] uppercase tracking-wider font-bold">
+              <th class="text-left px-4 py-2.5">Name</th>
+              <th class="text-left px-3 py-2.5">Category</th>
+              <th class="text-right px-3 py-2.5">Cost</th>
+              <th class="text-right px-3 py-2.5">Qty</th>
+              <th class="text-right px-3 py-2.5">Value</th>
+              <th class="text-right px-4 py-2.5">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-border-soft hover:bg-surface-2 transition-colors">
+              <td class="px-4 py-2.5"><div class="font-mono text-[11px] text-text-3 mb-0.5">IPH16-128-BLK</div><div class="text-[13px] font-semibold flex items-center gap-2"><span>iPhone 16 128GB</span><span class="text-[9px] font-bold uppercase tracking-wider text-qp-sage bg-qp-sage/10 px-1.5 py-0.5 rounded">SN</span><span class="text-[10px] text-text-3">&middot; Black</span></div></td>
+              <td class="px-3 py-2.5"><span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded" style="color:#E45526;background:#E4552614;">Phones</span></td>
+              <td class="px-3 py-2.5 text-right num text-text-2">$680.00</td>
+              <td class="px-3 py-2.5 text-right num font-bold">12</td>
+              <td class="px-3 py-2.5 text-right num text-text-2">$8,160.00</td>
+              <td class="px-4 py-2.5 text-right"><div class="inline-flex gap-1">
+                <button class="w-9 h-9 grid place-items-center rounded-lg text-text-2 border border-border-soft hover:text-qp-red hover:border-qp-red"><svg class="w-[16px] h-[16px]"><use href="#i-edit"/></svg></button>
+                <button class="w-9 h-9 grid place-items-center rounded-lg text-text-2 border border-border-soft hover:text-qp-red hover:border-qp-red"><svg class="w-[16px] h-[16px]"><use href="#i-truck"/></svg></button>
+              </div></td>
+            </tr>
+            <tr class="border-t border-border-soft hover:bg-surface-2 transition-colors">
+              <td class="px-4 py-2.5"><div class="font-mono text-[11px] text-text-3 mb-0.5">SIM-ATT-NANO</div><div class="text-[13px] font-semibold">AT&amp;T Nano SIM Card</div></td>
+              <td class="px-3 py-2.5"><span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded" style="color:#168B6A;background:#168B6A14;">SIM</span></td>
+              <td class="px-3 py-2.5 text-right num text-text-2">$3.20</td>
+              <td class="px-3 py-2.5 text-right num font-bold text-qp-yellow"><span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-qp-yellow"></span>4</span></td>
+              <td class="px-3 py-2.5 text-right num text-text-2">$12.80</td>
+              <td class="px-4 py-2.5 text-right"><div class="inline-flex gap-1">
+                <button class="w-9 h-9 grid place-items-center rounded-lg text-text-2 border border-border-soft"><svg class="w-[16px] h-[16px]"><use href="#i-edit"/></svg></button>
+                <button class="w-9 h-9 grid place-items-center rounded-lg text-text-2 border border-border-soft"><svg class="w-[16px] h-[16px]"><use href="#i-truck"/></svg></button>
+              </div></td>
+            </tr>
+            <tr class="border-t border-border-soft hover:bg-surface-2 transition-colors">
+              <td class="px-4 py-2.5"><div class="font-mono text-[11px] text-text-3 mb-0.5">CHRG-USBC-1M</div><div class="text-[13px] font-semibold">USB-C Charger 20W</div></td>
+              <td class="px-3 py-2.5"><span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded" style="color:#8A6A00;background:#FAAE4222;">Accessories</span></td>
+              <td class="px-3 py-2.5 text-right num text-text-2">$8.50</td>
+              <td class="px-3 py-2.5 text-right num font-bold text-qp-red"><span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-qp-red"></span>0</span></td>
+              <td class="px-3 py-2.5 text-right num text-text-2">$0.00</td>
+              <td class="px-4 py-2.5 text-right"><div class="inline-flex gap-1">
+                <button class="w-9 h-9 grid place-items-center rounded-lg text-text-2 border border-border-soft"><svg class="w-[16px] h-[16px]"><use href="#i-edit"/></svg></button>
+                <button class="w-9 h-9 grid place-items-center rounded-lg text-text-2 border border-border-soft"><svg class="w-[16px] h-[16px]"><use href="#i-truck"/></svg></button>
+              </div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ─── RECEIPT ─────────────────────────────────── -->
+    <section id="receipt">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Receipt</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Printed receipt block. Dashed borders, mono body, sans header. The PIN/voucher box uses the yellow highlight tone.</p>
+
+      <div class="mt-6 max-w-[420px]">
+        <div class="bg-surface-2 border border-dashed border-border-strong rounded-lg p-5 font-mono text-[12px]">
+          <div class="text-center pb-3 mb-3 border-b border-dashed border-border-strong">
+            <img src="brand/qpay-black.png" alt="Qpay" class="h-7 mx-auto object-contain" />
+            <div class="text-[11px] text-text-3 mt-2">Miami &mdash; Little Havana #024<br>Reg #024 &middot; Shift 4821 &middot; Cashier M.A.</div>
+            <div class="text-[11px] text-text-3 mt-1.5">May 11, 2026 &middot; 4:18 PM</div>
+          </div>
+          <div class="flex justify-between gap-3 py-1"><span>AT&amp;T &middot; $40 Refill</span><span class="num">$40.00</span></div>
+          <div class="flex justify-between gap-3 py-1"><span>USB-C Charger 20W</span><span class="num">$15.99</span></div>
+          <div class="border-t border-dashed border-border-strong my-3"></div>
+          <div class="flex justify-between py-0.5"><span>Subtotal</span><span class="num">$55.99</span></div>
+          <div class="flex justify-between py-0.5"><span>Carrier fees</span><span class="num">$1.98</span></div>
+          <div class="flex justify-between py-0.5"><span>Tax</span><span class="num">$3.92</span></div>
+          <div class="border-t border-dashed border-border-strong my-3"></div>
+          <div class="flex justify-between py-0.5 font-bold text-[14px]"><span>Total</span><span class="num">$61.89</span></div>
+          <div class="flex justify-between py-0.5"><span>Card &middot;&middot; 4421</span><span class="num">$61.89</span></div>
+          <div class="mt-4 p-3.5 bg-qp-yellow/15 border border-dashed border-qp-yellow rounded text-center">
+            <div class="text-[10px] font-sans font-bold uppercase tracking-[0.08em] text-text-2 mb-2">PIN / VOUCHER</div>
+            <div class="text-[18px] tracking-[0.15em] font-bold">4827 1903 5562 8841</div>
+          </div>
+          <div class="border-t border-dashed border-border-strong my-3"></div>
+          <div class="flex justify-between py-0.5"><span>Reference</span><span class="num">QP-K8DJ2A-8847</span></div>
+          <div class="text-center text-text-3 text-[10px] mt-3 font-sans">Thank you &middot; Gracias<br>qpaynet.com</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ALERTS ──────────────────────────────────── -->
+    <section id="alerts">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Alerts</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Inline banners for success, warning, danger and info. Match the icon, border tint, and background tint to the intent.</p>
+
+      <div class="mt-6 space-y-3">
+        <div class="flex items-start gap-3 px-4 py-3.5 rounded-xl border bg-qp-sage/10 border-qp-sage/30">
+          <span class="w-7 h-7 rounded-full bg-qp-sage text-white grid place-items-center flex-shrink-0"><svg class="w-4 h-4"><use href="#i-check"/></svg></span>
+          <div class="flex-1 min-w-0"><div class="text-[13px] font-semibold text-text-1">Compatible with AT&amp;T</div><div class="text-[11px] text-text-2 mt-0.5">Apple iPhone 14 &middot; Unlocked &middot; 5G Ready</div></div>
+        </div>
+        <div class="flex items-start gap-3 px-4 py-3.5 rounded-xl border bg-qp-yellow/10 border-qp-yellow/30">
+          <span class="w-7 h-7 rounded-full bg-qp-yellow text-white grid place-items-center flex-shrink-0"><svg class="w-4 h-4"><use href="#i-warning"/></svg></span>
+          <div class="flex-1 min-w-0"><div class="text-[13px] font-semibold text-text-1">Low stock &mdash; 4 left</div><div class="text-[11px] text-text-2 mt-0.5">AT&amp;T Nano SIM is approaching reorder threshold.</div></div>
+          <button class="text-[11px] font-bold uppercase tracking-wider text-text-2 hover:text-text-1">Reorder</button>
+        </div>
+        <div class="flex items-start gap-3 px-4 py-3.5 rounded-xl border bg-qp-red/10 border-qp-red/30">
+          <span class="w-7 h-7 rounded-full bg-qp-red text-white grid place-items-center flex-shrink-0"><svg class="w-4 h-4"><use href="#i-warning"/></svg></span>
+          <div class="flex-1 min-w-0"><div class="text-[13px] font-semibold text-text-1">Account not found</div><div class="text-[11px] text-text-2 mt-0.5">Double-check the account number and try again.</div></div>
+        </div>
+        <div class="flex items-start gap-3 px-4 py-3.5 rounded-xl border bg-surface border-border-soft">
+          <span class="w-7 h-7 rounded-full bg-qp-moss text-white grid place-items-center flex-shrink-0"><svg class="w-4 h-4"><use href="#i-info"/></svg></span>
+          <div class="flex-1 min-w-0"><div class="text-[13px] font-semibold text-text-1">Customer can text <span class="font-mono">PORT</span> to <span class="font-mono">7678</span></div><div class="text-[11px] text-text-2 mt-0.5">They&apos;ll get their transfer PIN in under a minute.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TOASTS ──────────────────────────────────── -->
+    <section id="toasts">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Toasts</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Transient messages that float in the bottom-right of the stage. Auto-dismiss in 4 s. New addition for the system &mdash; useful for "Saved", "Synced", "Receive logged".</p>
+
+      <div class="mt-6 bg-surface-2 border border-border-soft rounded-2xl p-6 relative overflow-hidden min-h-[260px]">
+        <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Stage preview</div>
+        <div class="absolute bottom-5 right-5 flex flex-col gap-2 items-end">
+          <div class="anim-toast bg-text-1 text-bg rounded-xl shadow-qp-lg px-4 py-3 flex items-center gap-3 max-w-[360px]">
+            <span class="w-6 h-6 rounded-full bg-qp-sage grid place-items-center flex-shrink-0"><svg class="w-3.5 h-3.5"><use href="#i-check"/></svg></span>
+            <div class="text-[13px] font-semibold">SKU added &middot; <span class="font-mono opacity-70">IPH16-128-BLK</span></div>
+            <button class="ml-2 text-bg/60 hover:text-bg"><svg class="w-4 h-4"><use href="#i-close"/></svg></button>
+          </div>
+          <div class="anim-toast bg-surface border border-qp-red/30 rounded-xl shadow-qp-lg px-4 py-3 flex items-center gap-3 max-w-[360px]">
+            <span class="w-6 h-6 rounded-full bg-qp-red grid place-items-center flex-shrink-0 text-white"><svg class="w-3.5 h-3.5"><use href="#i-warning"/></svg></span>
+            <div class="text-[13px] font-semibold text-text-1">Card declined &middot; <span class="text-text-2 font-normal">try another method</span></div>
+          </div>
+          <div class="anim-toast bg-surface border border-border-soft rounded-xl shadow-qp-lg px-4 py-3 flex items-center gap-3 max-w-[360px]">
+            <span class="w-6 h-6 rounded-full grid place-items-center flex-shrink-0 text-text-3"><svg class="w-4 h-4 spin"><use href="#i-refill"/></svg></span>
+            <div class="text-[13px] font-semibold text-text-1">Syncing inventory&hellip;</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── EMPTY & LOADING ────────────────────────── -->
+    <section id="empty">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Empty &amp; loading</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Empty cart is illustrated with a faded icon and a single subtitle. Skeletons hold place while data lands.</p>
+
+      <div class="mt-6 grid grid-cols-2 gap-3">
+        <div class="bg-surface border border-border-soft rounded-2xl p-6 min-h-[200px] grid place-items-center text-center text-xs text-text-3">
+          <div>
+            <div class="w-12 h-12 mx-auto mb-3 text-text-3 opacity-50"><svg class="w-12 h-12"><use href="#i-cart"/></svg></div>
+            <div class="font-semibold text-text-2 mb-1 text-[13px]">No services yet</div>
+            <div>Pick a service above to start a sale.</div>
+          </div>
+        </div>
+        <div class="bg-surface border border-border-soft rounded-2xl p-6">
+          <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-3">Skeleton rows</div>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl skeleton"></div><div class="flex-1 space-y-1.5"><div class="h-3.5 w-2/3 rounded skeleton"></div><div class="h-2.5 w-1/3 rounded skeleton"></div></div><div class="w-16 h-3 rounded skeleton"></div></div>
+            <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl skeleton"></div><div class="flex-1 space-y-1.5"><div class="h-3.5 w-3/4 rounded skeleton"></div><div class="h-2.5 w-1/4 rounded skeleton"></div></div><div class="w-16 h-3 rounded skeleton"></div></div>
+            <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl skeleton"></div><div class="flex-1 space-y-1.5"><div class="h-3.5 w-1/2 rounded skeleton"></div><div class="h-2.5 w-1/3 rounded skeleton"></div></div><div class="w-16 h-3 rounded skeleton"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PROGRESS ───────────────────────────────── -->
+    <section id="progress">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Progress</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Spinners, progress bars, and the payment-processing card &mdash; for moments when the cashier is waiting on a network call.</p>
+
+      <div class="mt-6 grid grid-cols-3 gap-3">
+        <div class="bg-surface border border-border-soft rounded-2xl p-5 flex flex-col items-center justify-center text-center min-h-[180px]">
+          <div class="w-10 h-10 rounded-full border-2 border-border-soft border-t-qp-red spin mb-3"></div>
+          <div class="text-[13px] font-semibold">Loading</div>
+          <div class="text-[11px] text-text-3 mt-0.5">Spinner &middot; 32&ndash;48 px</div>
+        </div>
+        <div class="bg-surface border border-border-soft rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-2"><div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3">Receive progress</div><div class="text-[11px] font-mono num">7 / 10</div></div>
+          <div class="h-1.5 rounded-full bg-surface-2 overflow-hidden"><div class="h-full bg-qp-red" style="width:70%;"></div></div>
+          <div class="text-[11px] text-text-3 mt-3">3 more serial numbers to capture</div>
+        </div>
+        <div class="bg-surface-2 border border-border-soft rounded-2xl py-8 px-5 text-center">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-qp-red/10 text-qp-red grid place-items-center animate-pulse">
+            <svg class="w-7 h-7"><use href="#i-card"/></svg>
+          </div>
+          <div class="text-[15px] font-bold">Processing&hellip;</div>
+          <div class="text-[12px] text-text-2 mt-1">Authorizing with issuer</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TOOLTIPS ──────────────────────────────── -->
+    <section id="tooltips">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Tooltips</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Hover-only tooltips for icon-only buttons. Dark bubble, 11&nbsp;px text, 6&nbsp;px radius.</p>
+
+      <div class="mt-6 bg-surface border border-border-soft rounded-2xl p-10 flex justify-center items-center gap-3">
+        <button class="tt w-9 h-9 grid place-items-center rounded-lg text-text-2 hover:bg-surface-2 hover:text-text-1" data-tip="Notifications"><svg class="w-[18px] h-[18px]"><use href="#i-bell"/></svg></button>
+        <button class="tt w-9 h-9 grid place-items-center rounded-lg text-text-2 hover:bg-surface-2 hover:text-text-1" data-tip="Settings"><svg class="w-[18px] h-[18px]"><use href="#i-settings"/></svg></button>
+        <button class="tt w-9 h-9 grid place-items-center rounded-lg text-text-2 hover:bg-surface-2 hover:text-text-1" data-tip="Print receipt"><svg class="w-[18px] h-[18px]"><use href="#i-print"/></svg></button>
+        <button class="tt w-9 h-9 grid place-items-center rounded-lg text-text-2 hover:bg-surface-2 hover:text-text-1" data-tip="Email receipt"><svg class="w-[18px] h-[18px]"><use href="#i-mail"/></svg></button>
+        <button class="tt w-9 h-9 grid place-items-center rounded-lg text-text-2 hover:bg-surface-2 hover:text-text-1" data-tip="Scan barcode"><svg class="w-[18px] h-[18px]"><use href="#i-barcode"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ─── STEPPER ────────────────────────────────── -->
+    <section id="stepper">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Step indicator</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Sits to the right of FlowHead. Steps in progress are red, completed are sage, upcoming are muted.</p>
+
+      <div class="mt-6 space-y-3">
+        <div class="bg-surface border border-border-soft rounded-2xl p-5 flex items-end gap-4">
+          <div>
+            <div class="text-[22px] font-bold tracking-tight-3 m-0">New Activation</div>
+            <div class="text-[13px] text-text-2 mt-1">Activate a SIM or eSIM</div>
+          </div>
+          <div class="flex-1"></div>
+          <div class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider whitespace-nowrap">
+            <span class="text-qp-sage">01 CARRIER</span><span class="step-bar"></span>
+            <span class="text-qp-sage">02 SIM</span><span class="step-bar"></span>
+            <span class="text-qp-red font-bold">03 NUMBER</span><span class="step-bar"></span>
+            <span class="text-text-3">04 PLAN</span><span class="step-bar"></span>
+            <span class="text-text-3">05 CUSTOMER</span><span class="step-bar"></span>
+            <span class="text-text-3">06 REVIEW</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── NAV ────────────────────────────────────── -->
+    <section id="nav">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Navigation</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">A 72&nbsp;px-wide rail on the left and a 56&nbsp;px topbar across &mdash; the persistent shell behind every screen.</p>
+
+      <div class="mt-6 grid grid-cols-[72px_1fr] bg-bg rounded-2xl border border-border-soft overflow-hidden h-[260px]">
+        <!-- Rail -->
+        <nav class="bg-qp-black text-qp-offwhite flex flex-col items-center py-3.5 gap-1 w-[72px]">
+          <div class="w-11 h-11 grid place-items-center mb-2.5">
+            <img src="brand/icon-q-white.png" alt="Qpay" class="w-8 h-8 object-contain" />
+          </div>
+          <button class="w-12 h-12 grid place-items-center rounded-xl bg-white/10 text-white"><svg class="w-[22px] h-[22px]"><use href="#i-home"/></svg></button>
+          <button class="w-12 h-12 grid place-items-center rounded-xl text-white/55 hover:bg-white/5"><svg class="w-[22px] h-[22px]"><use href="#i-inventory"/></svg></button>
+          <button class="w-12 h-12 grid place-items-center rounded-xl text-white/55 hover:bg-white/5"><svg class="w-[22px] h-[22px]"><use href="#i-sales"/></svg></button>
+          <button class="w-12 h-12 grid place-items-center rounded-xl text-white/55 hover:bg-white/5"><svg class="w-[22px] h-[22px]"><use href="#i-users"/></svg></button>
+          <button class="w-12 h-12 grid place-items-center rounded-xl text-white/55 hover:bg-white/5"><svg class="w-[22px] h-[22px]"><use href="#i-reports"/></svg></button>
+        </nav>
+        <!-- Body -->
+        <div class="flex flex-col min-w-0">
+          <header class="h-14 bg-surface border-b border-border-soft flex items-center px-5 gap-4 shadow-qp-sm whitespace-nowrap">
+            <div class="text-[15px] font-bold tracking-tight-2">Services</div>
+            <div class="w-px h-5 bg-border-soft"></div>
+            <div class="flex items-center gap-1.5 text-xs text-text-2"><svg class="w-3.5 h-3.5"><use href="#i-store"/></svg><strong class="text-text-1 font-semibold">Miami &mdash; Little Havana #024</strong></div>
+            <div class="flex-1"></div>
+            <div class="flex items-center gap-1.5 text-[11px] font-semibold text-qp-sage bg-qp-sage/10 px-2.5 py-1 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-qp-sage shadow-[0_0_0_3px_rgba(22,139,106,0.18)]"></span>Online</div>
+          </header>
+          <div class="flex-1 grid place-items-center text-[12px] text-text-3 font-mono">[ flow content ]</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── MODAL ──────────────────────────────────── -->
+    <section id="modal">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Modal</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Centered card with the <span class="font-mono text-[12px]">shadow-qp-lg</span> elevation, two widths (480 and 720). A scrim sits behind at 40% black.</p>
+
+      <div class="mt-6 relative h-[440px] bg-bg rounded-2xl border border-border-soft overflow-hidden">
+        <div class="absolute inset-0" style="background:rgba(0,0,0,0.4);"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-surface border border-border-soft rounded-2xl shadow-qp-lg w-[480px]">
+          <div class="flex items-center justify-between px-6 h-14 border-b border-border-soft">
+            <div>
+              <h3 class="text-[15px] font-bold tracking-tight-2 m-0">Adjust quantity</h3>
+              <div class="text-[11px] text-text-3 mt-0.5">iPhone 16 128GB &middot; Black</div>
+            </div>
+            <button class="w-9 h-9 grid place-items-center rounded-lg text-text-2 hover:bg-surface-2"><svg class="w-[18px] h-[18px]"><use href="#i-close"/></svg></button>
+          </div>
+          <div class="px-6 py-5">
+            <div class="bg-surface-2 border border-border-soft rounded-xl p-4 mb-4 flex items-center justify-between">
+              <div><div class="font-mono text-[11px] text-text-3">IPH16-128-BLK</div><div class="text-[14px] font-semibold mt-0.5">iPhone 16 128GB</div></div>
+              <div class="text-right"><div class="text-[10px] font-bold uppercase tracking-wider text-text-3">Current</div><div class="text-[24px] font-extrabold num">12</div></div>
+            </div>
+            <div class="px-4 py-3 rounded-xl bg-qp-yellow/10 border border-qp-yellow/30 flex items-center justify-between">
+              <span class="text-[12px] font-semibold">After adjustment</span><span class="text-[20px] font-extrabold num">11</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 px-6 pb-5 pt-3 border-t border-border-soft">
+            <button class="h-11 px-5 rounded-xl text-[13px] font-semibold text-text-2 hover:bg-surface-2">Cancel</button>
+            <div class="flex-1"></div>
+            <button class="h-11 px-6 rounded-xl bg-qp-red text-white text-[13px] font-bold shadow-qp-btn">Confirm adjustment</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── DRAWER ─────────────────────────────────── -->
+    <section id="drawer">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Drawer</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">A 460&nbsp;px right-aligned panel for payment, cart, and side-flow tasks. Slides in over a 40% scrim.</p>
+
+      <div class="mt-6 relative h-[440px] bg-bg rounded-2xl border border-border-soft overflow-hidden">
+        <div class="absolute inset-0" style="background:rgba(0,0,0,0.4);"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-[420px] bg-surface border-l border-border-soft flex flex-col">
+          <div class="flex items-center justify-between px-5 h-14 border-b border-border-soft">
+            <h3 class="text-base font-bold tracking-tight-2">Payment</h3>
+            <button class="w-9 h-9 grid place-items-center rounded-lg text-text-2 hover:bg-surface-2"><svg class="w-[18px] h-[18px]"><use href="#i-close"/></svg></button>
+          </div>
+          <div class="flex-1 p-5">
+            <div class="grid grid-cols-4 gap-2">
+              <button class="flex flex-col items-center justify-center gap-1.5 py-3.5 rounded-xl border bg-surface-2 border-border-soft text-text-2"><svg class="w-6 h-6"><use href="#i-cash"/></svg><span class="text-[11px] font-semibold">Cash</span></button>
+              <button class="flex flex-col items-center justify-center gap-1.5 py-3.5 rounded-xl border bg-highlight border-qp-red shadow-qp-sm"><svg class="w-6 h-6"><use href="#i-card"/></svg><span class="text-[11px] font-semibold">Card</span></button>
+              <button class="flex flex-col items-center justify-center gap-1.5 py-3.5 rounded-xl border bg-surface-2 border-border-soft text-text-2"><svg class="w-6 h-6"><use href="#i-tap"/></svg><span class="text-[11px] font-semibold">Tap</span></button>
+              <button class="flex flex-col items-center justify-center gap-1.5 py-3.5 rounded-xl border bg-surface-2 border-border-soft text-text-2"><svg class="w-6 h-6"><use href="#i-qr"/></svg><span class="text-[11px] font-semibold">QR</span></button>
+            </div>
+            <div class="mt-5 text-center">
+              <div class="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-1.5">Amount due</div>
+              <div class="text-[44px] font-extrabold tracking-tight-3 num">$61.89</div>
+            </div>
+            <div class="mt-5 bg-surface-2 border border-border-soft rounded-2xl py-8 px-5 text-center">
+              <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-qp-red/10 text-qp-red grid place-items-center"><svg class="w-7 h-7"><use href="#i-card"/></svg></div>
+              <div class="text-[15px] font-bold">Present card</div>
+              <div class="text-[12px] text-text-2 mt-1">Insert, tap, or swipe on the terminal</div>
+            </div>
+            <button class="w-full h-[52px] mt-5 rounded-xl bg-qp-red text-white text-sm font-bold shadow-qp-btn">Complete sale</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PAGINATION ─────────────────────────────── -->
+    <section id="pagination">
+      <h2 class="text-[28px] font-extrabold tracking-tight-3">Pagination</h2>
+      <p class="text-[13px] text-text-2 mt-1.5 max-w-[640px]">Table footer with a page-size selector on the right and prev/next controls on the left. New addition for the system &mdash; sales/transaction history will need this.</p>
+
+      <div class="mt-6 bg-surface border border-border-soft rounded-2xl px-4 py-3 flex items-center justify-between text-[11px] text-text-3">
+        <div class="flex items-center gap-1">
+          <button class="w-8 h-8 grid place-items-center rounded-lg text-text-2 hover:bg-surface-2 hover:text-text-1 border border-border-soft"><svg class="w-3.5 h-3.5"><use href="#i-chev-l"/></svg></button>
+          <button class="w-8 h-8 grid place-items-center rounded-lg text-[12px] font-semibold bg-text-1 text-bg">1</button>
+          <button class="w-8 h-8 grid place-items-center rounded-lg text-[12px] font-semibold text-text-2 hover:bg-surface-2 hover:text-text-1">2</button>
+          <button class="w-8 h-8 grid place-items-center rounded-lg text-[12px] font-semibold text-text-2 hover:bg-surface-2 hover:text-text-1">3</button>
+          <span class="px-2">&hellip;</span>
+          <button class="w-8 h-8 grid place-items-center rounded-lg text-[12px] font-semibold text-text-2 hover:bg-surface-2 hover:text-text-1">12</button>
+          <button class="w-8 h-8 grid place-items-center rounded-lg text-text-2 hover:bg-surface-2 hover:text-text-1 border border-border-soft"><svg class="w-3.5 h-3.5"><use href="#i-chev-r"/></svg></button>
+        </div>
+        <div class="flex items-center gap-3">
+          <span>Showing 1&ndash;25 of 287</span>
+          <span>&middot;</span>
+          <span>Items per page:</span>
+          <div class="relative">
+            <select class="appearance-none bg-surface-2 border border-border-soft rounded-lg pl-2 pr-7 py-1 text-[11px] outline-none">
+              <option>25</option><option>50</option><option>100</option>
+            </select>
+            <svg class="w-3 h-3 absolute right-1.5 top-1/2 -translate-y-1/2 text-text-3 pointer-events-none"><use href="#i-chev-down"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FOOTER ─────────────────────────────────── -->
+    <footer class="pt-10 pb-16 border-t border-border-soft text-[11px] text-text-3 flex items-center justify-between">
+      <div>QPAY UI System &middot; v1.0 &middot; Last sync from <span class="font-mono">QPAY POS.html</span></div>
+      <div class="flex items-center gap-2 font-mono">
+        <span>&copy; 2026</span>
+        <img src="brand/qpay-black.png" alt="Qpay" class="logo-light h-3 object-contain" />
+        <img src="brand/qpay-white.png" alt="Qpay" class="logo-dark  h-3 object-contain" />
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<!-- ─── SCRIPTS ──────────────────────────────────── -->
+<script>
+  // Theme toggle
+  const themeBtn = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon').querySelector('use');
+  themeBtn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? null : 'dark';
+    if (next) document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    themeIcon.setAttribute('href', next ? '#i-sun' : '#i-moon');
+  });
+
+  // Sidebar scroll-spy
+  const links = [...document.querySelectorAll('.ds-link[href^="#"]')];
+  const sections = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+  const setActive = (id) => {
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+  };
+  const onScroll = () => {
+    const y = window.scrollY + 120;
+    let cur = sections[0]?.id;
+    for (const s of sections) { if (s.offsetTop <= y) cur = s.id; else break; }
+    if (cur) setActive(cur);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Brand swatches
+  const brand = [
+    ['qp-red',     '#B9231D', 'on-dark'],
+    ['qp-yellow',  '#FAAE42', 'on-light'],
+    ['qp-sage',    '#168B6A', 'on-dark'],
+    ['qp-moss',    '#0F3D35', 'on-dark'],
+    ['qp-orange',  '#E45526', 'on-dark'],
+    ['qp-green',   '#529452', 'on-dark'],
+    ['qp-black',   '#181812', 'on-dark'],
+    ['qp-offwhite','#F6F4F0', 'on-light'],
+  ];
+  document.getElementById('brandSwatches').innerHTML = brand.map(([n,h,t]) => `
+    <div class="bg-surface border border-border-soft rounded-xl overflow-hidden">
+      <div class="h-24 flex items-end p-3" style="background:${h};color:${t==='on-dark'?'#fff':'#181812'};">
+        <div class="text-[11px] font-bold uppercase tracking-wider opacity-80">${n}</div>
+      </div>
+      <div class="px-3 py-2.5 flex items-center justify-between">
+        <div class="text-[12px] font-semibold">${n}</div>
+        <div class="font-mono text-[11px] text-text-3 uppercase">${h}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Light semantic swatches
+  const light = [
+    ['bg',            '#F6F4F0', 'on-light'],
+    ['surface',       '#FFFFFF', 'on-light'],
+    ['surface-2',     '#FAF8F4', 'on-light'],
+    ['border',        '#E8E4DC', 'on-light'],
+    ['border-strong', '#D6D0C4', 'on-light'],
+    ['text-1',        '#181812', 'on-dark'],
+    ['text-2',        '#5A5A55', 'on-dark'],
+    ['text-3',        '#8A8A82', 'on-dark'],
+  ];
+  document.getElementById('lightSwatches').innerHTML = light.map(([n,h,t]) => `
+    <div class="bg-surface border border-border-soft rounded-xl overflow-hidden">
+      <div class="h-20 flex items-end p-3" style="background:${h};color:${t==='on-dark'?'#fff':'#181812'};">
+        <div class="text-[11px] font-bold uppercase tracking-wider opacity-80">${n}</div>
+      </div>
+      <div class="px-3 py-2 flex items-center justify-between">
+        <div class="text-[12px] font-semibold">--${n}</div>
+        <div class="font-mono text-[11px] text-text-3 uppercase">${h}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Dark semantic swatches
+  const dark = [
+    ['bg',            '#0B0B08', 'on-dark'],
+    ['surface',       '#151510', 'on-dark'],
+    ['surface-2',     '#1D1D17', 'on-dark'],
+    ['border',        '#2A2A22', 'on-dark'],
+    ['border-strong', '#3A3A30', 'on-dark'],
+    ['text-1',        '#F6F4F0', 'on-light'],
+    ['text-2',        '#B5B3AB', 'on-light'],
+    ['text-3',        '#7D7B73', 'on-light'],
+  ];
+  document.getElementById('darkSwatches').innerHTML = dark.map(([n,h,t]) => `
+    <div class="rounded-xl overflow-hidden" style="background:#151510;border:1px solid #2A2A22;">
+      <div class="h-20 flex items-end p-3" style="background:${h};color:${t==='on-dark'?'#fff':'#181812'};">
+        <div class="text-[11px] font-bold uppercase tracking-wider opacity-80">${n}</div>
+      </div>
+      <div class="px-3 py-2 flex items-center justify-between" style="color:#B5B3AB;">
+        <div class="text-[12px] font-semibold">--${n}</div>
+        <div class="font-mono text-[11px] uppercase" style="color:#7D7B73;">${h}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Spacing scale
+  const space = [
+    [1, 4], [2, 8], [3, 12], [4, 16], [5, 20], [6, 24], [8, 32], [10, 40], [12, 48], [16, 64]
+  ];
+  document.getElementById('spaceScale').innerHTML = space.map(([t, px]) => `
+    <div class="flex flex-col items-center gap-2">
+      <div class="bg-qp-red/15 border-l border-r border-qp-red/40" style="width:${px}px;height:48px;"></div>
+      <div class="text-[10px] font-mono text-text-3 num">${t} · ${px}</div>
+    </div>
+  `).join('');
+
+  // Icon grid
+  const icons = ['home','sales','users','reports','settings','search','bell','close','back','phone','refill','activate','sim','pin','unlock','plan','cart','cash','card','qr','tap','check','delete','print','mail','plus','moon','sun','store','bill','bolt','drop','flame','wifi','shield','globe','receipt','inventory','barcode','truck','history','edit','filter','warning','trend','box','plus-c','scan','info','x-c','chev-down','chev-r','chev-l'];
+  document.getElementById('iconGrid').innerHTML = icons.map(n => `
+    <div class="bg-surface-2 border border-border-soft rounded-xl p-3 flex flex-col items-center justify-center gap-2 min-h-[80px] hover:bg-surface hover:border-border-strong transition-all">
+      <svg class="w-[22px] h-[22px] text-text-1"><use href="#i-${n}"/></svg>
+      <div class="text-[10px] font-mono text-text-3 truncate w-full text-center">${n}</div>
+    </div>
+  `).join('');
+</script>
+
+</body>
+</html>

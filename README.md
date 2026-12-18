@@ -1,0 +1,278 @@
+# QPAY (HP) - Smartpay + Cart — entire project
+
+This project’s pages, files, and uploads as this browser tab had them at export.
+Anything left out is listed below.
+
+## Contents
+
+- `.design-canvas.state.json` — what a page saved for itself, such as pictures dropped into its image slots. Your computer may hide this file.
+- `.image-slots.state.json` — what a page saved for itself, such as pictures dropped into its image slots. Your computer may hide this file.
+- `Account Lookup Options.html`
+- `Activation Review.html`
+- `Bulk Activation Redesign.html`
+- `CLAUDE.md`
+- `Canvas-2.dc.html`
+- `Canvas.dc.html`
+- `Cart Options.html`
+- `Change Plan - Expiry Date Options.html`
+- `Change Plan Options.html`
+- `Disclaimer Options.html`
+- `Inventory-add-drawer.html`
+- `Inventory.html`
+- `Invoice Detail - V2 Options.html`
+- `Invoice Detail - V2.html`
+- `Invoice Detail.html`
+- `Invoices.html`
+- `Lookup Step - eSIM Options.html`
+- `Orders.html`
+- `Plan Layouts.html`
+- `QPAY Design System (standalone).html`
+- `QPAY Design System.html`
+- `QPAY Logo Options.html`
+- `QPAY POS.html`
+- `QPAY-Project-Code/Account Lookup Options.html`
+- `QPAY-Project-Code/Activation Review.html`
+- `QPAY-Project-Code/Bulk Activation Redesign.html`
+- `QPAY-Project-Code/CLAUDE.md`
+- `QPAY-Project-Code/Canvas-2.dc.html`
+- `QPAY-Project-Code/Canvas.dc.html`
+- `QPAY-Project-Code/Cart Options.html`
+- `QPAY-Project-Code/Change Plan - Expiry Date Options.html`
+- `QPAY-Project-Code/Change Plan Options.html`
+- `QPAY-Project-Code/Disclaimer Options.html`
+- `QPAY-Project-Code/Inventory-add-drawer.html`
+- `QPAY-Project-Code/Inventory.html`
+- `QPAY-Project-Code/Invoices.html`
+- `QPAY-Project-Code/Orders.html`
+- `QPAY-Project-Code/Plan Layouts.html`
+- `QPAY-Project-Code/QPAY Design System (standalone).html`
+- `QPAY-Project-Code/QPAY Design System.html`
+- `QPAY-Project-Code/QPAY Logo Options.html`
+- `QPAY-Project-Code/QPAY POS.html`
+- `QPAY-Project-Code/Quick Pay Options.html`
+- `QPAY-Project-Code/Smartpay Option 2 - Cart Drawer.html`
+- `QPAY-Project-Code/System Failure.html`
+- `QPAY-Project-Code/Transactions.html`
+- `QPAY-Project-Code/Unauthorized.html`
+- `QPAY-Project-Code/User-Preferences.html`
+- `QPAY-Project-Code/account-lookup-options.jsx`
+- `QPAY-Project-Code/accountlookup.jsx`
+- `QPAY-Project-Code/activation.jsx`
+- `QPAY-Project-Code/app.jsx`
+- `QPAY-Project-Code/assets/att-prepaid-logo.png`
+- `QPAY-Project-Code/assets/cricket-logo.png`
+- `QPAY-Project-Code/billpay.jsx`
+- `QPAY-Project-Code/brand/icon-q-black.png`
+- `QPAY-Project-Code/brand/icon-q-red.png`
+- `QPAY-Project-Code/brand/icon-q-white.png`
+- `QPAY-Project-Code/brand/qpay-black.png`
+- `QPAY-Project-Code/brand/qpay-color.png`
+- `QPAY-Project-Code/brand/qpay-mark-white.png`
+- `QPAY-Project-Code/brand/qpay-white.png`
+- `QPAY-Project-Code/brand/qpay-wq7-white.png`
+- `QPAY-Project-Code/brand/qpay-wq7-wordmark-white.png`
+- `QPAY-Project-Code/bulk-activation-redesign-b.jsx`
+- `QPAY-Project-Code/bulk-activation-redesign-c.jsx`
+- `QPAY-Project-Code/bulk-activation-redesign.jsx`
+- `QPAY-Project-Code/bulk-activation.jsx`
+- `QPAY-Project-Code/carrierhub.jsx`
+- `QPAY-Project-Code/cart-options.jsx`
+- `QPAY-Project-Code/change-plan-options.jsx`
+- `QPAY-Project-Code/cricket-accountlookup.jsx`
+- `QPAY-Project-Code/cricket-activation.jsx`
+- `QPAY-Project-Code/cricket-quickpay.jsx`
+- `QPAY-Project-Code/data.jsx`
+- `QPAY-Project-Code/design-canvas.jsx`
+- `QPAY-Project-Code/disclaimer-options.jsx`
+- `QPAY-Project-Code/home.jsx`
+- `QPAY-Project-Code/icons.jsx`
+- `QPAY-Project-Code/inventory-add-modal.jsx`
+- `QPAY-Project-Code/inventory-add-options.jsx`
+- `QPAY-Project-Code/inventory-store.jsx`
+- `QPAY-Project-Code/inventory.jsx`
+- `QPAY-Project-Code/invoice-detail.jsx`
+- `QPAY-Project-Code/invoices.jsx`
+- `QPAY-Project-Code/payment.jsx`
+- `QPAY-Project-Code/pending-orders.jsx`
+- `QPAY-Project-Code/plan-layouts.jsx`
+- `QPAY-Project-Code/quickpay-options.jsx`
+- `QPAY-Project-Code/refill.jsx`
+- `QPAY-Project-Code/review-options.jsx`
+- `QPAY-Project-Code/servicepay.jsx`
+- `QPAY-Project-Code/shell.jsx`
+- `QPAY-Project-Code/smartpay-2.jsx`
+- `QPAY-Project-Code/smartpay-activation.jsx`
+- `QPAY-Project-Code/smartpay-cart-drawer.jsx`
+- `QPAY-Project-Code/smartpay-v2-version.html`
+- `QPAY-Project-Code/smartpay.jsx`
+- `QPAY-Project-Code/spifd-inv-app.jsx`
+- `QPAY-Project-Code/spifd-inv-core.jsx`
+- `QPAY-Project-Code/spifd-inv-data.jsx`
+- `QPAY-Project-Code/spifd-inv-import.jsx`
+- `QPAY-Project-Code/spifd-inv-list.jsx`
+- `QPAY-Project-Code/spifd-inv-skus.jsx`
+- `QPAY-Project-Code/spifd-inv-tweaks.jsx`
+- `QPAY-Project-Code/support.js`
+- `QPAY-Project-Code/transactions.jsx`
+- `QPAY-Project-Code/tweaks-panel.jsx`
+- `QPAY-Project-Code/tweaks.jsx`
+- `QPAY-Project-Code/ui.jsx`
+- `QPAY-Project-Code/user-preference-advanced.jsx`
+- `QPAY-Project-Code/user-preference-b.jsx`
+- `QPAY-Project-Code/user-preference-c.jsx`
+- `QPAY-Project-Code/user-preference.jsx`
+- `Quick Pay Options.html`
+- `Smartpay Option 2 - Cart Drawer.html`
+- `System Failure.html`
+- `Transactions.html`
+- `Unauthorized.html`
+- `User-Preferences.html`
+- `_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/_ds_bundle.js`
+- `_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/_ds_manifest.json`
+- `_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/readme.md`
+- `_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/styles.css`
+- `_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/base.css`
+- `_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/colors.css`
+- `_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/fonts.css`
+- `_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/radii.css`
+- `_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/shadows.css`
+- `_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/spacing.css`
+- `_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/typography.css`
+- `account-lookup-options.jsx`
+- `accountlookup.jsx`
+- `activation.jsx`
+- `add-store-data.jsx`
+- `add-store-docs.jsx`
+- `add-store-flow.jsx`
+- `add-store-review.jsx`
+- `app.jsx`
+- `assets/att-prepaid-logo.png`
+- `assets/cricket-logo.png`
+- `assets/genmobile-logo.png`
+- `assets/simple-mobile-logo.png`
+- `assets/spectrum-logo.png`
+- `assets/tracfone-logo.png`
+- `assets/tracfone-logo.svg`
+- `assets/ultra-logo.png`
+- `billpay.jsx`
+- `brand/icon-q-black.png`
+- `brand/icon-q-red.png`
+- `brand/icon-q-white.png`
+- `brand/qpay-black.png`
+- `brand/qpay-color.png`
+- `brand/qpay-mark-white.png`
+- `brand/qpay-white.png`
+- `brand/qpay-wq7-white.png`
+- `brand/qpay-wq7-wordmark-white.png`
+- `bulk-activation-redesign-b.jsx`
+- `bulk-activation-redesign-c.jsx`
+- `bulk-activation-redesign.jsx`
+- `bulk-activation.jsx`
+- `carrierhub.jsx`
+- `cart-options.jsx`
+- `change-plan-options.jsx`
+- `cricket-accountlookup.jsx`
+- `cricket-activation.jsx`
+- `cricket-quickpay.jsx`
+- `data.jsx`
+- `design-canvas.jsx`
+- `disclaimer-options.jsx`
+- `ga-data.jsx`
+- `ga-flow.jsx`
+- `ga-parts.jsx`
+- `genmobile-shared.jsx`
+- `gm-addons-block.jsx`
+- `gm-data.jsx`
+- `gm-flow.jsx`
+- `gm-parts.jsx`
+- `home.jsx`
+- `icons.jsx`
+- `image-slot.js`
+- `invd-app.jsx`
+- `invd-data.jsx`
+- `invd-drawers.jsx`
+- `invd-header.jsx`
+- `invd-lease.jsx`
+- `invd-linecards.jsx`
+- `invd-page.jsx`
+- `invd-v2-app.jsx`
+- `invd-v2-lofi.jsx`
+- `invd-v2-page.jsx`
+- `inventory-add-modal.jsx`
+- `inventory-add-options.jsx`
+- `inventory-store.jsx`
+- `inventory.jsx`
+- `invoice-detail.jsx`
+- `invoices.jsx`
+- `payment.jsx`
+- `pending-orders.jsx`
+- `plan-layouts.jsx`
+- `quickpay-options.jsx`
+- `refill.jsx`
+- `resale-forms.js`
+- `review-options.jsx`
+- `servicepay.jsx`
+- `shell.jsx`
+- `simple-activation.jsx`
+- `simple-quickpay.jsx`
+- `simple-services-b.jsx`
+- `simple-services.jsx`
+- `simple-shared.jsx`
+- `simple-steps-a.jsx`
+- `simple-steps-b.jsx`
+- `sm-deviceupgrade.jsx`
+- `sm-numberchange.jsx`
+- `sm-quickpay.jsx`
+- `sm-ref-parts.jsx`
+- `smartpay-2.jsx`
+- `smartpay-activation.jsx`
+- `smartpay-cart-drawer.jsx`
+- `smartpay-v2-version.html`
+- `smartpay.jsx`
+- `sp-data.jsx`
+- `sp-flow.jsx`
+- `sp-parts.jsx`
+- `spifd-inv-app.jsx`
+- `spifd-inv-core.jsx`
+- `spifd-inv-data.jsx`
+- `spifd-inv-import.jsx`
+- `spifd-inv-list.jsx`
+- `spifd-inv-skus.jsx`
+- `spifd-inv-tweaks.jsx`
+- `support.js`
+- `tf-data.jsx`
+- `tf-flow.jsx`
+- `tf-parts.jsx`
+- `transactions.jsx`
+- `tu-brands.jsx`
+- `tu-data.jsx`
+- `tu-flow.jsx`
+- `tu-parts.jsx`
+- `tweaks-panel.jsx`
+- `tweaks.jsx`
+- `ui.jsx`
+- `ultra-quickpay-data.jsx`
+- `ultra-quickpay-parts.jsx`
+- `ultra-quickpay.jsx`
+- `user-preference-advanced.jsx`
+- `user-preference-b.jsx`
+- `user-preference-c.jsx`
+- `user-preference.jsx`
+- `vendor/primeicons/LICENSE.txt`
+- `vendor/primeicons/fonts/primeicons.ttf`
+- `vendor/primeicons/fonts/primeicons.woff`
+- `vendor/primeicons/fonts/primeicons.woff2`
+- `vendor/primeicons/primeicons.css`
+- `_runtime/` — what runs the pages in a browser; not part of the design
+
+## Viewing
+
+Unpack the zip, then double-click a page to open it. Each page has one added script tag, which loads `_runtime/open-from-disk.js`.
+`_runtime/` holds copies of the text files as they were at export, so a page opened this way doesn’t show later edits to them. Files over 8 MB have no copy, and copies stop at 128 MB in all.
+After editing, or if a page looks empty or broken, start a local web server in this folder (for example `python3 -I -m http.server`) and open the page through it.
+A page that relies on the editor, or calls Claude, may not run from a folder.
+
+## Left out of this export
+
+This export leaves out files the editor keeps for its own use. It also leaves out hidden files
+(files whose names start with a dot), except the ones a page saves for itself.
