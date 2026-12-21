@@ -14,8 +14,8 @@ function CarrierHub({ tr, carrierId, dealer, items = [], onBack, onPickService, 
   // GenMobile — 7 services. Activation is dealer-gated; Add-ons only when the
   // service products response contains add-ons.
   const es = tr === t.es;
-  // A Simple Mobile item already in the cart blocks every Simple Mobile tile (Tweaks · Pending item in cart mocks one).
-  const smPending = carrierId === 'simple' && (items.some(i => i.meta && i.meta.sm) || !!smTw.pendingCart);
+  // The cart takes several Simple Mobile items — an item already in the cart blocks nothing.
+  const smPending = false;
   // Hotspot Activation tile — legacy flag SimpleMobileHotsPotIsEnabled (spec §4): on = tile with the "NEW" chip; off = hidden.
   const smHotspot = carrierId === 'simple' && smTw.hotspotFlag !== false;
   const services = carrierId === 'genmobile' ? [
@@ -98,7 +98,6 @@ function CarrierHub({ tr, carrierId, dealer, items = [], onBack, onPickService, 
       <FlowCard>
         <h3 className="text-[16px] font-bold tracking-tight-2 text-text-1 mb-1">{tr.hubSelectService}</h3>
         <div className="text-[12px] text-text-2 mb-4">{tr.hubHelper}</div>
-        {smPending && <div className="mb-4">{React.createElement(window.QpayDesignSystem_d083ea.VMessage, { severity: 'warn' }, es ? 'Complete o borre la transacción pendiente en su carrito antes de iniciar una nueva.' : 'Please complete or clear the pending transaction in your cart before starting a new one.')}</div>}
         <div className={'grid gap-3 ' + (services.length === 2 ? 'grid-cols-2' : 'grid-cols-3')}>
           {services.map(s => {
             const a = TILE_ACCENTS[s.accent];

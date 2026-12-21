@@ -31,7 +31,7 @@ const TFAL_TEST = [
   ['2005', 'Price with fees + discount', { estimate: 'fees' }],
   ['2006', 'Final check fails', { validation: 'fail' }],
   ['2008', 'Looked-up line suspended (Change Plan tile)', { line1: 'SUSPENDED' }],
-  ['2009', 'Every line status (9 lines)', { allStatus: true }],
+  ['2009', 'Every line status (5 lines)', { allStatus: true }],
 ];
 const tfalByNumber = (v) => { const t = TFAL_TEST.find(x => (v || '').length >= 10 && v.endsWith(x[0])); return t ? t[2] : {}; };
 // Codes / PINs to type on VERIFY.
@@ -62,18 +62,13 @@ function tfalAccount(t, by, typed) {
       imei: '354567890123456', sim: '89148000003344556677', currentPlan: { name: 'Tracfone $40 20GB Plan', carrierProductCode: 'TFRTR1SPHU0040', productCode: '205173', amount: 40 } },
     { deviceModel: 'moto g 5G (2023)', phoneNumber: base + '5520', status: 'SUSPENDED', deviceType: 'SMARTPHONE',
       imei: '355678901234567', sim: '89148000005566778899', currentPlan: { name: 'Tracfone $30 10GB Plan', carrierProductCode: 'TFRTR2SPHU0030', productCode: '205172', amount: 30 } },
-    // Tweak "every line status" (…2009): one more line per remaining status + an internet line.
-    ...(t.allStatus ? [
-      { deviceModel: 'Tracfone 5G Home Internet Gateway', phoneNumber: base + '6610', status: 'ACTIVE', deviceType: 'INTERNET',
-        imei: '357183704447746', sim: '89148000004598262665', currentPlan: { name: 'Tracfone 5G Home Internet', carrierProductCode: 'TFHINT0050', productCode: '205190', amount: 50 } },
-      { deviceModel: 'Samsung Galaxy A14', phoneNumber: base + '7731', status: 'EXPIRED', deviceType: 'SMARTPHONE',
-        imei: '356789012345678', sim: '89148000007788990011', currentPlan: { name: 'Tracfone $30 10GB Plan', carrierProductCode: 'TFRTR2SPHU0030', productCode: '205172', amount: 30 } },
-      { deviceModel: 'moto g stylus', phoneNumber: base + '8842', status: 'DEACTIVATED', deviceType: 'SMARTPHONE',
-        imei: '357890123456789', sim: '89148000008899001122', currentPlan: { name: 'Tracfone $40 20GB Plan', carrierProductCode: 'TFRTR1SPHU0040', productCode: '205173', amount: 40 } },
-      { deviceModel: 'Apple iPhone 11', phoneNumber: base + '9953', status: 'INACTIVE', deviceType: 'SMARTPHONE',
-        imei: '358901234567890', sim: '89148000009900112233', currentPlan: { name: '', carrierProductCode: '', productCode: '', amount: 0 } },
-    ] : []),
   ];
+  // Tweak "every line status" (…2009) — still 5 lines (an account holds at most 5): Active · Past Due · Suspended · Expired · Inactive.
+  if (t.allStatus) devices.splice(1, devices.length - 1, devices[3], devices[4],
+    { deviceModel: 'Samsung Galaxy A14', phoneNumber: base + '7731', status: 'EXPIRED', deviceType: 'SMARTPHONE',
+      imei: '356789012345678', sim: '89148000007788990011', currentPlan: { name: 'Tracfone $30 10GB Plan', carrierProductCode: 'TFRTR2SPHU0030', productCode: '205172', amount: 30 } },
+    { deviceModel: 'Apple iPhone 11', phoneNumber: base + '9953', status: 'INACTIVE', deviceType: 'SMARTPHONE',
+      imei: '358901234567890', sim: '89148000009900112233', currentPlan: { name: '', carrierProductCode: '', productCode: '', amount: 0 } });
   return { identifier: typed, phone, deviceType: devices[0].deviceType, status: devices[0].status, availableNetwork: 'Verizon',
     billingAccountId: '8800123456', firstName: 'Maria', zip: '33135', usedLines: devices.filter(d => !TFAL_INACTIVE.includes(d.status)).length, devices };
 }

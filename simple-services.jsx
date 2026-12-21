@@ -62,7 +62,7 @@ const smRefillItem = (acct) => {
 };
 const smFmtEsn = (v) => (v || '').padEnd(15, '•');
 const smLineNo = (l, i) => (!l.phone ? 'N/A' : i === 0 ? smFmtPhone(l.phone) : l.phone); // line 1 formatted; lines 2+ as returned (Q29)
-const SM_V_MOCK = { pin: '1234', pinLock: '0000', pinFb1: '1241', pinFb2: '1250', esnPhone: '3055550188', esn: '100000012938212' }; // reference Number Change / Device Upgrade test values · esn = spec §12 real test ESN
+const SM_V_MOCK = { code: '123456', codeFb1: '124160', codeFb2: '125030', codeLock: '000000', pin: '1234', pinLock: '0000', pinFb1: '1241', pinFb2: '1250', esnPhone: '3055550188', esn: '100000012938212' }; // reference Number Change / Device Upgrade test values · esn = spec §12 real test ESN
 const SM_STOP_MSG = {
   simSwap: 'SIM Swap is available only for an active line. Use Account Lookup to reactivate this line.',
   changePlan: 'Change Plan is available only for an active line. Use Account Lookup to reactivate this line.',
@@ -108,8 +108,12 @@ function SmServiceInner({ tr, kind: kind0, showTweaksBtn, onHome, onCancel, onCh
   const pastDue = !!acct && acct.lines[0].status === 'PASTDUE';
   const noVerify = cfg.noVerify || pastDue; // past due: VERIFY leaves the step list (§3)
   const svcStages = cfg.tail.map((_, i) => 'svc' + (i + 1));
-  const stages = ['lookup', ...(noVerify ? [] : ['verify']), ...(kind === 'accountLookup' ? ['account'] : svcStages)];
-  const steps = [{ n: 1, label: smT('CARRIER') }, { n: 2, label: smT('LOOKUP') }, ...(noVerify ? [] : [{ n: 3, label: smT('VERIFY') }]), ...cfg.tail.map((t, i) => ({ n: (noVerify ? 3 : 4) + i, label: smT(t) }))];
+  // A service opened from the account page (after Account Lookup) keeps the lookup's stepper and title, with the
+  // service's steps added after ACCOUNT — same as AT&T / Cricket. From its own tile it keeps its own title and steps.
+  const viaLookup = fromAccount && kind !== 'accountLookup';
+  const stages = ['lookup', ...(noVerify ? [] : ['verify']), ...(kind === 'accountLookup' ? ['account'] : [...(viaLookup ? ['account'] : []), ...svcStages])];
+  const tailLabels = [...(viaLookup ? ['ACCOUNT'] : []), ...cfg.tail];
+  const steps = [{ n: 1, label: smT('CARRIER') }, { n: 2, label: smT('LOOKUP') }, ...(noVerify ? [] : [{ n: 3, label: smT('VERIFY') }]), ...tailLabels.map((t, i) => ({ n: (noVerify ? 3 : 4) + i, label: smT(t) }))];
   const stepNo = Math.max(0, stages.indexOf(stage)) + 2;
   const sub = cfg.sub || { accountLookup: tr.accountLookupDesc, addLine: tr.addLineDesc, changePlan: tr.planChangeDesc, simSwap: tr.simSwapDesc, numberChange: tr.numberChangeDesc }[kind];
 
@@ -243,7 +247,7 @@ function SmServiceInner({ tr, kind: kind0, showTweaksBtn, onHome, onCancel, onCh
   // Number Change (C1): "Begin verification" first asks the legacy question in the drawer; YES goes on to VERIFY.
   const [ncAsk, setNcAsk] = React.useState(null); // { yes, no }
   const runLookup = (confirmed) => {
-    if (tw.pendingCart || lineStop) return;
+    if (lineStop) return;
     if (kind0 === 'numberChange' && confirmed !== true) return setNcAsk({ yes: () => { setNcAsk(null); runLookup(true); }, no: () => setNcAsk(null) }); // Cancel only closes the drawer — stay on LOOKUP
     if (!acct) return fetchAcct(proceed); // ESN (or not looked up yet): look up, then go on
     if (verified) return afterVerify();
@@ -281,15 +285,15 @@ function SmServiceInner({ tr, kind: kind0, showTweaksBtn, onHome, onCancel, onCh
 
   // ── VERIFY ─────────────────────────────────────────────
   // Same as the reference Simple Mobile Number Change / Device Upgrade (SmNcCpniForm): 4-digit PIN · Validate PIN ·
-  // Resend PIN after 90 s. Test PINs: 1234 OK · 1241 / 1250 → carrier 12416 / 12503 → PIN fallback · 0000 → 12432 → Locked.
+  // Resend after 90 s. Code (6 digits): 123456 OK · 124160 / 125030 → carrier 12416 / 12503 → PIN · 000000 → Locked. PIN (4): 1234 OK · 0000 → Locked.
   // ESN lookup whose answer had no 10-digit phone → "PIN only" (spec §6.6 b, 8 Dec #91175): 03 opens straight on the PIN
   // state — no code, no Resend, no number line — and the PIN is checked against the ESN (HANDSET). An ESN lookup that
   // returned a phone works exactly like a phone lookup (number shown, same verify card).
   const pinOnly = by === 'esn' && !!acct && !acct.phone;
   const onPinValid = () => { setVerified(true); afterVerify(); };
   const onPinWrong = (v) => {
-    if (v === SM_V_MOCK.pinLock) { setVState('locked'); return true; }
-    if (!pinOnly && vState === 'pin' && (v === SM_V_MOCK.pinFb1 || v === SM_V_MOCK.pinFb2)) { setFbCode(v === SM_V_MOCK.pinFb1 ? '12416' : '12503'); setVState('fallback'); return true; } // already on PIN when PIN only
+    if (v === SM_V_MOCK.pinLock || v === SM_V_MOCK.codeLock) { setVState('locked'); return true; }
+    if (!pinOnly && vState === 'pin' && (v === SM_V_MOCK.codeFb1 || v === SM_V_MOCK.codeFb2)) { setFbCode(v === SM_V_MOCK.codeFb1 ? '12416' : '12503'); setVState('fallback'); return true; } // already on PIN when PIN only
     return false;
   };
   const verifyId = smFmtPhone(acct ? acct.phone : '');
@@ -353,7 +357,7 @@ function SmServiceInner({ tr, kind: kind0, showTweaksBtn, onHome, onCancel, onCh
 
   return (
     <div>
-      <FlowHead onBack={onHome || onCancel} title={smT(cfg.title)} sub={smT(sub)} step={stepNo} steps={steps} carrierId="simple" onChangeCarrier={onChangeCarrier} tr={tr} />
+      <FlowHead onBack={onHome || onCancel} title={viaLookup ? tr.accountLookupTitle : smT(cfg.title)} sub={viaLookup ? tr.accountLookupDesc : smT(sub)} step={stepNo} steps={steps} carrierId="simple" onChangeCarrier={onChangeCarrier} tr={tr} />
       <FlowCard>
         {stage === 'lookup' && (
           <div className="anim-in">
@@ -385,13 +389,10 @@ function SmServiceInner({ tr, kind: kind0, showTweaksBtn, onHome, onCancel, onCh
                 </div>
               </div>
             )}
-            {tw.pendingCart && val && (
-              <div className="mt-4 flex items-center gap-2 text-[12px] font-semibold text-qp-orange" role="status"><span className="w-4 h-4 inline-flex">{Icon.warning}</span>{smT(SM_PENDING_MSG)}</div>
-            )}
             <FlowFooter>
               {backBtn(onCancel)}
               <div className="flex-1" />
-              <BtnPrimary disabled={!smDetectBy(val) || tw.pendingCart || !!lineStop} onClick={runLookup}>{smT(cfg.noVerify ? 'Continue' : 'Begin verification')}</BtnPrimary>
+              <BtnPrimary disabled={!smDetectBy(val) || !!lineStop} onClick={runLookup}>{smT(cfg.noVerify ? 'Continue' : 'Begin verification')}</BtnPrimary>
             </FlowFooter>
           </div>
         )}
@@ -420,7 +421,7 @@ function SmServiceInner({ tr, kind: kind0, showTweaksBtn, onHome, onCancel, onCh
             </>) : (<>
               {vState === 'fallback' && !pinOnly && <div className="mb-4 anim-in"><SmMsg severity="warn" title="Text code unavailable">{'The carrier couldn\u2019t send a code to this number. Ask the customer for their 4-digit account PIN instead. Carrier message: ' + (fbCode === '12503' ? 'Mock carrier message — text messaging is unavailable for this line.' : 'Mock carrier message — a text code can\u2019t be sent to this line.')}</SmMsg></div>}
               {/* PIN only = the PIN state from the start: "Enter PIN", no intro box, no Resend (nothing was sent). */}
-              <SmCpniForm key={tw.pinState + vState + fbCode + otpKey + (pinOnly ? ':pin' : '')} fallback={vState === 'fallback' || pinOnly} phone={acct.phone} expected={SM_V_MOCK.pin} onValid={onPinValid} onWrong={onPinWrong} backBtn={backBtn(backToLookup)} />
+              <SmCpniForm key={tw.pinState + vState + fbCode + otpKey + (pinOnly ? ':pin' : '')} fallback={vState === 'fallback' || pinOnly} phone={acct.phone} expected={vState === 'fallback' || pinOnly ? SM_V_MOCK.pin : SM_V_MOCK.code} onValid={onPinValid} onWrong={onPinWrong} backBtn={backBtn(backToLookup)} />
             </>)}
           </div>
         )}
@@ -455,6 +456,12 @@ function SmAccountView({ acct, tw, verified, wait, bad, onBack, onNewLookup, onO
     if (acct.lines[i] && SM_INACTIVE.includes(acct.lines[i].status)) setReLine(i);
   }, [tw.reOpen, acct]);
   const inactive = acct.lines.filter(l => SM_INACTIVE.includes(l.status));
+  // Footer "Account actions ▾" — account-wide actions: Reactivate (inactive lines; one → opens at once, more → right drawer
+  // to pick the line, same as Tracfone) and Add Line. Line 1's own services stay in Manage line ▾ on its card.
+  const offIdx = acct.lines.map((l, i) => i).filter(i => SM_INACTIVE.includes(acct.lines[i].status));
+  const [footMenu, setFootMenu] = React.useState(false);
+  const [rePick, setRePick] = React.useState(undefined); // undefined = drawer closed · null / index = drawer open
+  const startReactivate = () => { setFootMenu(false); if (offIdx.length === 1) return setReLine(offIdx[0]); setRePick(null); };
   const l1 = acct.lines[0];
   const l1Off = SM_INACTIVE.includes(l1.status);
   const line1Outdated = acct.outdated || !l1.productCode;
@@ -518,7 +525,7 @@ function SmAccountView({ acct, tw, verified, wait, bad, onBack, onNewLookup, onO
   return (
     <div className="anim-in">
       {/* No "Customer verified" / "Verification skipped" line here — legacy shows neither. */}
-      {reLine == null && inactive.length > 0 && <SmMsg severity="warn" className="mb-4" title={"Line(s) Need Reactivation"}>{inactive.length} line(s) on this account are inactive or expired and need reactivation. Select a line below and click Reactivate to restore service.</SmMsg>}
+      {reLine == null && inactive.length > 0 && <SmMsg severity="warn" className="mb-4" title={"Line(s) Need Reactivation"}>{inactive.length} line(s) on this account are inactive or expired and need reactivation. Use Account actions → Reactivate to restore service.</SmMsg>}
       {reLine == null && inactive.length === 0 && line1Outdated && <SmMsg severity="info" className="mb-4" title={"Plan No Longer Available"}>{smT('This customer\'s current plan is outdated and cannot be renewed. Please use "Change Plan" to select a current plan before processing payment.')}</SmMsg>}
 
       {/* Account Information — one green summary card (reference GenMobile hub card). */}
@@ -529,7 +536,7 @@ function SmAccountView({ acct, tw, verified, wait, bad, onBack, onNewLookup, onO
             <div className="text-[22px] font-extrabold tracking-tight-3 text-text-1 leading-none whitespace-nowrap font-mono tabular-nums">{acct.phone ? smFmtPhone(acct.phone) : 'N/A'}</div>
           </div>
           <F label={smT('Account ID')} mono>{acct.billingAccountID || '—'}</F>
-          <F label={smT('Account Status')}>{SM_INACTIVE.includes(acct.status) && VBadge ? <VBadge variant="tag" severity="warn" value={acct.status} /> : acct.status}</F>
+          <F label={smT('Account Status')}>{SM_INACTIVE.includes(acct.status) && VBadge ? <VBadge variant="tag" severity={smStatusSev(acct.status)} value={acct.status} /> : acct.status}</F>
           <F label={smT('Total Active Lines')} mono>{acct.deviceCount}</F>
           {canPay && <F label={smT('Amount Due')} mono>{smMoney(acct.amountDue)}</F>}
         </div>
@@ -573,12 +580,11 @@ function SmAccountView({ acct, tw, verified, wait, bad, onBack, onNewLookup, onO
                           <F label={smT('Plan Name')}>{discontinued ? <span className="italic font-medium text-text-3">{smT('Discontinued')}</span> : (l.productName || 'Not Specified')}</F>
                           <F label={smT('Status')}>
                             <span className="flex items-center gap-2 flex-wrap">
-                              {VBadge ? <VBadge variant="tag" severity={off ? 'warn' : 'success'} value={l.status} /> : l.status}
+                              {VBadge ? <VBadge variant="tag" severity={smStatusSev(l.status)} value={l.status} /> : l.status}
                               {l.lock && <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-text-3" title={SM_LOCK_TIP}><span className="w-3 h-3 inline-flex">{Icon.pin}</span>Locked</span>}
                             </span>
                           </F>
                           <div className="justify-self-end self-center">
-                            {off && VButton && React.createElement(VButton, { severity: 'secondary', outlined: true, size: 'small', label: 'Reactivate', title: 'This line is inactive. Click to reactivate service.', onClick: () => setReLine(i), icon: <span className="w-3.5 h-3.5 inline-flex">{Icon.refill}</span> })}
                             {!off && i === 0 && services.length > 0 && lineMenu}
                           </div>
                         </div>
@@ -597,14 +603,68 @@ function SmAccountView({ acct, tw, verified, wait, bad, onBack, onNewLookup, onO
           <FlowFooter>
             <BtnGhost onClick={onBack}><span className="w-4 h-4 inline-flex">{Icon.back}</span><span>{smT('Back to Lookup')}</span></BtnGhost>
             <div className="flex-1" />
-            {/* Same placement as Cricket / Verizon / Simple Review: Back left · secondary Add Line right, next to the primary. */}
-            {acct.activeLines >= 5
+            {/* Account actions ▾ — same drop-up menu as the Tracfone / GenMobile / Cricket footer, next to the primary. */}
+            {/* Nothing to reactivate → just the Add Line button (disabled at 5 active lines, no message — legacy). */}
+            {offIdx.length === 0 ? (acct.activeLines >= 5
               ? <span aria-disabled="true" className="opacity-40 pointer-events-none"><ALNeg><span className="w-4 h-4 inline-flex">{Icon.plus}</span>{smT('Add Line')}</ALNeg></span>
-              : <ALNeg onClick={onAddLine}><span className="w-4 h-4 inline-flex">{Icon.plus}</span>{smT('Add Line')}</ALNeg>}
-            {canPay && <BtnPrimary onClick={onPay}>{smT('Refill')} · {smMoney(acct.amountDue)}</BtnPrimary>}
+              : <ALNeg onClick={onAddLine}><span className="w-4 h-4 inline-flex">{Icon.plus}</span>{smT('Add Line')}</ALNeg>) : (
+            <div className="relative inline-flex">
+              {footMenu && <div className="fixed inset-0 z-40" onClick={() => setFootMenu(false)} />}
+              <ALNeg onClick={() => setFootMenu(o => !o)}><span className="w-4 h-4 inline-flex">{Icon.plan}</span>{smT('Account actions')}<span className={'w-3 h-3 inline-flex ml-0.5 transition-transform ' + (footMenu ? 'rotate-180' : '')}>{Icon.chevronDown}</span></ALNeg>
+              {footMenu && (
+                <div role="menu" aria-label="Account actions" className="absolute z-50 bottom-full mb-2 right-0 w-64 bg-surface border border-border-soft rounded-xl shadow-qp-lg overflow-hidden anim-in">
+                  {offIdx.length > 0 && (
+                    <button type="button" role="menuitem" onClick={startReactivate}
+                      className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-[13px] font-semibold text-text-1 hover:bg-surface-2 transition-colors text-left">
+                      <span className="w-4 h-4 inline-flex text-text-2">{Icon.refill}</span><span className="flex-1">{smT('Reactivate')}</span>
+                      {offIdx.length > 1 && <span className="w-3.5 h-3.5 inline-flex text-text-3 -rotate-90">{Icon.chevronDown}</span>}
+                    </button>
+                  )}
+                  {/* Add Line: disabled at 5 active lines with no message — legacy only disables it. */}
+                  <button type="button" role="menuitem" disabled={acct.activeLines >= 5} onClick={() => { setFootMenu(false); onAddLine(); }}
+                    className={'w-full flex items-center gap-2.5 px-3.5 py-2.5 text-[13px] font-semibold text-text-1 hover:bg-surface-2 transition-colors text-left disabled:opacity-40 disabled:pointer-events-none' + (offIdx.length > 0 ? ' border-t border-border-soft' : '')}>
+                    <span className="w-4 h-4 inline-flex text-text-2">{Icon.plus}</span><span className="flex-1">{smT('Add Line')}</span>
+                  </button>
+                </div>
+              )}
+            </div>)}
+            {/* Main line inactive → Refill stays in place, disabled (not hidden). */}
+            {(canPay || l1Off) && <BtnPrimary disabled={!canPay} onClick={onPay}>{smT('Refill')}{canPay ? ' · ' + smMoney(acct.amountDue) : ''}</BtnPrimary>}
           </FlowFooter>
         </>
       )}
+      {/* Reactivate — pick the line (2+ inactive lines): same right drawer as Tracfone's Manage account options. */}
+      {rePick !== undefined && document.getElementById('stage') && ReactDOM.createPortal(<>
+        <div className="absolute inset-0 bg-black/40 z-[1002]" onClick={() => setRePick(undefined)} />
+        <div role="dialog" aria-modal="true" aria-labelledby="sm-re-t" className="absolute right-0 top-0 bottom-0 w-[460px] max-w-full bg-surface border-l border-border-soft z-[1003] flex flex-col anim-drawer"
+          onKeyDown={e => { if (e.key === 'Escape') setRePick(undefined); }}>
+          <div className="flex items-center justify-between px-5 h-14 border-b border-border-soft">
+            <div className="min-w-0"><h3 id="sm-re-t" className="text-base font-bold tracking-tight-2 text-text-1 m-0">{smT('Reactivate')}</h3>
+              <div className="text-[11px] text-text-3 mt-0.5 truncate">{smT('Select the line to reactivate.')}</div></div>
+            <button type="button" onClick={() => setRePick(undefined)} aria-label="Close" className="w-9 h-9 grid place-items-center rounded-lg text-text-2 hover:bg-surface-2 hover:text-text-1"><span className="w-[18px] h-[18px] inline-flex">{Icon.close}</span></button>
+          </div>
+          <div className="flex-1 overflow-y-auto scroll-thin px-5 py-5 flex flex-col gap-3" role="radiogroup" aria-label="Inactive lines">
+            {offIdx.map(i => { const l = acct.lines[i]; const on = rePick === i; const sel = () => setRePick(i);
+              return (
+                <div key={i} role="radio" aria-checked={on} tabIndex={0} onClick={sel} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel(); } }}
+                  className={'relative rounded-2xl border bg-surface overflow-hidden transition-all text-left cursor-pointer flex flex-col ' + (on ? 'border-qp-red shadow-qp-md ring-1 ring-[rgba(185,35,29,0.40)]' : 'border-border-soft hover:border-border-strong hover:shadow-qp-sm')}>
+                  <div className={'flex items-center justify-between gap-2 px-4 py-3 border-b ' + (on ? 'bg-highlight border-qp-red/30' : 'bg-surface-2 border-border-soft')}>
+                    <div className="min-w-0">
+                      <div className={'text-[10px] font-bold uppercase tracking-[0.08em] ' + (on ? 'text-qp-red' : 'text-text-3')}>{smT('Line')} {i + 1}</div>
+                      <div className="text-[14px] font-bold tracking-tight-2 text-text-1 font-mono tabular-nums whitespace-nowrap">{smLineNo(l, i)}</div>
+                    </div>
+                    {VBadge ? <VBadge variant="tag" severity={smStatusSev(l.status)} value={l.status} /> : l.status}
+                  </div>
+                  <div className="px-4 py-3"><div className="text-[12px] text-text-2 truncate">{l.productName || 'Not Specified'}</div></div>
+                </div>
+              ); })}
+          </div>
+          <div className="px-5 py-4 border-t border-border-soft flex items-center gap-2.5">
+            <BtnGhost onClick={() => setRePick(undefined)} className="flex-1 justify-center">{smT('Cancel')}</BtnGhost>
+            <BtnPrimary disabled={rePick == null} onClick={() => { const i = rePick; setRePick(undefined); setReLine(i); }} className="flex-1 justify-center">{smT('Continue')}</BtnPrimary>
+          </div>
+        </div>
+      </>, document.getElementById('stage'))}
     </div>
   );
 }
@@ -676,7 +736,7 @@ function SmReactivateInline({ acct, idx, tw, wait, bad, payBtn, onCancel, onCart
       <StepHeading title="Reactivate Service" />
       <div className="grid grid-cols-3 gap-3">
         <window.ReviewCard label="Line to Reactivate"><span className="font-mono tabular-nums">{line.phone ? smFmtPhone(line.phone) : 'N/A'}</span></window.ReviewCard>
-        <window.ReviewCard label={smT('Status')}>{VBadge ? <VBadge variant="tag" severity="warn" value={line.status} /> : line.status}</window.ReviewCard>
+        <window.ReviewCard label={smT('Status')}>{VBadge ? <VBadge variant="tag" severity={smStatusSev(line.status)} value={line.status} /> : line.status}</window.ReviewCard>
         <window.ReviewCard label={smT('ZIP Code')}><span className="font-mono tabular-nums">{line.zip || '—'}</span></window.ReviewCard>
       </div>
       <div className="mt-5"><StepHeading title={smT('Select a Plan')} sub="Tap any plan to select, or “More…” for the full plan details." /></div>

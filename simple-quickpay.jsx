@@ -26,7 +26,6 @@ const SM_QP_PRESETS = [
   ['QP15', 'QP15 · Amount $0.00', { qpPricing: 'zero' }],
   ['QP16', 'QP16 · Add to cart', { qpCart: 'ok' }],
   ['QP17', 'QP17 · Cart add fails', { qpCart: 'fail' }],
-  ['QP18', 'QP18 · Pending item in cart', { pendingCart: true }],
   ['QP19', 'QP19 · Back from PAY', { _fields: 'back' }],
   ['QP20', 'QP20 · Amount matches', { _amount: 'match' }],
   ['QP21', 'QP21 · Amount does not match', { _amount: 'mismatch' }],
@@ -92,7 +91,7 @@ function SmQuickPay({ tr, showTweaksBtn, onHome, onCancel, onChangeCarrier, onDo
   const complete = (v) => !err(v);
   // "Numbers don't match" only once the confirm is as long as the entry (an ESN passes 10 digits while it's typed).
   const mismatch = complete(a) && complete(b) && b.length >= a.length && a !== b;
-  const canGo = complete(a) && complete(b) && a === b && !tw.pendingCart;
+  const canGo = complete(a) && complete(b) && a === b;
   const reset = () => { setStop(null); setRes(null); setRan(false); };
   const clearAll = () => { setA(''); setB(''); setActive('a'); setTried(false); setLeft({}); reset(); };
 
@@ -165,7 +164,6 @@ function SmQuickPay({ tr, showTweaksBtn, onHome, onCancel, onChangeCarrier, onDo
     setA(demo);
     if (tw.qpConfirm === 'mismatch') { setB(demo.slice(0, -1) + ((Number(demo.slice(-1)) + 1) % 10)); return; }
     setB(demo);
-    if (tw.pendingCart) return;
     const r = smQpEvaluate(tw, nb, demo);
     setRan(true);
     if (r.stop) setStop(r.stop); else {
@@ -225,7 +223,6 @@ function SmQuickPay({ tr, showTweaksBtn, onHome, onCancel, onChangeCarrier, onDo
                 {(tried || left.b) && err(b) && <GenErr>{smT(err(b))}</GenErr>}
                 {mismatch && <GenAlert tone="orange" title={smT("Numbers don't match")} body="Re-enter the confirmation number so it matches." />}
                 {stopBox}
-                {tw.pendingCart && <SmMsg severity="warn">{smT(SM_PENDING_MSG)}</SmMsg>}
               </div>
               <SmKeypad onPress={press} onClear={clearAll} canClear={!!(a || b)} deleteLabel={smT('Delete')} />
             </div>
@@ -307,7 +304,6 @@ function SmQuickPayTweaks({ show, tw, setTw }) {
       <SmTwSeg tw={tw} setTw={setTw} title="Lookup type" hint="Prefills both fields with the mock phone (305) 555-1001 or ESN 100000012938212 — there are no tabs." k="lookupBy" options={[['phone', 'Phone Number'], ['esn', 'ESN']]} />
       <SmTwSeg tw={tw} setTw={setTw} title="Confirm" k="qpConfirm" options={[['match', 'Match'], ['mismatch', 'Mismatch']]} />
       <SmTwSelectRow tw={tw} setTw={setTw} title="Account lookup result" k="lookupResult" options={[['found', 'Found'], ['notFound', 'Not found'], ['noLines', 'No devices'], ['deviceErr', 'Device check failed']]} />
-      <GenTwToggle title="Cart" hint="SPIFD item in cart → Continue is disabled, with the reason shown." on={!!tw.pendingCart} onClick={() => setTw('pendingCart', !tw.pendingCart)} />
       <SmTwHead>Account</SmTwHead>
       <SmTwSelectRow tw={tw} setTw={setTw} title="Line 1 status" hint="Any inactive value stops Quick Pay." k="line1" options={SM_TW_STATUS} />
       <SmTwSelectRow tw={tw} setTw={setTw} title="Line 1 plan" k="line1Plan" options={[['current', 'Current'], ['discontinued', 'Outdated']]} />
