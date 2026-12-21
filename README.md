@@ -1,4 +1,4 @@
-# QPAY (HP) - Smartpay + Cart — entire project
+# A Copy of QPAY - Smartpay + Cart - AP — entire project
 
 This project’s pages, files, and uploads as this browser tab had them at export.
 Anything left out is listed below.
@@ -6,24 +6,30 @@ Anything left out is listed below.
 ## Contents
 
 - `.design-canvas.state.json` — what a page saved for itself, such as pictures dropped into its image slots. Your computer may hide this file.
-- `.image-slots.state.json` — what a page saved for itself, such as pictures dropped into its image slots. Your computer may hide this file.
 - `Account Lookup Options.html`
 - `Activation Review.html`
+- `Add Inventory Redesign Options.html`
+- `Add Inventory Revamp.html`
+- `Add Inventory View Options.html`
+- `AutoPay Toggle Options.html`
 - `Bulk Activation Redesign.html`
 - `CLAUDE.md`
 - `Canvas-2.dc.html`
 - `Canvas.dc.html`
 - `Cart Options.html`
+- `Cart Rail Options.html`
 - `Change Plan - Expiry Date Options.html`
 - `Change Plan Options.html`
 - `Disclaimer Options.html`
+- `Intake Batch Options.html`
+- `Inventory Feedback.html`
+- `Inventory v2.html`
+- `Inventory v3.html`
 - `Inventory-add-drawer.html`
 - `Inventory.html`
-- `Invoice Detail - V2 Options.html`
-- `Invoice Detail - V2.html`
-- `Invoice Detail.html`
 - `Invoices.html`
 - `Lookup Step - eSIM Options.html`
+- `Order Panel Improvements.html`
 - `Orders.html`
 - `Plan Layouts.html`
 - `QPAY Design System (standalone).html`
@@ -125,8 +131,12 @@ Anything left out is listed below.
 - `Smartpay Option 2 - Cart Drawer.html`
 - `System Failure.html`
 - `Transactions.html`
+- `Ultra Mobile Audit.md`
+- `Ultra Mobile Design Board.html`
+- `Ultra Quick Pay Options.html`
 - `Unauthorized.html`
 - `User-Preferences.html`
+- `Verizon Addons Options.html`
 - `_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/_ds_bundle.js`
 - `_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/_ds_manifest.json`
 - `_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/readme.md`
@@ -141,10 +151,9 @@ Anything left out is listed below.
 - `account-lookup-options.jsx`
 - `accountlookup.jsx`
 - `activation.jsx`
-- `add-store-data.jsx`
-- `add-store-docs.jsx`
-- `add-store-flow.jsx`
-- `add-store-review.jsx`
+- `add-inv-redesign.jsx`
+- `add-inv-revamp.jsx`
+- `addons-scroll-options.jsx`
 - `app.jsx`
 - `assets/att-prepaid-logo.png`
 - `assets/cricket-logo.png`
@@ -152,8 +161,8 @@ Anything left out is listed below.
 - `assets/simple-mobile-logo.png`
 - `assets/spectrum-logo.png`
 - `assets/tracfone-logo.png`
-- `assets/tracfone-logo.svg`
-- `assets/ultra-logo.png`
+- `assets/ultra-mobile-logo.png`
+- `assets/verizon-prepaid-logo.png`
 - `billpay.jsx`
 - `brand/icon-q-black.png`
 - `brand/icon-q-red.png`
@@ -171,33 +180,23 @@ Anything left out is listed below.
 - `carrierhub.jsx`
 - `cart-options.jsx`
 - `change-plan-options.jsx`
+- `charter-checkout.jsx`
+- `charter-pay.jsx`
 - `cricket-accountlookup.jsx`
 - `cricket-activation.jsx`
 - `cricket-quickpay.jsx`
 - `data.jsx`
 - `design-canvas.jsx`
 - `disclaimer-options.jsx`
-- `ga-data.jsx`
-- `ga-flow.jsx`
-- `ga-parts.jsx`
+- `genmobile-account.jsx`
+- `genmobile-activation.jsx`
+- `genmobile-checkout.jsx`
+- `genmobile-quickpay.jsx`
+- `genmobile-services.jsx`
 - `genmobile-shared.jsx`
-- `gm-addons-block.jsx`
-- `gm-data.jsx`
-- `gm-flow.jsx`
-- `gm-parts.jsx`
 - `home.jsx`
 - `icons.jsx`
-- `image-slot.js`
-- `invd-app.jsx`
-- `invd-data.jsx`
-- `invd-drawers.jsx`
-- `invd-header.jsx`
-- `invd-lease.jsx`
-- `invd-linecards.jsx`
-- `invd-page.jsx`
-- `invd-v2-app.jsx`
-- `invd-v2-lofi.jsx`
-- `invd-v2-page.jsx`
+- `intake-batch-options.jsx`
 - `inventory-add-modal.jsx`
 - `inventory-add-options.jsx`
 - `inventory-store.jsx`
@@ -209,8 +208,14 @@ Anything left out is listed below.
 - `plan-layouts.jsx`
 - `quickpay-options.jsx`
 - `refill.jsx`
-- `resale-forms.js`
+- `review-addons-many.jsx`
+- `review-lines-options.jsx`
+- `review-number-options.jsx`
 - `review-options.jsx`
+- `screenshots/01-po-gen.png`
+- `screenshots/01-v3-intake.jpg`
+- `screenshots/02-po-gen.png`
+- `screenshots/02-v3-intake.jpg`
 - `servicepay.jsx`
 - `shell.jsx`
 - `simple-activation.jsx`
@@ -220,18 +225,12 @@ Anything left out is listed below.
 - `simple-shared.jsx`
 - `simple-steps-a.jsx`
 - `simple-steps-b.jsx`
-- `sm-deviceupgrade.jsx`
-- `sm-numberchange.jsx`
-- `sm-quickpay.jsx`
 - `sm-ref-parts.jsx`
 - `smartpay-2.jsx`
 - `smartpay-activation.jsx`
 - `smartpay-cart-drawer.jsx`
 - `smartpay-v2-version.html`
 - `smartpay.jsx`
-- `sp-data.jsx`
-- `sp-flow.jsx`
-- `sp-parts.jsx`
 - `spifd-inv-app.jsx`
 - `spifd-inv-core.jsx`
 - `spifd-inv-data.jsx`
@@ -239,30 +238,152 @@ Anything left out is listed below.
 - `spifd-inv-list.jsx`
 - `spifd-inv-skus.jsx`
 - `spifd-inv-tweaks.jsx`
+- `spifd-inv2-app.jsx`
+- `spifd-inv2-core.jsx`
+- `spifd-inv2-import.jsx`
+- `spifd-inv2-list.jsx`
+- `spifd-inv2-skus.jsx`
+- `spifd-inv2-tweaks.jsx`
+- `spifd-inv3-app.jsx`
+- `spifd-inv3-core.jsx`
+- `spifd-inv3-import.jsx`
+- `spifd-inv3-intake.jsx`
+- `spifd-inv3-list.jsx`
+- `spifd-inv3-skus.jsx`
+- `spifd-inv3-tweaks.jsx`
 - `support.js`
+- `tf-broadband.jsx`
 - `tf-data.jsx`
 - `tf-flow.jsx`
-- `tf-parts.jsx`
+- `tf-lookup.jsx`
 - `transactions.jsx`
-- `tu-brands.jsx`
-- `tu-data.jsx`
-- `tu-flow.jsx`
-- `tu-parts.jsx`
 - `tweaks-panel.jsx`
 - `tweaks.jsx`
 - `ui.jsx`
-- `ultra-quickpay-data.jsx`
-- `ultra-quickpay-parts.jsx`
-- `ultra-quickpay.jsx`
+- `ultra-board-parts.jsx`
+- `ultra-board.jsx`
+- `ultra-checkout.jsx`
+- `ultra-pay-options.jsx`
+- `ultra-pay.jsx`
+- `uploads/Charter Spectrum Flow.pdf`
+- `uploads/GenMobile-Implementation-Brief.md`
+- `uploads/Gen_Mobile_logo-57f7d7de.png`
+- `uploads/Gen_Mobile_logo.png`
+- `uploads/SIMPLE-MOBILE-ACTIVATION-DESIGN-SPEC.md`
+- `uploads/SIMPLE-MOBILE-FINAL-FULL-END-TO-END-FLOW-SPEC-31b5d9a0.md`
+- `uploads/SIMPLE-MOBILE-FINAL-FULL-END-TO-END-FLOW-SPEC.md`
+- `uploads/Screenshot 2026-10-07 122121.png`
+- `uploads/Screenshot 2026-10-07 122758.png`
+- `uploads/Screenshot 2026-10-07 122820.png`
+- `uploads/Screenshot 2026-10-07 124049.png`
+- `uploads/Screenshot 2026-10-07 124203.png`
+- `uploads/UltraMobile-Design-Brief-16ce47e3.md`
+- `uploads/UltraMobile-Design-Brief-5ad097d7.md`
+- `uploads/UltraMobile-Design-Brief.md`
+- `uploads/UltraMobile-Design-Checklist-81efd2e7.md`
+- `uploads/UltraMobile-Design-Checklist.md`
+- `uploads/en.json`
+- `uploads/es.json`
+- `uploads/formsid.png`
+- `uploads/genmobile-logo.png`
+- `uploads/pasted-1790760864730-0.png`
+- `uploads/pasted-1790832846782-0.png`
+- `uploads/pasted-1790919765023-0.png`
+- `uploads/pasted-1790919823703-0.png`
+- `uploads/pasted-1791174803021-0.png`
+- `uploads/pasted-1791269609155-0.png`
+- `uploads/pasted-1791367958681-0.png`
+- `uploads/pasted-1791370278132-0.png`
+- `uploads/pasted-1791370568841-0.png`
+- `uploads/pasted-1791373815175-0.png`
+- `uploads/pasted-1791375866417-0.png`
+- `uploads/pasted-1791376680328-0.png`
+- `uploads/pasted-1791376796699-0.png`
+- `uploads/pasted-1791377041252-0.png`
+- `uploads/pasted-1791377161849-0.png`
+- `uploads/pasted-1791435372128-0.png`
+- `uploads/pasted-1791437360770-0.png`
+- `uploads/pasted-1791437923553-0.png`
+- `uploads/pasted-1791438392451-0.png`
+- `uploads/pasted-1791438588070-0.png`
+- `uploads/pasted-1791438929828-0.png`
+- `uploads/pasted-1791440498159-0.png`
+- `uploads/pasted-1791461082660-0.png`
+- `uploads/pasted-1791461106337-0.png`
+- `uploads/pasted-1791527424136-0.png`
+- `uploads/pasted-1791528324872-0.png`
+- `uploads/pasted-1791531128638-0.png`
+- `uploads/pasted-1791627681908-0.png`
+- `uploads/pasted-1791796707706-0.png`
+- `uploads/pasted-1791797992783-0.png`
+- `uploads/pasted-1791801895166-0.png`
+- `uploads/pasted-1791804634273-0.png`
+- `uploads/pasted-1791880118759-0.png`
+- `uploads/pasted-1791880149105-0.png`
+- `uploads/pasted-1791880355728-0.png`
+- `uploads/pasted-1791885215170-0.png`
+- `uploads/pasted-1791885682832-0.png`
+- `uploads/pasted-1791887740609-0.png`
+- `uploads/pasted-1791909039559-0.png`
+- `uploads/pasted-1791909889361-0.png`
+- `uploads/pasted-1791962488718-0.png`
+- `uploads/pasted-1791972977140-0.png`
+- `uploads/pasted-1792069182789-0.png`
+- `uploads/pasted-1792069366229-0.png`
+- `uploads/pasted-1792154268661-0.png`
+- `uploads/pasted-1792652086802-0.png`
+- `uploads/pasted-1792655693324-0.png`
+- `uploads/pasted-1792658366191-0.png`
+- `uploads/pasted-1792660260659-0.png`
+- `uploads/pasted-1792660494554-0.png`
+- `uploads/pasted-1792661236970-0.png`
+- `uploads/pasted-1792665577595-0.png`
+- `uploads/pasted-1792666041369-0.png`
+- `uploads/pasted-1792666315408-0.png`
+- `uploads/pasted-1792666552483-0.png`
+- `uploads/pasted-1792670309894-0.png`
+- `uploads/pasted-1792673206852-0.png`
+- `uploads/pasted-1792674197777-0.png`
+- `uploads/pasted-1792674550350-0.png`
+- `uploads/pasted-1792675093955-0.png`
+- `uploads/pasted-1792746010626-0.png`
+- `uploads/pasted-1792751683036-0.png`
+- `uploads/pasted-1792755741704-0.png`
+- `uploads/pasted-1793082167355-0.png`
+- `uploads/pasted-1793082971753-0.png`
+- `uploads/pasted-1793085392940-0.png`
+- `uploads/pasted-1793168575933-0.png`
+- `uploads/pasted-1793249815109-0.png`
+- `uploads/pasted-1793250277130-0.png`
+- `uploads/pasted-1793250728681-0.png`
+- `uploads/pasted-1793264411783-0.png`
+- `uploads/pasted-1793264455983-0.png`
+- `uploads/pasted-1793264505225-0.png`
+- `uploads/pasted-1793268903006-0.png`
+- `uploads/pasted-1793350142257-0.png`
+- `uploads/pasted-1793690007627-0.png`
+- `uploads/pasted-1794812249762-0.png`
+- `uploads/pasted-1794827016532-0.png`
+- `uploads/pasted-1794827083008-0.png`
+- `uploads/pasted-1794831359319-0.png`
+- `uploads/response of genmobile.json`
+- `uploads/simple_mobile_logo.png`
+- `uploads/spectrum-logo.png`
+- `uploads/states.js`
+- `uploads/ultra-mobile-logo-253x108.png`
+- `uploads/ultra-mobile-logo-current-400x180.png`
 - `user-preference-advanced.jsx`
 - `user-preference-b.jsx`
 - `user-preference-c.jsx`
 - `user-preference.jsx`
-- `vendor/primeicons/LICENSE.txt`
 - `vendor/primeicons/fonts/primeicons.ttf`
 - `vendor/primeicons/fonts/primeicons.woff`
 - `vendor/primeicons/fonts/primeicons.woff2`
 - `vendor/primeicons/primeicons.css`
+- `verizon-accountlookup.jsx`
+- `verizon-activation.jsx`
+- `verizon-checkout.jsx`
+- `verizon-shared.jsx`
 - `_runtime/` — what runs the pages in a browser; not part of the design
 
 ## Viewing

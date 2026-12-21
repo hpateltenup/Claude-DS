@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head><script src="../_runtime/open-from-disk.js" data-key="3db2ca6a-0388-4ff5-a135-49bbec009afe" data-libraries="react react-dom babel"></script>
+<meta charset="utf-8" />
+<title>QPAY · Bulk Activation — redesign</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: ['class', '[data-theme="dark"]'],
+    theme: {
+      extend: {
+        colors: {
+          'qp-white':    '#FFFFFF',
+          'qp-black':    '#181812',
+          'qp-red':      'var(--qp-red)',
+          'qp-yellow':   '#FAAE42',
+          'qp-offwhite': '#F6F4F0',
+          'qp-orange':   '#E45526',
+          'qp-green':    '#529452',
+          'qp-sage':     '#168B6A',
+          'qp-moss':     '#0F3D35',
+          'bg':            'var(--bg)',
+          'surface':       'var(--surface)',
+          'surface-2':     'var(--surface-2)',
+          'border-soft':   'var(--border)',
+          'border-strong': 'var(--border-strong)',
+          'text-1':        'var(--text)',
+          'text-2':        'var(--text-2)',
+          'text-3':        'var(--text-3)',
+          'highlight':     'var(--highlight)',
+        },
+        fontFamily: {
+          sans: ['Geist', 'Inter', 'system-ui', 'sans-serif'],
+          mono: ['Geist Mono', 'JetBrains Mono', 'ui-monospace', 'monospace'],
+        },
+        boxShadow: {
+          'qp-sm': '0 1px 2px rgba(24,24,18,0.04), 0 1px 1px rgba(24,24,18,0.03)',
+          'qp-md': '0 4px 14px rgba(24,24,18,0.06), 0 1px 3px rgba(24,24,18,0.04)',
+          'qp-lg': '0 20px 50px rgba(24,24,18,0.14), 0 6px 16px rgba(24,24,18,0.08)',
+          'qp-btn': '0 1px 0 rgba(0,0,0,0.08), 0 6px 14px -6px rgba(185,35,29,0.55)',
+        },
+        letterSpacing: {
+          'tight-1': '-0.005em',
+          'tight-2': '-0.02em',
+          'tight-3': '-0.04em',
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  :root {
+    --qp-red: #B9231D;
+    --bg: #F6F4F0;
+    --surface: #FFFFFF;
+    --surface-2: #FAF8F4;
+    --border: #E8E4DC;
+    --border-strong: #D6D0C4;
+    --text: #181812;
+    --text-2: #5A5A55;
+    --text-3: #8A8A82;
+    --highlight: rgba(250, 174, 66, 0.18);
+  }
+  [data-theme="dark"] {
+    --qp-red: #D94A43;
+    --bg: #0B0B08;
+    --surface: #151510;
+    --surface-2: #1D1D17;
+    --border: #2A2A22;
+    --border-strong: #3A3A30;
+    --text: #F6F4F0;
+    --text-2: #B5B3AB;
+    --text-3: #7D7B73;
+    --highlight: rgba(250, 174, 66, 0.14);
+  }
+  html, body { margin: 0; padding: 0; letter-spacing: -0.005em; min-height: 100%; }
+  body { font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+  button { font: inherit; }
+  input:focus, textarea:focus, select:focus, button:focus { outline: none; }
+  .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+  .scroll-thin::-webkit-scrollbar-track { background: transparent; }
+  .step-bar { width: 14px; height: 1px; background: var(--border); flex-shrink: 0; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .anim-in { animation: fadeIn .25s ease-out; }
+  @keyframes slideUp { from { transform: translate(-50%, 8px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+  .anim-toast { animation: slideUp .25s ease-out; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin-slow { animation: spin 1.6s linear infinite; }
+  @keyframes drawerIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  .anim-drawer { animation: drawerIn .28s cubic-bezier(0.32, 0.72, 0, 1); }
+
+  /* Dark-mode accent corrections — brand hues lifted for legibility on dark surfaces */
+  [data-theme="dark"] .text-qp-sage{color:#6FC7A6}
+  [data-theme="dark"] .text-qp-sage\/80{color:rgba(111,199,166,.8)}
+  [data-theme="dark"] .text-qp-moss{color:#8FD8BC}
+  [data-theme="dark"] .bg-qp-moss{background-color:#17453C}
+  [data-theme="dark"] .text-qp-red{color:#E8635C}
+  [data-theme="dark"] .text-qp-green{color:#84C384}
+  [data-theme="dark"] .text-qp-orange{color:#F2865C}
+  [data-theme="dark"] .text-\[\#8A6A00\]{color:#E9B85C}
+  [data-theme="dark"] [style*="8A6A00"]{color:#E9B85C!important}
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root" style="width:100vw; height:100vh;"></div>
+
+  <script type="text/babel" src="icons.jsx"></script>
+  <script type="text/babel" src="data.jsx"></script>
+  <script type="text/babel" src="ui.jsx"></script>
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="bulk-activation-redesign.jsx"></script>
+  <script type="text/babel" src="bulk-activation-redesign-b.jsx"></script>
+  <script type="text/babel" src="bulk-activation-redesign-c.jsx"></script>
+
+  <script type="text/babel" data-presets="env,react">
+    const Frame = ({ children }) => (
+      <div style={{ width: 1040, padding: 28, background: 'var(--bg)' }}>{children}</div>
+    );
+    const SAMPLE_FILE = { name: 'AttBulkSample (1).xlsx', size: 18234 };
+
+    function BulkExplorer() {
+      return (
+        <DesignCanvas>
+          <DCSection id="bulk" title="Bulk Activation — redesign" subtitle="The legacy file-upload flow rebuilt on the QPAY design system. Upload → Review. Clicking Process opens a confirmation drawer (shown in the second artboard). The standalone page (Restart) is fully interactive.">
+            <DCArtboard id="upload" label="01 · Upload — download template, attach file, next" width={1096} height={840}>
+              <Frame><BulkActivationRedesign initialStage="upload" /></Frame>
+            </DCArtboard>
+            <DCArtboard id="review" label="02 · Review — parsed devices, pass/fail, process" width={1096} height={900}>
+              <Frame><BulkActivationRedesign initialStage="review" initialFile={SAMPLE_FILE} /></Frame>
+            </DCArtboard>
+            <DCArtboard id="drawer" label="02b · Review — processing drawer open" width={1096} height={900}>
+              <Frame><BulkActivationRedesign initialStage="review" initialFile={SAMPLE_FILE} startModal={true} /></Frame>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="bulkB" title="Option B — guided upload + stat tiles" subtitle="Same flow and QPAY tokens, different treatment: a guided two-column upload (steps rail + large dropzone) and a review built from stat tiles and device row-cards with a status accent edge.">
+            <DCArtboard id="uploadB" label="01 · Upload — guided two-column" width={1096} height={840}>
+              <Frame><BulkActivationRedesignB initialStage="upload" /></Frame>
+            </DCArtboard>
+            <DCArtboard id="reviewB" label="02 · Review — stat tiles + device cards" width={1096} height={960}>
+              <Frame><BulkActivationRedesignB initialStage="review" initialFile={SAMPLE_FILE} /></Frame>
+            </DCArtboard>
+            <DCArtboard id="drawerB" label="02b · Review — processing drawer open" width={1096} height={960}>
+              <Frame><BulkActivationRedesignB initialStage="review" initialFile={SAMPLE_FILE} startModal={true} /></Frame>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="bulkC" title="Option C — merged columns" subtitle="Step 1 combines Option A's template chip with Option B's guided two-column upload. Step 2 keeps Option A's table but stacks IMEI/SIM in one cell and Name/Email in another — fewer columns, and the per-row delete is removed.">
+            <DCArtboard id="uploadC" label="01 · Upload — template chip + guided columns" width={1096} height={860}>
+              <Frame><BulkActivationRedesignC initialStage="upload" /></Frame>
+            </DCArtboard>
+            <DCArtboard id="reviewCpass" label="02 · Review — all devices ready" width={1096} height={900}>
+              <Frame><BulkActivationRedesignC initialStage="review" initialFile={SAMPLE_FILE} allPass={true} /></Frame>
+            </DCArtboard>
+            <DCArtboard id="reviewC" label="02b · Review — merged-column table (with a failure)" width={1096} height={900}>
+              <Frame><BulkActivationRedesignC initialStage="review" initialFile={SAMPLE_FILE} /></Frame>
+            </DCArtboard>
+            <DCArtboard id="drawerC" label="02c · Review — processing drawer open" width={1096} height={900}>
+              <Frame><BulkActivationRedesignC initialStage="review" initialFile={SAMPLE_FILE} startModal={true} /></Frame>
+            </DCArtboard>
+          </DCSection>
+
+          <DCPostIt top={520} left={-264} rotate={-3} width={230}>
+            Same FlowHead / FlowCard / Btn* primitives as the live app — drops into the main flow with minimal glue. One failed row is included to show the error state.
+          </DCPostIt>
+        </DesignCanvas>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<BulkExplorer />);
+  </script>
+</body>
+</html>

@@ -311,10 +311,12 @@ function StoreCardItem({ s, onOpen }) {
   );
 }
 
-// Store Preference Settings — its own card under My Stores, built like the other editable settings on this page.
+// Store Preference Settings — its own card under My Stores, built like the other editable settings on this page:
+// EditStrip (lead + Edit) → read row; Edit → FieldCell + EditFooter (Cancel / Update with the confirm drawer).
 // SmartPay return value = the number of days a customer can return a SmartPay leased device. 1–30 days.
 const SP_RETURN_MAX = 30;
 function StorePreferenceSection() {
+  const DS = window.QpayDesignSystem_d083ea || {};
   const [days, setDays] = useState(SP_RETURN_MAX);
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState('');
@@ -385,12 +387,12 @@ function ReturnDaysDrawer({ draft, setDraft, err, onSave, onClose }) {
   );
 }
 
-function StoresSection({ onAddStore }) {
+function StoresSection() {
   const [sel, setSel] = React.useState(null);
   return (
     <div className="flex flex-col gap-5">
     <SettingsCard icon={Icon.store} title="My Stores" desc="Stores you have access to, your role, and granted permissions at each. Contact RTPay to change store assignments.">
-      <EditStrip right={onAddStore && <BtnPrimary onClick={onAddStore} className="flex-shrink-0 inline-flex items-center gap-1.5"><span className="w-4 h-4 inline-flex">{Icon.plus}</span>Add store</BtnPrimary>}>
+      <EditStrip>
         <StripLead icon={Icon.store} tint="bg-qp-moss/10 text-qp-moss"
           title="Assigned by RTPay"
           sub="Roles and permissions are set centrally — open a store to review what you can do there." />

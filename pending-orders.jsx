@@ -43,7 +43,7 @@ const PO_ORDERS = [
       { phone: '(480) 555-0199', statusId: 3, esim: false, port: true, billingAccountNumber: '' },
       { phone: '(480) 555-0200', statusId: 1, esim: true, port: false, billingAccountNumber: '' },
     ], hasPort: true },
-  { id: '8829-GEN', carrier: 'genmobile', customer: 'Yolanda Reyes', phone: '(305) 555-0170', date: '2026-07-16T08:05:00', statusId: 1, type: 'Single Line Activation',
+  { id: '8829-GEN', carrier: 'genmobile', customer: 'Yolanda', phone: '(305) 555-0170', date: '2026-07-16T08:05:00', statusId: 1, type: 'Single Line Activation',
     lines: [{ phone: '(305) 555-0170', statusId: 1, esim: false, port: false, billingAccountNumber: '' }], hasPort: false },
   { id: '8820-ATP', carrier: 'attPostpaid', customer: 'Priya Nadella', phone: '(206) 555-0133', date: '2026-07-15T17:22:00', statusId: 1, type: 'MDN Change',
     lines: [{ phone: '(206) 555-0133', statusId: 2, esim: true, port: false, billingAccountNumber: '553102', categoryId: 6 }], hasPort: false },
@@ -56,7 +56,7 @@ const PO_ORDERS = [
       { phone: '(312) 555-0164', statusId: 2, esim: false, port: false, billingAccountNumber: '220118' },
       { phone: '(312) 555-0165', statusId: 2, esim: true, port: true, billingAccountNumber: '220118' },
     ], hasPort: true },
-  { id: '8794-GEN', carrier: 'genmobile', customer: 'Frank Osei', phone: '(786) 555-0155', date: '2026-07-15T09:31:00', statusId: 9, type: 'Single Line Activation',
+  { id: '8794-GEN', carrier: 'genmobile', customer: 'Frank', phone: '(786) 555-0155', date: '2026-07-15T09:31:00', statusId: 9, type: 'Single Line Activation',
     lines: [{ phone: '(786) 555-0155', statusId: 9, esim: true, port: false, billingAccountNumber: '' }], hasPort: false },
   { id: '8788-CRK', carrier: 'cricket', customer: 'Lena Vargas', phone: '(602) 555-0210', date: '2026-07-14T16:44:00', statusId: 3, type: 'Port-In Activation',
     lines: [{ phone: '(602) 555-0210', statusId: 3, esim: false, port: true, billingAccountNumber: '366129' }], hasPort: true },
@@ -73,7 +73,7 @@ const PO_ORDERS = [
     lines: [{ phone: '(702) 555-0244', statusId: 9, esim: false, port: false, billingAccountNumber: '558210' }], hasPort: false },
   { id: '8752-ATT', carrier: 'att', customer: 'Ravi Menon', phone: '(312) 555-0299', date: '2026-07-13T13:22:00', statusId: 3, type: 'Port-In Activation',
     lines: [{ phone: '(312) 555-0299', statusId: 3, esim: true, port: true, billingAccountNumber: '' }], hasPort: true },
-  { id: '8744-GEN', carrier: 'genmobile', customer: 'Sofia Ruiz', phone: '(305) 555-0301', date: '2026-07-13T09:14:00', statusId: 1, type: 'Single Line Activation',
+  { id: '8744-GEN', carrier: 'genmobile', customer: 'Sofia', phone: '(305) 555-0301', date: '2026-07-13T09:14:00', statusId: 1, type: 'Single Line Activation',
     lines: [{ phone: '(305) 555-0301', statusId: 1, esim: false, port: false, billingAccountNumber: '' }], hasPort: false },
   // ── Payment required across carriers ──
   { id: '8738-ATT', carrier: 'att', customer: 'Bianca Rossi', phone: '(469) 555-0410', date: '2026-07-13T08:02:00', statusId: 5, type: 'Single Line Activation',
@@ -94,7 +94,7 @@ const PO_ORDERS = [
       { phone: '(312) 555-0502', statusId: 1, esim: true, port: true, billingAccountNumber: '' },
     ], hasPort: true },
   // ── Ready to complete, Gen Mobile ──
-  { id: '8704-GEN', carrier: 'genmobile', customer: 'Ivan Petrov', phone: '(786) 555-0511', date: '2026-07-11T16:55:00', statusId: 9, type: 'Port-In Activation',
+  { id: '8704-GEN', carrier: 'genmobile', customer: 'Ivan', phone: '(786) 555-0511', date: '2026-07-11T16:55:00', statusId: 9, type: 'Port-In Activation',
     lines: [{ phone: '(786) 555-0511', statusId: 9, esim: false, port: true, billingAccountNumber: '' }], hasPort: true },
   // ── Cricket MDN Change, confirmed ──
   { id: '8698-CRK', carrier: 'cricket', customer: 'Naomi Clark', phone: '(702) 555-0523', date: '2026-07-11T13:40:00', statusId: 2, type: 'MDN Change',
@@ -111,10 +111,38 @@ const PO_ORDERS = [
   // ── Cricket info needed, port ──
   { id: '8677-CRK', carrier: 'cricket', customer: 'Tariq Hassan', phone: '(602) 555-0566', date: '2026-07-10T12:33:00', statusId: 3, type: 'Port-In Activation',
     lines: [{ phone: '(602) 555-0566', statusId: 3, esim: false, port: true, billingAccountNumber: '' }], hasPort: true },
-  // ── Gen Mobile confirmed SIM swap ──
-  { id: '8669-GEN', carrier: 'genmobile', customer: 'Wei Chen', phone: '(305) 555-0578', date: '2026-07-10T08:48:00', statusId: 2, type: 'SIM Swap',
-    lines: [{ phone: '(305) 555-0578', statusId: 2, esim: false, port: false, billingAccountNumber: '774920' }], hasPort: false },
+  // ── Gen Mobile MDN Change: ready ──
+  { id: '8661-GEN', carrier: 'genmobile', customer: 'Ana', phone: '(786) 555-0592', date: '2026-07-09T15:20:00', statusId: 9, type: 'MDN Change',
+    lines: [{ phone: '(786) 555-0592', statusId: 9, esim: false, port: false, billingAccountNumber: '', categoryId: 6 }], hasPort: false },
 ];
+// GenMobile orders created this session (checkout pending activation / pending Number Change).
+const PO_GEN_ADDED = [];
+function poAddGenOrder({ id, customer, phone, isPort, esim, mdn, lang }) {
+  if (!id || PO_GEN_ADDED.some(o => o.id === id)) return;
+  const line = { phone, statusId: 1, esim: !!esim, port: !!isPort, billingAccountNumber: '', ...(mdn ? { categoryId: 6 } : {}) };
+  PO_GEN_ADDED.unshift({ id, carrier: 'genmobile', customer: customer || 'N/A', phone, date: new Date().toISOString(), statusId: 1,
+    type: mdn ? 'MDN Change' : isPort ? 'Port-In Activation' : 'Single Line Activation', lines: [line], hasPort: !!isPort, justSubmitted: lang === 'es' ? 'Recién enviado' : 'Just submitted' });
+}
+// Fallback when "View in Orders" names an order that was never registered.
+const poGenDemoOrder = (id, lang) => {
+  const mdn = /^MDN/.test(id);
+  const L = (en, es) => (lang === 'es' ? es : en);
+  const phone = L('Number pending', 'Número pendiente');
+  return { id, carrier: 'genmobile', customer: 'N/A', phone, justSubmitted: L('Just submitted', 'Recién enviado'),
+    date: new Date().toISOString(), statusId: 1, type: mdn ? 'MDN Change' : 'Single Line Activation',
+    lines: [{ phone, statusId: 1, esim: false, port: false, billingAccountNumber: '', additionalInfo: L('Submitting to GenMobile', 'Enviando a GenMobile'), ...(mdn ? { categoryId: 6 } : {}) }], hasPort: false };
+};
+// Demo result of POST /enrollment/complete/{orderId} for a GenMobile order.
+const poGenCompleteData = (o) => {
+  const plan = (PLANS.genmobile || [])[0] || { name: '—', code: '—' };
+  const digits = o.phone.replace(/\D/g, '') || '786555' + String(Math.floor(1000 + Math.random() * 9000));
+  const line = o.lines[0] || {};
+  return { phoneNumber: digits, rtPayConfirmationId: String(Math.floor(1e8 + Math.random() * 9e8)), carrierConfirmationId: 'GM-' + String(Math.floor(1e7 + Math.random() * 9e7)),
+    planName: plan.name, planCode: plan.code, sim: line.esim ? '' : '8901240177188301110', imei: '356938035643809', isEsim: !!line.esim,
+    qrCode: line.esim ? 'LPA:1$genmobile.sm-dp.example$' + o.id : '', dueAmount: plan.price || 0 };
+};
+const poGenItem = (data) => ({ title: 'GenMobile · ' + data.planName, price: data.dueAmount,
+  meta: { genmobile: { saleType: 'GenMobile', endpoint: '/payment/activation', request: { planCode: data.planCode, imei: data.imei, sim: data.sim, isEsim: data.isEsim } } } });
 
 // Order type derivation (matrix §7). List row = full 3-way; detail card = 2-way (no MDN branch, documented inconsistency).
 const PO_ROW_TYPE = (o) => o.lines.length > 1 ? 'Multiline' : (o.lines[0].categoryId === 6 ? 'MDN Change' : 'Single');
@@ -212,9 +240,10 @@ function POOrderRow({ o, selected, onSelect }) {
         <div className="flex flex-wrap items-baseline gap-x-1.5 leading-tight">
           <span className="text-[12.5px] font-bold text-text-1 break-words">{o.customer}</span>
           <span className="inline-flex items-center px-1.5 py-px rounded-md border border-border-strong bg-surface text-[10px] font-mono font-semibold text-text-2 tabular-nums">#{o.id}</span>
+          {o.justSubmitted && <POBadge color="qp-sage">{o.justSubmitted}</POBadge>}
         </div>
         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 mt-1 text-[11px] text-text-3 leading-tight">
-          <span className="font-mono tabular-nums text-text-2">{o.phone}</span>
+          <span className={o.justSubmitted ? 'italic text-text-3' : 'font-mono tabular-nums text-text-2'}>{o.phone}</span>
           <span className="text-border-strong">|</span>
           <span className="font-semibold text-text-2">{c.label}</span>
           <span className="text-border-strong">|</span>
@@ -244,13 +273,18 @@ function POInfoRow({ label, value, mono }) {
   );
 }
 
-function PODetail({ o, onUpdatePort, onActivate, onCancel, onPay, onComplete, onContinue, notify, onClose, bare }) {
+function PODetail({ o, onUpdatePort, onActivate, onCancel, onPay, onComplete, onContinue, notify, onClose, bare, lang = 'en' }) {
   const c = PO_CARRIERS[o.carrier];
   const s = PO_STATUS[o.statusId];
+  const L = (en, es) => (lang === 'es' ? es : en);
+  // GenMobile was paid at checkout: 5 and 9 only complete the enrollment; 1 waits.
+  const gen = o.carrier === 'genmobile';
 
   // Primary action by status/carrier (business rules preserved).
   let primary = null;
-  if (o.statusId === 5) primary = { label: 'Ready to pay', icon: Icon.card, fn: onPay };
+  if (gen && (o.statusId === 5 || o.statusId === 9)) primary = { label: L('Complete order', 'Completar pedido'), icon: Icon.check, fn: onComplete };
+  else if (gen) primary = null;
+  else if (o.statusId === 5) primary = { label: 'Ready to pay', icon: Icon.card, fn: onPay };
   else if (o.carrier === 'attPostpaid' && o.statusId === 1) primary = { label: 'Continue', icon: <span className="inline-flex w-4 h-4" style={{transform:'scaleX(-1)'}}>{Icon.back}</span>, fn: onContinue || (() => notify('Redirecting to carrier app…')) };
   else if (o.statusId === 9) primary = { label: 'Complete order', icon: Icon.check, fn: onComplete || (() => notify('Order marked complete.')) };
   const inner = (
@@ -277,7 +311,7 @@ function PODetail({ o, onUpdatePort, onActivate, onCancel, onPay, onComplete, on
         {/* Order info */}
         <div className="px-5 py-3">
           <SectionLabel className="mb-1.5">Order details</SectionLabel>
-          <POInfoRow label="Phone" value={o.phone} mono />
+          <POInfoRow label="Phone" value={o.phone} mono={!o.justSubmitted} />
           <POInfoRow label="Order type" value={PO_DETAIL_TYPE(o)} />
           {(() => { const ba = (o.lines.find(l => l.billingAccountNumber) || {}).billingAccountNumber; return ba ? <POInfoRow label="Billing account" value={ba} mono /> : null; })()}
           <POInfoRow label="Lines" value={o.lines.length} mono />
@@ -339,6 +373,15 @@ function PODetail({ o, onUpdatePort, onActivate, onCancel, onPay, onComplete, on
           </div>
         </div>
 
+        {gen && o.statusId === 1 && (
+          <div className="px-5 py-3.5 border-t border-border-soft flex items-center gap-3">
+            <span className="w-4 h-4 inline-flex text-text-3 flex-shrink-0">{Icon.history}</span>
+            <div className="min-w-0 flex-1">
+              <div className="text-[12.5px] font-semibold text-text-1">{L('Waiting on GenMobile', 'Esperando a GenMobile')}</div>
+              <div className="text-[11px] text-text-2 leading-snug">{L('Usually within 3 minutes. Refresh to check status.', 'Normalmente en 3 minutos. Actualice para ver el estado.')}</div>
+            </div>
+          </div>
+        )}
         {/* Actions */}
         {primary && (
           <div className="px-5 py-4 border-t border-border-soft">
@@ -493,11 +536,11 @@ const PO_BULK = Array.from({ length: 67 }, (_, i) => {
   };
 });
 
-function POBulkView({ notify, lockCarrier, onUpload }) {
+function POBulkView({ notify }) {
   const [page, setPage] = usePO(0);
   const [summary, setSummary] = usePO(null);
   const [q, setQ] = usePO('');
-  const [bCarrier, setBCarrier] = usePO(lockCarrier || 'all');
+  const [bCarrier, setBCarrier] = usePO('all');
   const [bStatus, setBStatus] = usePO('all');
   const [sortField, setSortField] = usePO('batch');
   const [sortDir, setSortDir] = usePO('desc');
@@ -545,7 +588,7 @@ function POBulkView({ notify, lockCarrier, onUpload }) {
           <input value={q} onChange={e => { setQ(e.target.value); reset(); }} placeholder="Search file name or batch ID"
             className="w-full h-10 pl-9 pr-3 bg-surface-2 border border-border-soft rounded-lg text-[12px] text-text-1 placeholder:text-text-3 outline-none focus:border-qp-red focus:ring-2 focus:ring-[rgba(185,35,29,0.12)] transition-colors" />
         </div>
-        <select value={bCarrier} disabled={!!lockCarrier} onChange={e => { setBCarrier(e.target.value); reset(); }} className={selCls + (lockCarrier ? ' opacity-70 cursor-not-allowed' : '')}>
+        <select value={bCarrier} onChange={e => { setBCarrier(e.target.value); reset(); }} className={selCls}>
           <option value="all">All carriers</option>
           {Object.entries(PO_CARRIERS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
         </select>
@@ -554,15 +597,6 @@ function POBulkView({ notify, lockCarrier, onUpload }) {
           <option value="Completed">Completed</option>
           <option value="Processing">Processing</option>
         </select>
-        <button onClick={() => notify('Refreshing batches…')} title="Refresh"
-          className="h-10 px-3.5 inline-flex items-center gap-1.5 rounded-lg bg-surface border border-border-soft text-text-2 text-[12px] font-bold hover:text-text-1 hover:border-border-strong active:translate-y-px transition-colors">
-          <span className="w-[16px] h-[16px] inline-flex">{Icon.refill}</span>Refresh
-        </button>
-        {onUpload && (
-          <BtnPrimary onClick={onUpload}>
-            <span className="w-4 h-4 inline-flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 15V4M7 9l5-5 5 5M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2" /></svg></span>Upload batch
-          </BtnPrimary>
-        )}
       </div>
 
       {filtered.length === 0 ? (
@@ -892,7 +926,8 @@ function POProcessDrawer({ kind, order, line, onClose, onDone }) {
   );
 }
 
-function PendingOrders({ tr, onCancel, isTravelDoor = true, carriersDown = 1, fullFlow = false }) {
+function PendingOrders({ tr, onCancel, isTravelDoor = true, carriersDown = 1, fullFlow = false, initialOrderId = null, onGenCustomer }) {
+  const lang = tr === t.es ? 'es' : 'en';
   const [mode, setMode] = usePO('orders'); // orders | bulk
   const [q, setQ] = usePO('');
   const [carrier, setCarrier] = usePO('all');
@@ -904,8 +939,12 @@ function PendingOrders({ tr, onCancel, isTravelDoor = true, carriersDown = 1, fu
     else { setSortField(field); setSortDir(field === 'date' ? 'desc' : 'asc'); }
     setPage(0);
   };
-  const [orders, setOrders] = usePO(PO_ORDERS);
-  const [selId, setSelId] = usePO(PO_ORDERS[0].id);
+  const [orders, setOrders] = usePO(() => {
+    const base = [...PO_GEN_ADDED, ...PO_ORDERS];
+    return initialOrderId && !base.some(o => o.id === initialOrderId) ? [poGenDemoOrder(initialOrderId, lang), ...base] : base;
+  });
+  const [selId, setSelId] = usePO(initialOrderId || PO_ORDERS[0].id);
+  const [genDone, setGenDone] = usePO(null); // { order, data } after a GenMobile Complete order
   const [page, setPage] = usePO(0);
   const [bannerOff, setBannerOff] = usePO(false);
   const [cancelOrder, setCancelOrder] = usePO(null);
@@ -964,7 +1003,26 @@ function PendingOrders({ tr, onCancel, isTravelDoor = true, carriersDown = 1, fu
   const pageCount = Math.max(1, Math.ceil(filtered.length / PER));
   const safePage = Math.min(page, pageCount - 1);
   const pageSlice = filtered.slice(safePage * PER, safePage * PER + PER);
+  React.useEffect(() => {
+    if (!initialOrderId) return;
+    const i = filtered.findIndex(o => o.id === initialOrderId);
+    if (i >= 0) setPage(Math.floor(i / PER));
+  }, []);
   const selected = filtered.find(o => o.id === selId) || pageSlice[0] || filtered[0] || null;
+  // GenMobile "Complete order" → demo POST /enrollment/complete/{orderId}.
+  const genComplete = (o) => {
+    setFlow({ kind: 'genCompleting', order: o });
+    setTimeout(() => {
+      setFlow(null);
+      setOrders(arr => arr.filter(x => x.id !== o.id));
+      const k = PO_GEN_ADDED.findIndex(x => x.id === o.id); if (k >= 0) PO_GEN_ADDED.splice(k, 1);
+      const mdn = o.lines.some(l => l.categoryId === 6);
+      const data = poGenCompleteData(o);
+      // MDN Change: legacy genMobileHandler opens Lookup for the order's phone number.
+      if (mdn) { notify(lang === 'es' ? 'Pedido completado.' : 'Order completed.'); onGenCustomer && onGenCustomer(((o.lines[0] && o.lines[0].phone) || o.phone).replace(/\D/g, '')); return; }
+      setGenDone({ order: o, data });
+    }, 1400);
+  };
   const resetPage = () => setPage(0);
 
   const doCancel = () => {
@@ -977,12 +1035,14 @@ function PendingOrders({ tr, onCancel, isTravelDoor = true, carriersDown = 1, fu
   const selCls = "h-10 px-3 bg-surface-2 border border-border-soft rounded-lg text-[12px] text-text-1 outline-none focus:border-qp-red transition-colors";
 
   return (
-    <div className="w-full">
+    <div className="max-w-[1180px] mx-auto">
       <FlowHead onBack={onCancel} title="Orders" sub="Finalize in-progress activations across all carriers." />
-      <SalesTabs value="orders" />
 
       {/* Mode toggle + degraded notice */}
       <div className="flex items-center gap-2 mb-4 flex-wrap">
+        {isTravelDoor && (
+          <Seg options={[{ value: 'orders', label: 'Orders' }, { value: 'bulk', label: 'Bulk Activations' }]} value={mode} onChange={setMode} />
+        )}
         <div className="flex-1" />
         {carriersDown > 0 && (
           <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-qp-orange bg-qp-orange/10 px-2.5 py-1.5 rounded-full">
@@ -990,13 +1050,21 @@ function PendingOrders({ tr, onCancel, isTravelDoor = true, carriersDown = 1, fu
             {carriersDown} carrier{carriersDown > 1 ? 's' : ''} unavailable
           </span>
         )}
+        <button onClick={() => {
+          notify(mode === 'bulk' ? 'Refreshing batches…' : 'Refreshing orders…');
+          if (mode !== 'bulk') setOrders(arr => arr.map(o => o.carrier === 'genmobile' && o.statusId === 1
+            ? { ...o, statusId: 9, justSubmitted: '', lines: o.lines.map(l => ({ ...l, statusId: 9, additionalInfo: undefined })) } : o));
+        }} title="Refresh"
+          className="h-10 px-3.5 inline-flex items-center gap-1.5 rounded-xl bg-surface border border-border-soft text-text-2 text-[12px] font-bold hover:text-text-1 hover:border-border-strong active:translate-y-px transition-colors">
+          <span className="w-[16px] h-[16px] inline-flex">{Icon.refill}</span>Refresh
+        </button>
       </div>
 
       {/* GenMobile banner */}
       {mode === 'orders' && hasGen && !bannerOff && (
         <div className="flex items-start gap-3 px-4 py-3 rounded-xl bg-qp-orange/10 border border-qp-orange/30 mb-4">
           <span className="w-5 h-5 inline-flex text-qp-orange flex-shrink-0 mt-0.5">{Icon.warning}</span>
-          <p className="text-[12px] text-text-1 m-0 flex-1 leading-relaxed"><strong>Gen Mobile activations complete within 3 minutes.</strong> Keep this order open and do not refresh the carrier app until activation confirms.</p>
+          <p className="text-[12px] text-text-1 m-0 flex-1 leading-relaxed">{lang === 'es' ? 'A partir del 02/01/25, las activaciones de Gen Mobile pueden tardar hasta 3 minutos.' : 'Effective 02/01/25, please note that Gen Mobile activations may take up to 3 minutes.'}</p>
           <button onClick={() => setBannerOff(true)} className="w-6 h-6 grid place-items-center rounded-md text-text-3 hover:text-text-1 hover:bg-black/5 transition-colors flex-shrink-0">
             <span className="w-4 h-4 inline-flex">{Icon.close}</span>
           </button>
@@ -1024,10 +1092,6 @@ function PendingOrders({ tr, onCancel, isTravelDoor = true, carriersDown = 1, fu
                 <option value="all">All statuses</option>
                 {Object.values(PO_STATUS).map(s => <option key={s.key} value={s.key}>{s.label}</option>)}
               </select>
-              <button onClick={() => notify('Refreshing orders…')} title="Refresh"
-          className="h-10 px-3.5 inline-flex items-center gap-1.5 rounded-lg bg-surface border border-border-soft text-text-2 text-[12px] font-bold hover:text-text-1 hover:border-border-strong active:translate-y-px transition-colors">
-          <span className="w-[16px] h-[16px] inline-flex">{Icon.refill}</span>Refresh
-        </button>
             </div>
 
             {/* Table */}
@@ -1075,11 +1139,11 @@ function PendingOrders({ tr, onCancel, isTravelDoor = true, carriersDown = 1, fu
           {/* Detail */}
           {selected ? (
             <div className="sticky top-4">
-              <PODetail o={selected} notify={notify}
+              <PODetail o={selected} notify={notify} lang={lang}
                 onUpdatePort={(o, l) => setPortTarget({ order: o, line: l })}
                 onActivate={(o, l) => fullFlow ? startFlow('activate', o, l) : notify(`Activating ${l.phone}…`)}
                 onCancel={(o) => setCancelOrder(o)}
-                onComplete={() => fullFlow ? startFlow('complete', selected) : notify('Order marked complete.')}
+                onComplete={() => selected.carrier === 'genmobile' ? genComplete(selected) : fullFlow ? startFlow('complete', selected) : notify('Order marked complete.')}
                 onContinue={() => fullFlow ? startFlow('continue', selected) : notify('Redirecting to carrier app…')}
                 onPay={() => fullFlow ? startFlow('pay', selected) : notify('Redirecting to payment…')} />
             </div>
@@ -1091,6 +1155,20 @@ function PendingOrders({ tr, onCancel, isTravelDoor = true, carriersDown = 1, fu
         </div>
       )}
 
+      {flow?.kind === 'genCompleting' && (
+        <POModal onClose={() => {}} title={lang === 'es' ? 'Completando pedido…' : 'Completing order…'}>
+          <div className="flex items-center gap-3 py-2 text-[13px] text-text-2" role="status">
+            <span className="w-5 h-5 rounded-full border-2 border-qp-red/20 border-t-qp-red animate-spin flex-shrink-0" />
+            {lang === 'es' ? `Completando el pedido #${flow.order.id} con GenMobile…` : `Completing order #${flow.order.id} with GenMobile…`}
+          </div>
+        </POModal>
+      )}
+      {genDone && (
+        <POModal onClose={() => setGenDone(null)} title={lang === 'es' ? 'Pedido completado' : 'Order completed'} sub={'#' + genDone.order.id}>
+          <GenCheckoutLine lang={lang} it={poGenItem(genDone.data)} st={{ status: 'done', data: genDone.data }} hideNext
+            onPrint={(lg) => posPrint(lg === 'es' ? 'Recibo GenMobile' : 'GenMobile Receipt', genReceiptRows(lg, poGenItem(genDone.data), { data: genDone.data }, '#' + genDone.order.id, lg === 'es' ? 'Pagado al cobrar' : 'Paid at checkout'))} />
+        </POModal>
+      )}
       {cancelOrder && <POCancelDialog order={cancelOrder} onClose={() => setCancelOrder(null)} onConfirm={doCancel} />}
       {flow?.kind === 'pay' && (
         <div className="fixed inset-0 z-[60]">
@@ -1124,4 +1202,4 @@ function PendingOrders({ tr, onCancel, isTravelDoor = true, carriersDown = 1, fu
   );
 }
 
-Object.assign(window, { PendingOrders, POBulkView });
+Object.assign(window, { poAddGenOrder, PendingOrders });

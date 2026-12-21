@@ -17,7 +17,7 @@ const INV_STATUS = {
 const INV_READY = [1, 2, 3];                     // ready-to-pay statuses
 const INV_CARRIERS = {
   SimpleMobile: 'Simple Mobile', Cricket: 'Cricket', GenMobile: 'Gen Mobile',
-  Att: 'AT&T', AttPostPaid: 'AT&T PostPaid', Spectrum: 'Spectrum', TracfoneByVz: 'Tracfone by Verizon',
+  Att: 'AT&T', AttPostPaid: 'AT&T PostPaid', Spectrum: 'Spectrum', TracfoneByVz: 'Tracfone by Verizon', Verizon: 'Verizon',
 };
 
 const INV_FMT = (n) => '$' + (Number(n) || 0).toFixed(2);
@@ -280,7 +280,7 @@ function InvoiceList({ onOpen, notify, onCancel }) {
     if (status) arr = arr.filter(i => i.invoiceStatusID === status);
     if (q.trim()) {
       const ql = q.trim().toLowerCase();
-      arr = arr.filter(i => i.title.toLowerCase().includes(ql) || String(i.invoiceID).includes(ql) || (i.userName || '').toLowerCase().includes(ql));
+      arr = arr.filter(i => i.title.toLowerCase().includes(ql) || String(i.invoiceID).includes(ql));
     }
     arr = [...arr].sort((a, b) => {
       let r;
@@ -313,8 +313,8 @@ function InvoiceList({ onOpen, notify, onCancel }) {
     return [...map.entries()].sort((a, b) => a[0] - b[0]);
   }, [group, rows]);
 
-  const dateCls = "h-10 px-3 bg-surface border border-border-soft rounded-lg text-[12px] text-text-1 outline-none focus:border-qp-red focus:ring-2 focus:ring-[rgba(185,35,29,0.12)] transition-colors";
-  const selCls = "h-10 px-3 bg-surface border border-border-soft rounded-lg text-[12px] text-text-1 outline-none focus:border-qp-red transition-colors";
+  const dateCls = "h-10 px-3 bg-surface-2 border border-border-soft rounded-lg text-[12px] text-text-1 outline-none focus:border-qp-red focus:ring-2 focus:ring-[rgba(185,35,29,0.12)] transition-colors";
+  const selCls = "h-10 px-3 bg-surface-2 border border-border-soft rounded-lg text-[12px] text-text-1 outline-none focus:border-qp-red transition-colors";
 
   const Head = () => (
     <thead>
@@ -390,34 +390,26 @@ function InvoiceList({ onOpen, notify, onCancel }) {
   };
 
   return (
-    <div className="w-full">
+    <div className="max-w-[1180px] mx-auto">
       <FlowHead onBack={onCancel} title="Invoices" sub="Find an invoice, review the sale, and take payment at the counter." />
 
-      <SalesTabs value="invoices" />
-
-      {/* Filter bar — single row: search · status · from · to · Search · range */}
+      {/* Filter bar */}
       <FlowCard padding={false}>
-        <div className="px-3.5 py-3 border-b border-border-soft flex flex-wrap items-center gap-2">
-          <div className="relative flex-1 min-w-[240px]">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 inline-flex text-text-3 pointer-events-none">{Icon.search}</span>
-            <input value={q} onChange={e => { setQ(e.target.value); setPage(0); }} placeholder="Search invoice ID, name or user" aria-label="Search invoices"
-              className="w-full h-10 pl-9 pr-3 bg-surface border border-border-soft rounded-lg text-[12px] text-text-1 placeholder:text-text-3 outline-none focus:border-qp-red focus:ring-2 focus:ring-[rgba(185,35,29,0.12)] transition-colors" />
+        <div className="px-4 py-3.5 border-b border-border-soft flex flex-wrap items-end gap-x-2.5 gap-y-3">
+          <div className="flex items-end gap-2.5">
+            <div>
+              <FieldLabel className="!mb-1">From</FieldLabel>
+              <input type="date" value={from} onChange={e => { setFrom(e.target.value); setRange('custom'); setPage(0); }} className={dateCls + ' w-[148px]'} />
+            </div>
+            <div>
+              <FieldLabel className="!mb-1">To</FieldLabel>
+              <input type="date" value={to} onChange={e => { setTo(e.target.value); setRange('custom'); setPage(0); }} className={dateCls + ' w-[148px]'} />
+            </div>
+            <BtnPrimary disabled={!!dateErr} onClick={() => fetchRows()} className="!h-10 !px-4 inline-flex items-center">
+              <span className="w-4 h-4 inline-flex mr-1.5">{Icon.search}</span>Search
+            </BtnPrimary>
+            <Seg options={[{ value: 'today', label: 'Today' }, { value: 'last7', label: 'Last 7 days' }, { value: 'last30', label: 'Last 30 days' }]} value={range} onChange={applyRange} />
           </div>
-          <select value={status} onChange={e => { setStatus(Number(e.target.value)); setPage(0); }} aria-label="Status" className={selCls + ' w-[156px]'}>
-            <option value={0}>All statuses</option>
-            <option value={1}>Draft</option>
-            <option value={2}>Pending</option>
-            <option value={3}>Partially paid</option>
-            <option value={4}>Paid</option>
-            <option value={5}>Voided</option>
-            <option value={6}>Refunded</option>
-          </select>
-          <input type="date" aria-label="From date" value={from} onChange={e => { setFrom(e.target.value); setRange('custom'); setPage(0); }} className={dateCls + ' w-[190px]'} />
-          <input type="date" aria-label="To date" value={to} onChange={e => { setTo(e.target.value); setRange('custom'); setPage(0); }} className={dateCls + ' w-[190px]'} />
-          <BtnPrimary disabled={!!dateErr} onClick={() => fetchRows()} className="!h-10 !px-5 inline-flex items-center">
-            <span className="w-4 h-4 inline-flex mr-1.5">{Icon.search}</span>Search
-          </BtnPrimary>
-          <Seg options={[{ value: 'today', label: 'Today' }, { value: 'last7', label: 'Last 7 days' }, { value: 'last30', label: 'Last 30 days' }]} value={range} onChange={applyRange} />
         </div>
 
         {dateErr && (
@@ -427,6 +419,30 @@ function InvoiceList({ onOpen, notify, onCancel }) {
           </div>
         )}
 
+        {/* Search + status filter */}
+        <div className="px-4 py-3 border-b border-border-soft flex items-center gap-2 flex-wrap">
+          <div className="relative flex-1 min-w-[220px]">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 inline-flex text-text-3 pointer-events-none">{Icon.search}</span>
+            <input value={q} onChange={e => { setQ(e.target.value); setPage(0); }} placeholder="Search name or invoice ID"
+              className="w-full h-10 pl-9 pr-3 bg-surface-2 border border-border-soft rounded-lg text-[12px] text-text-1 placeholder:text-text-3 outline-none focus:border-qp-red focus:ring-2 focus:ring-[rgba(185,35,29,0.12)] transition-colors" />
+          </div>
+          <select value={status} onChange={e => { setStatus(Number(e.target.value)); setPage(0); }} className={selCls}>
+            <option value={0}>All statuses</option>
+            <option value={1}>Draft</option>
+            <option value={2}>Pending</option>
+            <option value={3}>Partially paid</option>
+            <option value={4}>Paid</option>
+            <option value={5}>Voided</option>
+            <option value={6}>Refunded</option>
+          </select>
+          <button onClick={() => setGroup(g => !g)} aria-pressed={group}
+            className="h-10 px-3 inline-flex items-center gap-2 rounded-lg border border-border-soft bg-surface-2 text-[11.5px] font-semibold text-text-2 hover:text-text-1 hover:border-border-strong transition-colors">
+            <span className={'w-9 h-5 rounded-full p-0.5 transition-colors flex-shrink-0 ' + (group ? 'bg-qp-sage' : 'bg-border-strong')}>
+              <span className={'block w-4 h-4 rounded-full bg-white transition-transform ' + (group ? 'translate-x-4' : '')} />
+            </span>
+            Group by status
+          </button>
+        </div>
 
         {/* Results */}
         {error ? (
@@ -502,18 +518,9 @@ function InvoiceList({ onOpen, notify, onCancel }) {
             )}
 
             <div className="px-4 py-3 border-t border-border-soft flex items-center justify-between gap-3 text-[11px] text-text-3">
-              <div className="flex items-center gap-3">
-              <button onClick={() => setGroup(g => !g)} aria-pressed={group}
-                className="h-8 px-2.5 inline-flex items-center gap-2 rounded-lg border border-border-soft bg-surface text-[11.5px] font-semibold text-text-2 hover:text-text-1 hover:border-border-strong transition-colors">
-                <span className={'w-8 h-[18px] rounded-full p-0.5 transition-colors flex-shrink-0 ' + (group ? 'bg-qp-sage' : 'bg-border-strong')}>
-                  <span className={'block w-[14px] h-[14px] rounded-full bg-white transition-transform ' + (group ? 'translate-x-[14px]' : '')} />
-                </span>
-                Group by status
-              </button>
               <span className="tabular-nums">
                 {rows.length === 0 ? 'No invoices' : group ? `${rows.length} invoice${rows.length > 1 ? 's' : ''} in ${groups.length} status group${groups.length > 1 ? 's' : ''}` : `${safePage * PER + 1}–${Math.min((safePage + 1) * PER, rows.length)} of ${rows.length}`}
               </span>
-              </div>
               {!group && (
                 <div className="flex items-center gap-1.5">
                   <button disabled={safePage === 0} onClick={() => setPage(safePage - 1)} className="h-8 px-3 rounded-lg border border-border-soft text-text-2 hover:text-text-1 hover:border-border-strong disabled:opacity-40 disabled:pointer-events-none transition-colors">Prev</button>
@@ -532,13 +539,14 @@ function InvoiceList({ onOpen, notify, onCancel }) {
 // ═════════════════════════════════════════════════════════════════════
 // Root
 // ═════════════════════════════════════════════════════════════════════
-function Invoices({ tr, cloverEnabled = true, smartPayEnabled = true, onCancel }) {
-  const [openId, setOpenId] = useInv(null);
+function Invoices({ tr, cloverEnabled = true, smartPayEnabled = true, onCancel, initialOpenId = null }) {
+  const [openId, setOpenId] = useInv(initialOpenId);
   const [data, setData] = useInv(INV_DATA);
   const [toast, setToast] = useInv(null);
   const notify = (msg, tone = 'ok') => { setToast({ msg, tone }); clearTimeout(window.__invToast); window.__invToast = setTimeout(() => setToast(null), 2600); };
   const current = data.find(i => i.invoiceID === openId) || null;
-  const patch = (id, next) => setData(arr => arr.map(i => i.invoiceID === id ? { ...i, ...next } : i));
+  // Also written back to INV_DATA so the invoice keeps its status when reopened (e.g. after Verizon Submit Funds).
+  const patch = (id, next) => { const o = INV_DATA.find(i => i.invoiceID === id); if (o) Object.assign(o, next); setData(arr => arr.map(i => i.invoiceID === id ? { ...i, ...next } : i)); };
 
   return (
     <>
@@ -551,6 +559,6 @@ function Invoices({ tr, cloverEnabled = true, smartPayEnabled = true, onCancel }
 }
 
 Object.assign(window, {
-  Invoices, InvoiceList, INV_STATUS, INV_READY, INV_CARRIERS, INV_DATA, INV_FMT, INV_DATE, INV_DATETIME,
+  Invoices, InvoiceList, INV_TODAY, INV_STATUS, INV_READY, INV_CARRIERS, INV_DATA, INV_FMT, INV_DATE, INV_DATETIME,
   invTotals, InvToast, InvStatusFlag, InvIconTile, InvModal, InvDrawer, InvRecord, InvSortHead,
 });

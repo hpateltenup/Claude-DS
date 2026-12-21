@@ -67,7 +67,7 @@ function daysFromNow(iso) {
   return Math.round((d - now) / 86400000);
 }
 
-function BillPay({ tr, onCancel, onAdd }) {
+function BillPay({ tr, onCancel, onAdd, onCharter }) {
   const [query, setQuery] = React.useState('');
   const [cat, setCat] = React.useState('all');
   const [biller, setBiller] = React.useState(null);
@@ -85,7 +85,8 @@ function BillPay({ tr, onCancel, onAdd }) {
   });
 
   const reset = () => { setBiller(null); setAccount(''); setLooked(false); setAmount(''); setAmtMode('full'); };
-  const pickBiller = (b) => { setBiller(b); setAccount(''); setLooked(false); setAmount(''); setAmtMode('full'); };
+  // Spectrum bills are paid through the Charter Communications flow (one entry point).
+  const pickBiller = (b) => { if (b.id === 'spectrum' && onCharter) { onCharter(); return; } setBiller(b); setAccount(''); setLooked(false); setAmount(''); setAmtMode('full'); };
 
   const step = !biller ? 1 : (!looked ? 2 : 3);
   const steps = [{ n: 1, label: 'BILLER' }, { n: 2, label: 'ACCOUNT' }, { n: 3, label: 'AMOUNT' }];

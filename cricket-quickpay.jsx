@@ -13,10 +13,9 @@ function ckqFmtPhone(n) {
   return `(${p.slice(0, 3)}) ${p.slice(3, 6)}-${p.slice(6, 10)}`;
 }
 
-function CricketQuickPay({ tr, lang, onCancel, onChangeCarrier, onAdd, carrierId = 'cricket' }) {
+function CricketQuickPay({ tr, lang, onCancel, onChangeCarrier, onAdd }) {
   const L = (en, es) => (lang === 'es' ? es : en);
-  const carrier = CARRIERS.find(c => c.id === carrierId);
-  const cName = carrier ? carrier.name : 'Cricket';
+  const carrier = CARRIERS.find(c => c.id === 'cricket');
 
   const [phone, setPhone] = React.useState('');
   const [confirm, setConfirm] = React.useState('');
@@ -45,8 +44,7 @@ function CricketQuickPay({ tr, lang, onCancel, onChangeCarrier, onAdd, carrierId
     '3333333333': { min: 5, max: 5000 },
     '4444444444': { min: undefined, max: undefined },
   };
-  const srcAccount = carrierId === 'genmobile' ? GENMOBILE_SERVICE_ACCOUNT : CRICKET_SERVICE_ACCOUNT;
-  const baseAccount = match && !phone.endsWith('0000') ? srcAccount : null;
+  const baseAccount = match && !phone.endsWith('0000') ? CRICKET_SERVICE_ACCOUNT : null;
   const account = baseAccount && CKQ_DEMO_PLANS[phone] ? { ...baseAccount, plan: { ...baseAccount.plan, ...CKQ_DEMO_PLANS[phone] } } : baseAccount;
   const found = !!account;
   const notFound = match && !account;
@@ -59,7 +57,6 @@ function CricketQuickPay({ tr, lang, onCancel, onChangeCarrier, onAdd, carrierId
   const step = stage === 'pay' ? 3 : 2;
 
   const press = (k) => {
-    if (k === 'clr') { setPhone(''); setConfirm(''); setActive('enter'); return; }
     if (k === 'del') {
       if (active === 'enter') setPhone(p => p.slice(0, -1));
       else setConfirm(p => p.slice(0, -1));
@@ -126,10 +123,10 @@ function CricketQuickPay({ tr, lang, onCancel, onChangeCarrier, onAdd, carrierId
       <FlowHead
         onBack={onCancel}
         title={L('Quick Pay','Pago Rápido')}
-        sub={stage === 'pay' ? L('Confirm amount, add to cart','Confirme el monto y agregue') : L(`Pay an existing ${cName} account`,`Pague una cuenta ${cName} existente`)}
+        sub={stage === 'pay' ? L('Confirm amount, add to cart','Confirme el monto y agregue') : L('Pay an existing Cricket account','Pague una cuenta Cricket existente')}
         step={step}
         steps={[{ n: 1, label: L('CARRIER','OPERADOR') }, { n: 2, label: L('PHONE','TELÉFONO') }, { n: 3, label: L('PAY','PAGAR') }]}
-        carrierId={carrierId}
+        carrierId="cricket"
         onChangeCarrier={changeCarrier}
         tr={tr}
       />
@@ -180,8 +177,8 @@ function CricketQuickPay({ tr, lang, onCancel, onChangeCarrier, onAdd, carrierId
               </div>
 
               <div className="grid grid-cols-3 gap-2 w-[260px]">
-                {['1','2','3','4','5','6','7','8','9','clr',0,'del'].map((k, i) => {
-                  if (k === 'clr') return <KeypadClearKey key={i} onClick={() => press('clr')} disabled={!phone && !confirm} />;
+                {['1','2','3','4','5','6','7','8','9','',0,'del'].map((k, i) => {
+                  if (k === '') return <div key={i} />;
                   if (k === 'del') return (
                     <button key={i} onClick={() => press('del')}
                       className="h-[60px] rounded-xl bg-surface-2 border border-border-soft text-text-2 grid place-items-center hover:bg-qp-red/10 hover:border-qp-red/40 hover:text-qp-red active:translate-y-px transition-all">
@@ -201,7 +198,7 @@ function CricketQuickPay({ tr, lang, onCancel, onChangeCarrier, onAdd, carrierId
             {found && (
               <div className="mt-6 anim-in">
                 <div className="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-2.5">{L('Matched account','Cuenta encontrada')}</div>
-                <CKQAccountCard account={account} phone={phone} lang={lang} carrierId={carrierId} />
+                <CKQAccountCard account={account} phone={phone} lang={lang} />
               </div>
             )}
 
@@ -217,17 +214,15 @@ function CricketQuickPay({ tr, lang, onCancel, onChangeCarrier, onAdd, carrierId
         {step === 3 && account && (
           <div className="anim-in">
             <div className="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-2.5">{L('Matched account','Cuenta encontrada')}</div>
-            <CKQAccountCard account={account} phone={phone} lang={lang} carrierId={carrierId} />
+            <CKQAccountCard account={account} phone={phone} lang={lang} />
 
             {/* Amount to pay — same 4-box grid as ATT (Full balance / Min / Max / Custom), values driven by the account's plan instead of ATT's fixed presets */}
             <div className="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mt-6 mb-2.5">{L('Amount to pay','Monto a pagar')}</div>
             <div className="grid grid-cols-4 gap-3">
               {[
                 { id: 'full', label: L('Balance','Saldo'), amt: account.amountDue, hint: L('Recommended','Recomendado') },
-                ...(carrierId === 'genmobile' ? [] : [
-                  { id: 'min', label: L('Minimum','Mínimo'), amt: plan.min },
-                  { id: 'max', label: L('Maximum','Máximo'), amt: plan.max },
-                ]),
+                { id: 'min', label: L('Minimum','Mínimo'), amt: plan.min },
+                { id: 'max', label: L('Maximum','Máximo'), amt: plan.max },
               ].filter(p => p.amt != null).map(p => {
                 const on = amountTouched && amtNum === p.amt && amountMode === p.id;
                 return (
@@ -341,32 +336,19 @@ function CricketQuickPay({ tr, lang, onCancel, onChangeCarrier, onAdd, carrierId
 }
 
 // Matched-account card — identical layout/tint to ATT's SPAccountCard.
-function CKQAccountCard({ account, phone, lang, carrierId }) {
-  const isGM = carrierId === 'genmobile';
+function CKQAccountCard({ account, phone, lang }) {
   const L = (en, es) => (lang === 'es' ? es : en);
-  const customerId = account.customerId || account.accountNumber || '7720418836';
-  const productCode = account.productCode || (account.plan && (account.plan.productCode || account.plan.iasProductCode)) || '—';
   return (
     <div className="rounded-xl border p-5" style={{ background: 'rgba(22,139,106,0.06)', borderColor: 'rgba(22,139,106,0.25)' }}>
       <div className="flex items-center gap-6">
-        <div className="pr-6 border-r border-qp-sage/20 self-stretch flex flex-col justify-center flex-shrink-0">
+        <div className="pr-6 border-r border-qp-sage/20">
           <div className="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-1">{L('Amount due','Monto adeudado')}</div>
           <div className="text-[30px] font-extrabold tracking-tight-3 text-text-1 font-mono tabular-nums leading-none">${account.amountDue.toFixed(2)}</div>
         </div>
-        {isGM ? (
-          <div className="flex-1 min-w-0 grid grid-cols-3 gap-x-6 gap-y-4">
-            <LineCol label={L('Name','Nombre')}>{account.firstName} {account.lastName}</LineCol>
-            <LineCol label={L('Number','Número')} mono>{ckqFmtPhone(phone)}</LineCol>
-            <LineCol label={L('Customer ID','ID de cliente')} mono>{customerId}</LineCol>
-            <LineCol label={L('Plan','Plan')}>{account.plan.name}</LineCol>
-            <LineCol label={L('Product code','Código de producto')} mono>{productCode}</LineCol>
-          </div>
-        ) : (<>
-          <LineCol label={L('Name','Nombre')}>{account.firstName} {account.lastName}</LineCol>
-          <LineCol label={L('Number','Número')} mono>{ckqFmtPhone(phone)}</LineCol>
-          <LineCol label={L('Plan','Plan')}>{account.plan.name}</LineCol>
-          <LineCol label={L('Due date','Fecha de vencimiento')}>{account.dueDate}</LineCol>
-        </>)}
+        <LineCol label={L('Name','Nombre')}>{account.firstName} {account.lastName}</LineCol>
+        <LineCol label={L('Number','Número')} mono>{ckqFmtPhone(phone)}</LineCol>
+        <LineCol label={L('Plan','Plan')}>{account.plan.name}</LineCol>
+        <LineCol label={L('Due date','Fecha de vencimiento')}>{account.dueDate}</LineCol>
       </div>
     </div>
   );

@@ -62,7 +62,7 @@ function smQpEvaluate(tw0, by, typed) {
   return { amount: tw.qpPricing === 'zero' ? 0 : ac.amountDue, n, ac }; // carrier quote = the active lines' plan prices (same as Account Lookup)
 }
 
-function SmQuickPay({ tr, showTweaksBtn, onCancel, onChangeCarrier, onDone }) {
+function SmQuickPay({ tr, showTweaksBtn, onHome, onCancel, onChangeCarrier, onDone }) {
   const [tw, setTw] = useSmTw();
   React.useEffect(() => { smTestReset(); }, []); // leftovers from a services / activation test number don't carry over
   const { toasts, dismiss, bad } = useSmToasts();
@@ -210,7 +210,7 @@ function SmQuickPay({ tr, showTweaksBtn, onCancel, onChangeCarrier, onDone }) {
 
   return (
     <div>
-      <FlowHead onBack={onCancel} title={smT('Quick Pay')} sub={stage === 'pay' ? smT('Confirm and add to cart') : smT('Pay an existing Simple Mobile line')}
+      <FlowHead onBack={onHome || onCancel} title={smT('Quick Pay')} sub={stage === 'pay' ? smT('Confirm and add to cart') : smT('Pay an existing Simple Mobile line')}
         step={stage === 'pay' ? 3 : 2} steps={[{ n: 1, label: smT('CARRIER') }, { n: 2, label: smT('LOOKUP') }, { n: 3, label: smT('PAY') }]}
         carrierId="simple" onChangeCarrier={onChangeCarrier} tr={tr} />
       <FlowCard>

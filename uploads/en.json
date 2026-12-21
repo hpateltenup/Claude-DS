@@ -1,0 +1,598 @@
+{
+  "submitOrderAndCreateInvoice":"Submit order",
+  "cancelOrder": "Cancel Order",
+  "clear": "Clear",
+  "search": "Search",
+  "enterWirelessNumber": "Enter Wireless Number",
+  "confirmWirelessNumber": "Confirm Wireless Number",
+  "cancellationPolicy": {
+    "title": "Must read out loud to the customer",
+    "message": "All sales are final. No cancellation or refunds will be accepted after processing payment.",
+    "agreement": "Customer agrees and Accept the cancellation policy"
+  },
+  "paymentHistory": {
+    "title": "Payment History",
+    "show": "Show Payment History",
+    "hide": "Hide Payment History"
+  },
+  "purchaseDetail": {
+    "title": "Purchase Details",
+    "noItems": "No Items in Cart",
+    "saleType": "Sale Type",
+    "brand": "GenMobile",
+    "planName": "Plan Name",
+    "payment": "Payment",
+    "fee": "Fee",
+    "totalPayment": "Total Payment",
+    "makePayment": "Place Order & Pay",
+    "changedue": "Change due",
+    "amountReceived": "Amount Received",
+    "paymentMethod": "Payment Method",
+    "planCost": "Plan Cost",
+    "paymentDetails": "Payment Details",
+    "taxes": {
+      "StateSalesTax": "State Sales Tax",
+      "CountySalesTax": "County Sales Tax",
+      "NcPrepaidWireless911Fee": "NC Prepaid Wireless 911 Fee"
+    }
+  },
+  "validation": {
+    "required": "Number required",
+    "phone": "Wireless Number must be valid",
+    "phoneNumberLenght": "Phone Number have 10 digits",
+    "confirm": "Wireless Numbers don't match",
+    "confirmRequired": "Confirmation number is required",
+    "amountReceivedRequired": "Amount Received is required",
+    "amountAtLeast": "Amount must be at least {amount}",
+    "amountCannotExceed": "Amount Received cannot exceed $2000",
+    "pinRequired": "PIN is required",
+    "pinLength": "PIN must be 6 digits long",
+    "pinRepeatedDigits": "PIN cannot have all repeated digits",
+    "pinSequentialDigits": "PIN cannot have all sequential digits",
+    "cityRequired": "City is required",
+    "stateRequired": "State is required",
+    "pinConfirmRequired": "PIN Confirm is required",
+    "pinConfirmLength": "PIN Confirm must be 6 digits long",
+    "pinMatch": "PIN and PIN Confirm must be the same",
+    "simRequired": "Sim is required",
+    "simLenght": "Please enter SIM Card numbers only. Do not include \"F\" at the end.",
+    "imeiRequired": "IMEI is required",
+    "imeiLenght": "IMEI must be 15 digits long",
+    "zipRequired": "Zipcode is required",
+    "zipLenght": "Zipcode must be 5 digits long",
+    "esimError": "This phone doesn't allow Esim activation: ",
+    "deviceIncompatible": "This device is not compatible with eSIM or physical SIM activation.",
+    "genericError": "We are having a problem:",
+    "simInvalid": "SIM is Invalid",
+    "simUseAlternate": "Invalid SIM; Use an alternate SIM",
+    "paymentTypeRequired": "Select a Payment amount",
+    "enterAmountReceived": "The Amount Received is required",
+    "firstNameRequired": "First Name is required",
+    "lastNameRequired": "The Amount Received is required",
+    "accountRequired": "The Amount Received is required",
+    "addressRequired": "Address is required"
+  },
+  "enterAmount": "Enter Amount",
+  "loaderTopUps": {
+    "gettingBrandInfo": "Getting Brand info...Please wait",
+    "loggingIn": "Logging in into our system...",
+    "lookingUpCustomer": "Looking up customer...Please wait",
+    "performingOrderPayment": "Performing Order Payment.",
+    "receiptRetrieval": "Receipt Retrieval."
+  },
+  "snackbarTopUps": {
+    "unknownError": "An unknown error occurred",
+    "successPayment": "SUCCESS!! You have successfully made a payment.",
+    "paymentFailed": "Payment failed. Error:",
+    "receiptRetrievalFailed": "Receipt Retrieval failed. Error:",
+    "fetchBrandInfo": "Failed to fetch brand information. Error:",
+    "fetchPaymentHistory": "Failed to fetch payment history. Error:"
+  },
+  "datatable": {
+    "dateTime": "Date & Time EST",
+    "brand": "Brand",
+    "product": "Product",
+    "totalAmount": "Total Amount",
+    "rtpayConfId": "RTPay Conf. ID",
+    "action": "Action"
+  },
+  "paymentMethods": {
+    "cash": "Cash",
+    "cashBack": "Cash Back",
+    "check": "Check",
+    "balanceAdjustment": "Balance Adjustment",
+    "americanExpress": "American Express",
+    "debitCard": "Debit Card",
+    "discover": "Discover",
+    "giftCard": "Gift Card",
+    "masterCard": "MasterCard",
+    "moneyOrder": "Money Order",
+    "refundApplied": "Refund Applied",
+    "refundCredit": "Refund Credit",
+    "visa": "Visa",
+    "storeCredit": "Store Credit",
+    "credit": "Credit"
+  },
+  "paymentConfirmationTopUps": {
+    "title": "Plan Confirmation",
+    "newPayment": "New Payment",
+    "paymentAmount": "Payment Amount",
+    "rt2": "Rt2 Confirmation",
+    "carrier": "Carrier Confirmation",
+    "print": {
+      "english": "Print Receipt in English",
+      "spanish": "Print Receipt in Spanish"
+    }
+  },
+  "lookup": {
+    "title": "Account Lookup",
+    "buttonTitle": "Lookup Number"
+  },
+  "phoneNumber": "Phone Number",
+  "balance": "Balance",
+  "minAmount": "Min Amount",
+  "maxAmount": "Max Amount",
+  "amount": "Amount",
+  "amountValidation": "Amount must be between",
+  "welcome": "Welcome {name}",
+  "newLineActivation": "New Line Activation",
+  "startNewLine": "Start new Line",
+  "landingHeaderSubtitle": "New line activation and account lookup",
+  "activationHeaderSubtitle": "New line activation and account setup",
+  "howCanWeHelp": "How can we help today?",
+  "setupDevice": "Setup Device",
+  "newLineActivationNote": "Activate a new GenMobile line. We'll walk you through device setup, plan selection, and order review in one flow.",
+  "lookupAccount": "Account Lookup",
+  "phoneNumberLabel": "Phone Number",
+  "submit": "Submit",
+  "dealerSupport": {
+    "needHand": "Need a hand? Dealer support is standing by.",
+    "phone": "1-888-424-6344",
+    "referencePin": "Reference #/PIN: 56827",
+    "hours": "Monday – Sunday  9:00am – 11:45pm EST",
+    "callNow": "Call Now"
+  },
+  "btnCancel": "Cancel",
+  "goBackStepper": "Back",
+  "planConfiguration": "Plan Configuration",
+  "accountSetup": "Account Setup",
+  "back": "Back",
+  "accountInformation": {
+    "tittle": "Account Information",
+    "city": "City",
+    "state": "State",
+    "pin": "Enter 6 digits PIN",
+    "confirmPin": "Confirm 6 digits PIN",
+    "buttonNext": "Now, Setup Device"
+  },
+  "deviceInformation": {
+    "title": "Device Information",
+    "validateImeiLink": "VALIDATE IMEI",
+    "radioBtnPhysical": "Physical",
+    "radioBtnEsim": "eSIM",
+    "radioBtnNewNumber": "New Number",
+    "radioBtnPort": "Porting Number",
+    "continue": "Next",
+    "network": "Network",
+    "zipCode": "Zip Code",
+    "portinDetails": "  Port-In Information",
+    "phoneNumber": "Phone Number",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "accountNumber": "Account Number",
+    "pin": "PIN",
+    "address": "Address",
+    "imeiBlockedTitle": "IMEI Blacklisted",
+    "imeiBlockedMessage": "The device IMEI you have entered is blacklisted. Please enter a different IMEI in order to proceed",
+    "imeiCarrierLockedTitle": "Carrier Locked",
+    "imeiCarrierLockedMessage": "The device IMEI you have entered may be carrier locked. Proceed with caution",
+    "imeiReenter": "Re-enter IMEI",
+    "proceed": "Proceed",
+    "cancel": "Cancel"
+  },
+  "planSelection": {
+    "title": "Plan Selection",
+    "subtitle": "Select a plan that fits your needs.",
+    "card": {
+      "title": "SELECT A PLAN",
+      "plan": "Plan",
+      "data": "data",
+      "details": " FULL PLAN DETAILS",
+      "talk": "Talk",
+      "text": "Text",
+      "planName": "Plan Name",
+      "talkTime": "Talk Time",
+      "dataDetails": "Data Details",
+      "textTime": "Text Time",
+      "select": "Select This Plan",
+      "selectAnother": "Pick Something Else",
+      "disclaimerShort": " For full terms and conditions, go to",
+      "disclaimerHeader": "Plan Disclaimer. Must Read Out Loud.",
+      "disclaimerFull": "International calling and texting do not include off network/special locations. Unlimited 100+ destinations is for unlimited calls to the first 20 unique int’l numbers called in a month. Gen Mobile plan refills are applied at the end of your plan expiration date. If your plan has already expired, the plan refill will start immediately. To have your plan refill start before the end of your plan expiration date, call 611.",
+      "checkbox": "I have read the above information to the customer.",
+      "planRate": "Plan Rate",
+      "perMonth": "/ 30 Days",
+      "planCode": "Plan Code",
+      "noPlanInformation": "No plan information available.",
+      "planInformation": "Plan Information",
+      "close": "Close"
+    },
+    "payahead": "PAY AHEAD INSTEAD?",
+    "months": "Choose how many months:",
+    "thanks": "No thanks",
+    "additionalMonth": "additional month",
+    "payAheadQuestion": "PAY AHEAD INSTEAD?",
+    "chooseMonths": "Choose how many months:",
+    "selectNumberOfMonths": "Select number of months",
+    "options": [
+      { "label": "1", "value": 0 },
+      { "label": "3", "value": 2 },
+      { "label": "6", "value": 5 },
+      { "label": "12", "value": 11 }
+    ]
+  },
+  "continuebtn": "Continue",
+  "reviewAndAccept": {
+    "title": "Review & Accept",
+    "location": "LOCATION",
+    "portInfo": "PORT INFO",
+    "deviceInfo": "DEVICE INFO",
+    "ratePlanInfo": "RATE PLAN INFO",
+    "product": "Product",
+    "termsAccepted": "I have read the following information to the customer."
+  },
+  "paymentConfirmation": {
+    "title": "Payment Confirmation",
+    "accountInformation": "Account Information",
+    "phoneNumber": "Phone Number",
+    "rtPayConfirmationId": "RtPay Confirmation ID",
+    "carrierConfirmationId": "Carrier Confirmation ID",
+    "ratePlanInfo": "RATE PLAN INFO",
+    "product": "Product",
+    "planCode": "Plan Code",
+    "sim": "SIM",
+    "imei": "IMEI",
+    "newActivation": "New Activation",
+    "printSpanishReceipt": "Print Spanish Receipt",
+    "printEnglishReceipt": "Print English Receipt"
+  },
+  "esim": {
+    "information": "eSIM INFORMATION",
+    "qrCode": "QR Code",
+    "activationInstructions": "eSIM Activation Instructions",
+    "androidDevices": "For Android Devices",
+    "androidSteps": {
+      "step1": "Open Settings: Start by opening the Settings app on your Android device.",
+      "step2": "Navigate to Connections: Scroll down and tap on Connections.",
+      "step3": "Open SIM Manager: In the Connections menu, select SIM Manager.",
+      "step4": "Add eSIM: Tap on the + Add eSIM button.",
+      "step5": "Scan QR Code: Your phone will prompt you to Scan QR Code. Place the QR code provided on this receipt in front of your camera to scan it.",
+      "step6": "Activation Code: The QR code will automatically populate the required Activation Code. Follow any additional on-screen instructions to complete the activation process.",
+      "step7": "Confirmation: Once the process is complete, you will see a confirmation message indicating that your eSIM is active."
+    },
+    "iosDevices": "For iOS Devices",
+    "iosSteps": {
+      "step1": "Open Settings: Start by opening the Settings app on your iPhone.",
+      "step2": "Navigate to Cellular: Scroll down and tap on Cellular.",
+      "step3": "Add eSIM: Select Add eSIM.",
+      "step4": "Scan QR Code: Your phone will prompt you to Scan QR Code. Place the QR code provided on this receipt in front of your camera to scan it.",
+      "step5": "Activation Code: The QR code will automatically populate the required Activation Code. Follow any additional on-screen instructions to complete the activation process.",
+      "step6": "Confirmation: Once the process is complete, you will see a confirmation message indicating that your eSIM is active."
+    },
+    "importantTips": "Important Tips:",
+    "tips": {
+      "tip1": "Ensure that your phone is connected to the internet (via Wi-Fi or mobile data) during the activation process.",
+      "tip2": "If you encounter any issues, restart your device, and repeat the steps."
+    }
+  },
+  "servicePage": {
+    "accountInformation": "Account Information",
+    "planInformation": "Plan Information",
+    "simSwap": "SIM Swap",
+    "changePhoneNumber": "Change Phone Number",
+    "loaderMessage": "...Please Wait",
+    "loaderMessages": {
+      "gettingAddons": "Getting Available Addons"
+    },
+    "errorMessages": {
+      "customerDataBalance": "We are having trouble obtaining the customer's data balance",
+      "availableProducts": "We are having trouble retrieving the available products",
+      "unableToFindCustomer": "Unable to find the customer"
+    }
+  },
+  "servicePageHeader": {
+    "todaysDate": "Today's Date",
+    "portStatus": "Port Status",
+    "primaryAccount": "Primary Account",
+    "makePayment": "Make Payment",
+    "chips": {
+      "simSwap": "SIM Swap",
+      "mdnSwap": "Number Change",
+      "changePlan": "Change Plan",
+      "addons": "Add-ons"
+    }
+  },
+  "cpni": {
+    "title": "CPNI Verification",
+    "description": "To protect the customer's privacy, CPNI verification is required before accessing sensitive information.",
+    "enterPin": "Enter PIN",
+    "submit": "Verify",
+    "invalidPin": "Invalid PIN. Please try again."
+  },
+  "cpniPin": {
+    "enterPinMessage": "Please enter the account PIN to access additional features.",
+    "enterPin": "Enter PIN",
+    "validatePin": "Validate PIN",
+    "forgetPassword": "Forgot your password?",
+    "resetPasswordLink": "Resend password reset link.",
+    "sendLink": "Send Link",
+    "notifications": {
+      "invalidPin": "Invalid PIN, please try again",
+      "linkSent": "SUCCESS! You have successfully sent the password link",
+      "linkError": "We are having a problem sending the link"
+    },
+    "validation": {
+      "pinRequired": "PIN is required"
+    }
+  },
+  "servicePaymentAccountInformation": {
+    "phoneNumber": "Phone Number",
+    "name": "Name",
+    "simNumber": "SIM Number",
+    "imeiNumber": "IMEI Number",
+    "portStatus": "Port Status"
+  },
+  "accountLocation": {
+    "title": "Account Location",
+    "phoneNumber": "Phone Number",
+    "customerId": "Customer ID",
+    "productCode": "Product Code",
+    "sim": "SIM"
+  },
+  "planChangeConfirmation": {
+    "title": "Plan Comparison",
+    "noPlanChange": {
+      "header": "NO PLAN CHANGE",
+      "message": "You have chosen not to change your plan."
+    },
+    "plans": {
+      "currentPlan": "Current Plan",
+      "newSelectedPlan": "New Selected Plan",
+      "selectedPlan": "Selected Plan"
+    },
+    "alert": {
+      "changePlanWarning": "PLAN CHANGE will occur IMMEDIATELY once PAYMENT is made."
+    },
+    "changeEffectiveDate": {
+      "label": "Effective date of change:",
+      "nextBilling": "Next Billing",
+      "immediately": "Immediately",
+      "warning": "*Please note — any remaining balance and/or remaining days in your current plan will be lost."
+    },
+    "actions": {
+      "confirmChange": "CONFIRM CHANGE"
+    }
+  },
+  "mdnSwap": {
+    "title": "Change Device Phone Number",
+    "instructions": {
+      "main": "Please complete the form to change the customer's phone number.",
+      "details": "The customer's current phone number will be replaced with the new number."
+    },
+    "errorBanner": "Oh no! Something went wrong while trying to communicate with GenMobile. Please click \"Continue\" to try again.",
+    "form": {
+      "pin": {
+        "label": "Enter PIN Number",
+        "required": "PIN is required",
+        "length": "PIN must be 4 digits or 6 digits long"
+      },
+      "zipCode": {
+        "label": "Enter ZIP Code",
+        "required": "ZIP code is required",
+        "length": "ZIP code must be 5 digits"
+      },
+      "buttons": {
+        "cancel": "Cancel",
+        "continue": "Continue",
+        "confirm": "Confirm"
+      }
+    },
+    "loader": {
+      "header": "Phone Number Change In Progress",
+      "message": "...Please Wait"
+    },
+    "notifications": {
+      "success": "Phone Number Change Successful!",
+      "invalidPin": "Invalid Password/PIN."
+    }
+  },
+  "simSwap": {
+    "title": "Transfer the customer's phone number to a new SIM card.",
+    "instructions": {
+      "main": "Please complete the form below. After successful completion, place the replacement SIM into the back of the customer's phone and power it on.",
+      "details": "The customer's existing number will be transferred to the new SIM."
+    },
+    "errorBanner": "Oh no! Something must have happened while trying to communicate with GenMobile. Please click \"Activate SIM\" to try again.",
+    "form": {
+      "pin": {
+        "label": "Enter PIN Number",
+        "required": "PIN is required",
+        "length": "PIN must be 4 digits or 6 digits long"
+      },
+      "sim": {
+        "label": "Enter the new SIM number",
+        "required": "SIM number is required",
+        "length": "SIM must be between 19 and 20 digits"
+      },
+      "buttons": {
+        "cancel": "Cancel",
+        "activateSim": "Activate SIM"
+      }
+    },
+    "loader": {
+      "header": "SIM Change in Progress",
+      "message": "...Please Wait"
+    },
+    "notifications": {
+      "success": "SIM change successful!",
+      "invalidPin": "Invalid Password/PIN."
+    }
+  },
+  "servicePaymentConfirmation": {
+    "title": "Payment Confirmation",
+    "accountInformation": {
+      "title": "Account Information",
+      "phoneNumber": "Phone Number",
+      "rtPayConfirmationId": "RtPay Confirmation ID",
+      "carrierConfirmationId": "Carrier Confirmation ID"
+    },
+    "ratePlanInformation": {
+      "title": "Rate Plan Information",
+      "product": "Product",
+      "planCode": "Plan Code",
+      "sim": "SIM",
+      "imei": "IMEI"
+    },
+    "actions": {
+      "newActivation": "New Activation",
+      "printSpanishReceipt": "Print Spanish Receipt",
+      "printEnglishReceipt": "Print English Receipt"
+    }
+  },
+  "servicePaymentTermsAndConditions": {
+    "title": "REVIEW TERMS AND CONDITIONS WITH THE CUSTOMER",
+    "mustRead": "MUST BE READ ALOUD TO THE CUSTOMER! All sales are final. No cancellations or refunds will be accepted once the payment is processed.",
+    "checkboxLabel": "I have read the following information to the customer. The customer agrees.",
+    "buttons": {
+      "cancel": "Cancel",
+      "back": "Back"
+    }
+  },
+  "servicePaymentPurchaseDetails": {
+    "title": "Purchase Details",
+    "noItems": "There are no items in the cart",
+    "saleType": "Sale Type",
+    "genMobileTopUp": "GenMobile Top Up",
+    "total": "TOTAL",
+    "paymentDetails": {
+      "title": "Payment Details",
+      "paymentType": "Payment Method",
+      "selectPaymentType": "Select Payment Method",
+      "amountReceived": "Amount Received",
+      "enterAmountReceived": "Enter Amount Received",
+      "changeDue": "Change"
+    },
+    "placeOrderAndPay": "Place Order and Pay",
+    "validation": {
+      "selectPaymentType": "You must select a Payment Method",
+      "amountReceivedRequired": "Amount Received is required",
+      "paymentAmountRequired": "Payment Amount is required",
+      "greaterThanMin": "Value must be greater than {min}",
+      "lessThan2000": "Amount received must be less than 2000",
+      "lessThanMax": "Value must be less than {max}",
+      "moreThanMin": "Value must be greater than the minimum"
+    },
+    "loader": {
+      "header": "Processing Order",
+      "message": "...Please Wait"
+    },
+    "errorMessage": "We are having a problem: {detail}"
+  },
+  "planSelectionPage": {
+    "title": "Plan Information",
+    "next": "Next",
+    "selectPlanError": "Please select a plan",
+    "buttons": {
+      "cancel": "Cancel"
+    }
+  },
+  "paymentStepper": {
+    "steps": {
+      "accountPlanInfo": "Account / Plan Information",
+      "planChangeConfirmation": "Plan Change Confirmation",
+      "termsAndConditions": "Accept / Terms and Conditions"
+    }
+  },
+  "serviceConfirmation": {
+    "title": "Payment Confirmation",
+    "accountInformation": {
+      "title": "Account Information",
+      "phoneNumber": "Phone Number",
+      "rtPayConfirmationId": "RtPay Confirmation ID",
+      "carrierConfirmationId": "Carrier Confirmation ID"
+    },
+    "ratePlanInformation": {
+      "title": "Rate Plan Information",
+      "product": "Product",
+      "planCode": "Plan Code",
+      "sim": "SIM"
+    },
+    "buttons": {
+      "customerDetails": "Customer Details",
+      "printSpanishReceipt": "Print Receipt in Spanish",
+      "printEnglishReceipt": "Print Receipt in English"
+    },
+    "receipt": {
+      "title": "GenMobile Receipt"
+    },
+    "errors": {
+      "printError": "Something went wrong: {error}. Please try again!"
+    }
+  },
+  "servicePaymentConfirmationHeader": {
+    "title": "Service Payment"
+  },
+  "planInformation": {
+    "pricing": "Pricing",
+    "planName": "Plan Name",
+    "dataDetails": "Data Details",
+    "talkTime": "Talk Time",
+    "unlimited": "Unlimited",
+    "currentDataBalance": "Current Data Balance",
+    "currentPlanExpirationDate": "Current Plan Expiration Date",
+    "numberOfAdvanceMonths": "Number of Advance Months (Stacked Plans)",
+    "lastStackedPlanExpiryDate": "Last Plan Expiration Date (Stacked Plans)",
+    "additionalDetails": "Additional Details",
+    "customerPlanNotOffered": "The customer plan is no longer offered."
+  },
+  "addons": {
+    "title": "Account Add On",
+    "steps": {
+      "chooseAddon": "Choose Addon",
+      "deviceInformation": "Device Information"
+    },
+    "confirmation": {
+      "addonInfo": "Add on Info"
+    }
+  },
+  "addonPurchaseDetails": {
+    "title": "Purchase Details",
+    "noItems": "No items in the cart",
+    "saleType": "Sale Type",
+    "genMobileAddon": "GenMobile Addon",
+    "total": "TOTAL",
+    "paymentDetails": {
+      "title": "Payment Details",
+      "paymentType": "Payment Method",
+      "selectPaymentType": "Select Payment Method",
+      "amountReceived": "Amount Received",
+      "enterAmountReceived": "Enter Amount Received",
+      "changeDue": "Change"
+    },
+    "placeOrderAndPay": "Place Order and Pay",
+    "validation": {
+      "selectPaymentType": "You must select a Payment Method",
+      "amountReceivedRequired": "Amount Received is required",
+      "paymentAmountRequired": "Payment Amount is required",
+      "greaterThanMin": "The value must be greater than {min}",
+      "lessThan2000": "The amount received must be less than 2000",
+      "lessThanMax": "The value must be less than {max}",
+      "moreThanMin": "The value must be greater than the minimum"
+    },
+    "loader": {
+      "header": "Processing Order",
+      "message": "...Please wait"
+    },
+    "errorMessage": "We are having a problem: {detail}"
+  }
+}

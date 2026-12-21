@@ -96,7 +96,7 @@ function CPFeat({ children }) {
     </div>
   );
 }
-function PlanCardDetailed({ plan, selected, current, onDetails, onSelect }) {
+function PlanCardDetailed({ plan, selected, current, onDetails, onSelect, badge }) {
   const tr = t[window.LANG || 'en'];
   return (
     <div onClick={onSelect}
@@ -104,11 +104,11 @@ function PlanCardDetailed({ plan, selected, current, onDetails, onSelect }) {
         (selected ? 'border-qp-red shadow-qp-md ring-1 ring-[rgba(185,35,29,0.40)]' : 'border-border-soft hover:border-border-strong hover:shadow-qp-sm')}>
       <div className={'flex items-center justify-between gap-2 px-4 py-3 border-b ' +
         (selected ? 'bg-highlight border-qp-red/30' : 'bg-surface-2 border-border-soft')}>
-        <span className="text-[14px] font-bold tracking-tight-2 text-text-1 truncate">{plan.name}</span>
+        <span className={'text-[14px] font-bold tracking-tight-2 text-text-1 min-w-0 ' + (plan.perLabel ? 'leading-snug' : 'truncate')}>{plan.name}</span>
         <span className="flex items-baseline gap-0.5 flex-shrink-0">
           <span className="text-[11px] font-bold text-text-2">$</span>
           <span className="text-[22px] font-extrabold tracking-tight-3 text-text-1 leading-none">{plan.price.toFixed(0)}</span>
-          <span className="text-[10px] font-semibold text-text-3 ml-0.5">{plan.period || '/mo'}</span>
+          <span className="text-[10px] font-semibold text-text-3 ml-0.5 whitespace-nowrap">{plan.perLabel || '/mo'}</span>
         </span>
       </div>
       <div className="p-4 flex-1 flex flex-col">
@@ -125,15 +125,15 @@ function PlanCardDetailed({ plan, selected, current, onDetails, onSelect }) {
               <span className="w-4 h-4 rounded-full grid place-items-center flex-shrink-0 text-qp-sage" style={{ background: 'rgba(22,139,106,0.14)' }}>
                 <svg viewBox="0 0 24 24" className="w-2.5 h-2.5" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
               </span>
-              <span className="text-[12px] text-text-2 leading-snug group-hover:text-text-1">{tr.cpMore}</span>
+              <span className="text-[12px] text-text-2 leading-snug group-hover:text-text-1">{plan.moreLabel || tr.cpMore}</span>
             </button>
           )}
         </div>
-        <div className="mt-auto pt-3 border-t border-border-soft flex items-center justify-between">
-          <CPStat label={tr.cpTalk} value={plan.talk} />
-          <CPStat label={tr.cpText} value={plan.text} />
-          <CPStat label={tr.cpData} value={plan.data} />
-        </div>
+        {(plan.stats ? plan.stats.length > 0 : true) && <div className="mt-auto pt-3 border-t border-border-soft flex items-center justify-between gap-3">
+          {(plan.stats || [[tr.cpTalk, plan.talk], [tr.cpText, plan.text], [tr.cpData, plan.data]]).map(([l, v], n, all) => plan.stats
+            ? <div key={n} className="min-w-0" style={{ flex: n === all.length - 1 ? '1 1 auto' : '0 0 auto' }}><CPStat label={l} value={v} /></div>
+            : <CPStat key={n} label={l} value={v} />)}
+        </div>}
       </div>
     </div>
   );
@@ -152,7 +152,7 @@ function StepHeading({ title, sub }) {
   );
 }
 
-function AccountLookup({ tr, carrierId, mode = 'lookup', onCancel, onChangeCarrier, onAdd, onCricket, onGenMobile }) {
+function AccountLookup({ tr, carrierId, mode = 'lookup', onCancel, onChangeCarrier, onAdd, onCricket, onGen, onVerizon }) {
   const carrierLocked = !!carrierId;
   const [carrier, setCarrier] = React.useState(carrierId || null);
   const [phone, setPhone] = React.useState('');
@@ -180,7 +180,6 @@ function AccountLookup({ tr, carrierId, mode = 'lookup', onCancel, onChangeCarri
   };
 
   const press = (k) => {
-    if (k === 'clr') { setPhone(''); return; }
     if (k === 'del') setPhone((p) => p.slice(0, -1));
     else if (phone.length < 10) setPhone((p) => p + k);
   };
@@ -287,11 +286,11 @@ function AccountLookup({ tr, carrierId, mode = 'lookup', onCancel, onChangeCarri
             <h3 className="text-[16px] font-bold tracking-tight-2 text-text-1 mb-1">{tr.alSelectCarrier}</h3>
             <div className="text-[12px] text-text-2 mb-4">{tr.alCarrierPick}</div>
             <div className="grid grid-cols-3 gap-3">
-              {CARRIERS.map((c) => {
-                const cs = c.comingSoon || c.id === 'spectrum' || c.id === 'tracfone';
+              {CARRIERS.filter(c => !c.paymentOnly).map((c) => {
+                const cs = c.comingSoon;
                 return (
                   <button key={c.id}
-                    onClick={() => { if (cs) return; if (c.id === 'cricket' && onCricket) { onCricket(); return; } if (c.id === 'genmobile' && onGenMobile) { onGenMobile(); return; } setCarrier(c.id); setStage('lookup'); }}
+                    onClick={() => { if (cs) return; if (c.id === 'cricket' && onCricket) { onCricket(); return; } if (c.id === 'genmobile' && onGen) { onGen(); return; } if (c.id === 'verizon' && onVerizon) { onVerizon(); return; } setCarrier(c.id); setStage('lookup'); }}
                     aria-disabled={cs || undefined}
                     className={
                       'relative p-5 rounded-xl border bg-surface text-left transition-all flex flex-col items-center justify-center gap-2 min-h-[120px] ' +
@@ -335,8 +334,8 @@ function AccountLookup({ tr, carrierId, mode = 'lookup', onCancel, onChangeCarri
 
               {/* Keypad */}
               <div className="grid grid-cols-3 gap-2 w-[260px]">
-                {['1','2','3','4','5','6','7','8','9','clr',0,'del'].map((k, i) => {
-                  if (k === 'clr') return <KeypadClearKey key={i} onClick={() => press('clr')} disabled={!phone} />;
+                {['1','2','3','4','5','6','7','8','9','',0,'del'].map((k, i) => {
+                  if (k === '') return <div key={i} />;
                   if (k === 'del') return (
                     <button key={i} onClick={() => press('del')}
                       className="h-[60px] rounded-xl bg-surface-2 border border-border-soft text-text-2 grid place-items-center hover:bg-qp-red/10 hover:border-qp-red/40 hover:text-qp-red active:translate-y-px transition-all">

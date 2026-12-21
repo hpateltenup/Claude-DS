@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="./_runtime/open-from-disk.js" data-key="565e88bd-fced-4a80-b2bf-b92de4d3c911" data-libraries="react react-dom babel"></script>
+<head><script src="./_runtime/open-from-disk.js" data-key="3db2ca6a-0388-4ff5-a135-49bbec009afe" data-libraries="react react-dom babel"></script>
 <meta charset="utf-8" />
 <title>QPAY POS</title>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -155,13 +155,15 @@
   [data-theme="dark"] .text-qp-orange{color:#F2865C}
   [data-theme="dark"] .text-\[\#8A6A00\]{color:#E9B85C}
   [data-theme="dark"] [style*="8A6A00"]{color:#E9B85C!important}
+  input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,input:-webkit-autofill:active,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px var(--surface,#fff) inset!important;box-shadow:0 0 0 1000px var(--surface,#fff) inset!important;-webkit-text-fill-color:var(--text,#181812)!important;caret-color:var(--text,#181812);transition:background-color 9999s ease-out 0s}
+  input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px var(--surface,#fff) inset,0 0 0 2px rgba(185,35,29,0.12)!important}
+  input:autofill{background-color:var(--surface,#fff)!important}
 </style>
 
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<script src="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/_ds_bundle.js"></script>
-<script src="image-slot.js"></script>
+<script src="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/_ds_bundle.js?v=1207o"></script>
 </head>
 <body>
   <div class="fixed inset-0 grid place-items-center overflow-hidden" style="background: radial-gradient(ellipse at center, #222 0%, #0b0b08 100%);">
@@ -172,7 +174,7 @@
   </div>
 
   <script type="text/babel" src="icons.jsx"></script>
-  <script type="text/babel" src="data.jsx"></script>
+  <script type="text/babel" src="data.jsx?v=1217r"></script>
   <script type="text/babel" src="inventory-store.jsx"></script>
   <script type="text/babel" src="ui.jsx"></script>
   <script type="text/babel" src="inventory-add-modal.jsx"></script>
@@ -180,45 +182,42 @@
   <script type="text/babel" src="smartpay-cart-drawer.jsx"></script>
   <script type="text/babel" src="shell.jsx"></script>
   <script type="text/babel" src="home.jsx"></script>
-  <script type="text/babel" src="carrierhub.jsx"></script>
+  <script type="text/babel" src="carrierhub.jsx?v=1217r"></script>
   <script type="text/babel" src="refill.jsx"></script>
-  <script type="text/babel" src="accountlookup.jsx"></script>
+  <script type="text/babel" src="accountlookup.jsx?v=1217s"></script>
   <script type="text/babel" src="servicepay.jsx"></script>
   <script type="text/babel" src="smartpay-2.jsx"></script>
   <script type="text/babel" src="smartpay-activation.jsx"></script>
-  <script type="text/babel" src="activation.jsx"></script>
+  <script type="text/babel" src="activation.jsx?v=1217s"></script>
   <script type="text/babel" src="cricket-accountlookup.jsx"></script>
   <script type="text/babel" src="cricket-activation.jsx"></script>
   <script type="text/babel" src="cricket-quickpay.jsx"></script>
-  <script type="text/babel" src="ultra-quickpay-data.jsx"></script>
-  <script type="text/babel" src="ultra-quickpay-parts.jsx"></script>
-  <script type="text/babel" src="ultra-quickpay.jsx"></script>
-  <script type="text/babel" src="sp-data.jsx"></script>
-  <script type="text/babel" src="sp-parts.jsx"></script>
-  <script type="text/babel" src="sp-flow.jsx"></script>
-  <script type="text/babel" src="gm-data.jsx"></script>
-  <script type="text/babel" src="gm-parts.jsx"></script>
-  <script type="text/babel" src="gm-addons-block.jsx"></script>
-<script type="text/babel" src="gm-flow.jsx"></script>
-  <script type="text/babel" src="ga-data.jsx"></script>
-  <script type="text/babel" src="ga-parts.jsx"></script>
-  <script type="text/babel" src="ga-flow.jsx"></script>
-  <script type="text/babel" src="tf-data.jsx"></script>
-  <script type="text/babel" src="tf-parts.jsx"></script>
-  <script type="text/babel" src="tf-flow.jsx"></script>
+  <script type="text/babel" src="ultra-checkout.jsx"></script>
+  <script type="text/babel" src="ultra-pay.jsx"></script>
+  <script type="text/babel" src="charter-pay.jsx"></script>
+  <script type="text/babel" src="charter-checkout.jsx"></script>
   <script type="text/babel" src="genmobile-shared.jsx"></script>
-  <script type="text/babel" src="simple-shared.jsx"></script>
-  <script type="text/babel" src="simple-steps-a.jsx"></script>
-  <script type="text/babel" src="simple-steps-b.jsx"></script>
-  <script type="text/babel" src="simple-activation.jsx"></script>
-  <script type="text/babel" src="simple-services.jsx"></script>
-  <script type="text/babel" src="simple-services-b.jsx"></script>
-  <script type="text/babel" src="simple-quickpay.jsx"></script>
-  <script type="text/babel" src="sm-ref-parts.jsx"></script>
-  <script type="text/babel" src="tu-brands.jsx"></script>
-  <script type="text/babel" src="tu-data.jsx"></script>
-  <script type="text/babel" src="tu-parts.jsx"></script>
-  <script type="text/babel" src="tu-flow.jsx"></script>
+  <script type="text/babel" src="genmobile-activation.jsx"></script>
+  <script type="text/babel" src="genmobile-quickpay.jsx"></script>
+  <script type="text/babel" src="genmobile-account.jsx"></script>
+  <script type="text/babel" src="genmobile-services.jsx"></script>
+  <script type="text/babel" src="genmobile-checkout.jsx"></script>
+  <script type="text/babel" src="verizon-shared.jsx"></script>
+  <script type="text/babel" src="verizon-activation.jsx?v=1214vz"></script>
+  <script type="text/babel" src="verizon-accountlookup.jsx"></script>
+  <script type="text/babel" src="verizon-checkout.jsx?v=1214vz3"></script>
+  <script type="text/babel" src="simple-shared.jsx?v=1217p"></script>
+  <script type="text/babel" src="simple-steps-a.jsx?v=1215n1"></script>
+  <script type="text/babel" src="simple-steps-b.jsx?v=1214b"></script>
+  <script type="text/babel" src="simple-activation.jsx?v=1221a"></script>
+  <script type="text/babel" src="simple-services.jsx?v=1221a"></script>
+  <script type="text/babel" src="simple-services-b.jsx?v=1215n1"></script>
+  <script type="text/babel" src="simple-quickpay.jsx?v=1221a"></script>
+  <script type="text/babel" src="sm-ref-parts.jsx?v=1209k"></script>
+  <script type="text/babel" src="tf-data.jsx?v=1221a"></script>
+  <script type="text/babel" src="tf-flow.jsx?v=1221e"></script>
+  <script type="text/babel" src="tf-lookup.jsx?v=1221i"></script>
+  <script type="text/babel" src="tf-broadband.jsx?v=1221e"></script>
   <script type="text/babel" src="bulk-activation-redesign-c.jsx"></script>
   <script type="text/babel" src="billpay.jsx"></script>
   <script type="text/babel" src="spifd-inv-data.jsx"></script>
@@ -229,19 +228,14 @@
   <script type="text/babel" src="spifd-inv-tweaks.jsx"></script>
   <script type="text/babel" src="spifd-inv-app.jsx"></script>
   <script type="text/babel" src="pending-orders.jsx"></script>
-  <script type="text/babel" src="invoices.jsx"></script>
-  <script type="text/babel" src="invoice-detail.jsx"></script>
+  <script type="text/babel" src="invoices.jsx?v=1214vz"></script>
+  <script type="text/babel" src="invoice-detail.jsx?v=1214vz2"></script>
   <script type="text/babel" src="transactions.jsx"></script>
-  <script type="text/babel" src="user-preference.jsx"></script>
+  <script type="text/babel" src="user-preference.jsx?v=1216tj2"></script>
   <script type="text/babel" src="user-preference-advanced.jsx"></script>
-  <script src="resale-forms.js"></script>
-  <script type="text/babel" src="add-store-data.jsx"></script>
-  <script type="text/babel" src="add-store-docs.jsx"></script>
-  <script type="text/babel" src="add-store-review.jsx"></script>
-  <script type="text/babel" src="add-store-flow.jsx"></script>
   <script type="text/babel" src="user-preference-c.jsx"></script>
   <script type="text/babel" src="payment.jsx"></script>
   <script type="text/babel" src="tweaks.jsx"></script>
-  <script type="text/babel" src="app.jsx"></script>
+  <script type="text/babel" src="app.jsx?v=1221b"></script>
 </body>
 </html>
