@@ -465,11 +465,11 @@ function TracfoneBroadband({ tr, showTweaksBtn, onCancel, onChangeCarrier, onAdd
                 {plans.map(p => (
                   <div key={p.id} role="radio" aria-checked={plan && plan.id === p.id} tabIndex={0} className="relative h-full rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-qp-red/40"
                     onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickPlan(p); } }}>
-                    {plans.length === 1 && <span className="absolute -top-2.5 left-4 z-10 px-2 h-5 inline-flex items-center rounded-full bg-qp-sage text-white text-[10px] font-bold uppercase tracking-[0.06em]">Available Now</span>}
                     {/* Shared plan card; details as legacy §6.3 — 1 plan: Network tier title, "/ mo", Data + Product; 2+: plan name, "/ n days", no specs. */}
                     <div className="h-full"><window.PlanCardDetailed plan={plans.length === 1
                         ? { id: p.id, name: tfbbNet(p) ? 'Network ' + tfbbNet(p) + ' Home Internet' : p.name, price: p.price, perLabel: tfbbTerm(p), perks: p.abbreviatedDescription, stats: [['Data', tfbbData(p)], ['Product', p.name]] }
                         : { id: p.id, name: p.name, price: p.price, perLabel: '/ ' + (p.serviceDays || 30) + ' days', perks: p.abbreviatedDescription, stats: [] }}
+                      notes={[plans.length === 1 ? 'Available now' : '']}
                       selected={!!plan && plan.id === p.id} onSelect={() => pickPlan(p)} onDetails={() => setDetails(p)} /></div>
                   </div>
                 ))}

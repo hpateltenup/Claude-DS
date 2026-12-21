@@ -305,7 +305,13 @@ function SmServiceInner({ tr, kind: kind0, showTweaksBtn, onHome, onCancel, onCh
     if (k === 'numberChange' && confirmed !== true) return setNcAsk({ yes: () => { setNcAsk(null); openSvc(k, idx, true); }, no: () => setNcAsk(null) });
     setKind(k); setLineIdx(idx); setFromAccount(true); setStage(SM_SVC[k].noVerify || verified ? firstSvc(k) : 'verify'); };
   const toAccount = () => { setKind('accountLookup'); setFromAccount(false); setStage('account'); };
-  const leave = () => (fromAccount ? toAccount() : setStage('lookup'));
+  // Back from a service's first step = the screen before it, as Tracfone: the account page when it was opened from there;
+  // from its own tile the VERIFY screen (code entry again), or LOOKUP when VERIFY was skipped (past due / no-verify service).
+  const leave = () => {
+    if (fromAccount) return toAccount();
+    if (noVerify) return setStage('lookup');
+    setVerified(false); verifyScreen(); setStage('verify');
+  };
   // Reactivation opens inside the account page on one line (§9.1); kept here so the Tweaks know when it's open.
   const [reLine, setReLine] = React.useState(null);
   // Tweaks · Add Line "Reactivation / Device Upgrade open" (Add Line spec §7): On = Reactivation on the first inactive
@@ -628,8 +634,8 @@ function SmAccountView({ acct, tw, verified, wait, bad, onBack, onNewLookup, onO
                 </div>
               )}
             </div>)}
-            {/* Main line inactive → Refill stays in place, disabled (not hidden). */}
-            {(canPay || l1Off) && <BtnPrimary disabled={!canPay} onClick={onPay}>{smT('Refill')}{canPay ? ' · ' + smMoney(acct.amountDue) : ''}</BtnPrimary>}
+            {/* Refill always in place: disabled (not hidden) when the main line is inactive or there's no amount due. */}
+            {<BtnPrimary disabled={!canPay} onClick={onPay}>{smT('Refill')}{canPay ? ' · ' + smMoney(acct.amountDue) : ''}</BtnPrimary>}
           </FlowFooter>
         </>
       )}

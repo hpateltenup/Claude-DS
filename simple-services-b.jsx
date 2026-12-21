@@ -78,7 +78,7 @@ function SmChangePlanStep({ s }) {
     || { id: 'cur', productCode: l1.productCode, carrierProductCode: l1.carrierProductCode, name: l1.productName || l1.productCode, amount: 0, planLenght: '30 Days', data: '', talk: 'Unlimited', text: 'Unlimited', autoPay: '', abbr: [], full: [] };
   const isChange = !!current && !!plan && current.carrierProductCode !== plan.carrierProductCode; // carrier-code rule (§7.2)
 
-  const cancel = () => { setSel(null); s.toAccount(); }; // legacy: clears the plan → account page (tile flow: Q89)
+  const cancel = () => { setSel(null); s.leave(); }; // clears the plan → the previous screen (account page, or VERIFY from the tile)
   const pay = () => s.wait('Loading...', 900, () => {
     if (tw.cpPricing === 'error') { s.bad('Request failed with status code 500'); s.bad('Validation failed'); return; }
     if (tw.cpPricing === 'noTotal') return s.bad('Validation failed');
@@ -110,11 +110,12 @@ function SmChangePlanStep({ s }) {
           {plans && list.length === 0 ? (
             <GenEmpty icon={Icon.plan} title="No Products found" />
           ) : (
-            <div className="grid grid-cols-3 gap-3 items-stretch" role="radiogroup" aria-label="Service plans">
+            <div className="grid gap-3 items-stretch" style={TF_GRID3} role="radiogroup" aria-label="Service plans">
               {list.map(p => (
                 <div key={p.id} role="radio" aria-checked={sel === p.id} tabIndex={0} className="rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-qp-red"
                   onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setSel(p.id); } }}>
-                  {card(p, { selected: sel === p.id, onSelect: () => setSel(p.id), onDetails: () => setDetails(p) })}
+                  {/* Current plan card: "This line's current plan" line, same as the reference GenMobile Change Plan. */}
+                  {card(p, { selected: sel === p.id, current: !!current && current.carrierProductCode === p.carrierProductCode, onSelect: () => setSel(p.id), onDetails: () => setDetails(p) })}
                 </div>
               ))}
             </div>
@@ -145,7 +146,8 @@ function SmChangePlanStep({ s }) {
             </div>
             <div className="w-[240px] mx-auto">
               <div className="text-center text-[11px] font-bold uppercase tracking-[0.08em] text-qp-red mb-2">{smT('Selected Plan')}</div>
-              {card(plan, { selected: true })}{/* no Full details link here — legacy hides it in the no-change case */}
+              {/* Same card as in the plan list: current-plan line + "More…" for the full details. */}
+              {card(plan, { selected: true, current: true, onDetails: () => setDetails(plan) })}
             </div>
           </>)}
           {/* Change Effective — same bar as the reference GenMobile change plan (yellow icon · label + note · DS VSelectButton). */}

@@ -30,8 +30,9 @@ function TFPlanCard({ p, selected, onSelect, onDetails, badgeRow }) {
     talk: p.talk || '-', text: p.text || '-', data: p.data || '-' };
   return (
     <div className="flex flex-col h-full">
-      {badgeRow && <div className="h-[22px] mb-1.5 flex items-end">{badge && <span className="text-[9px] font-bold uppercase tracking-[0.08em] text-qp-red bg-qp-red/10 border border-qp-red/25 rounded-full px-2 py-0.5 leading-none">{badge}</span>}</div>}
-      <div className="flex-1"><window.PlanCardDetailed plan={shape} selected={selected} onSelect={onSelect} onDetails={onDetails} /></div>
+      {/* Most popular / Annual shown as a text line inside the card (same pattern as "This line's current plan"). */}
+      <div className="flex-1"><window.PlanCardDetailed plan={shape} selected={selected} onSelect={onSelect} onDetails={onDetails}
+        notes={[badge === 'MOST POPULAR' ? 'Most popular plan' : badge === 'ANNUAL' ? 'Annual plan' : '']} /></div>
     </div>
   );
 }
