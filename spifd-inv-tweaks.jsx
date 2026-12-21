@@ -1,4 +1,4 @@
-// SPIFD Inventory — floating Tweaks bar (prototype-only flow controls).
+// SPIFD Inventory — flow controls, shown as a section of the Tweaks panel (editor's Tweaks toggle).
 // Every state the Inventory flow can be in is reachable from here, so the
 // production UI carries no demo affordances.
 
@@ -22,28 +22,9 @@ function TwRow({ label, hint, options, value, onChange }) {
 }
 
 function SpifdTweakBar({ tw, set, theme, setTheme }) {
-  const [open, setOpen] = React.useState(false);
   const isImport = tw.screen === 'import';
-
-  if (!open) {
-    return (
-      <button onClick={() => setOpen(true)} aria-expanded="false"
-        className="fixed bottom-4 left-4 md:left-[88px] z-[120] h-11 px-4 rounded-full bg-qp-black text-qp-yellow text-[12px] font-bold uppercase tracking-wider shadow-qp-lg flex items-center gap-2 hover:brightness-125 focus-visible:ring-2 focus-visible:ring-qp-red transition-all">
-        <span className="w-4 h-4 inline-flex" aria-hidden="true">{Icon.filter}</span>Flow Controls
-      </button>
-    );
-  }
-
   return (
-    <aside aria-label="Prototype flow controls"
-      className="fixed bottom-4 left-4 md:left-[88px] z-[120] w-[318px] max-w-[calc(100vw-2rem)] max-h-[min(78vh,660px)] overflow-y-auto scroll-thin bg-surface border border-border-soft rounded-2xl shadow-qp-lg p-4 anim-in">
-      <div className="flex items-center justify-between gap-2 mb-1">
-        <h2 className="text-[12px] font-bold uppercase tracking-wider text-text-3 m-0">Inventory Flow Controls</h2>
-        <button onClick={() => setOpen(false)} aria-label="Close flow controls"
-          className="w-8 h-8 grid place-items-center rounded-lg text-text-3 hover:text-text-1 hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-qp-red transition-colors">
-          <span className="w-4 h-4 inline-flex">{Icon.close}</span>
-        </button>
-      </div>
+    <TwSection title="Inventory flow controls">
       <p className="text-[11px] text-text-3 m-0 mb-1.5 leading-snug">Not part of production — a shortcut to every screen and state.</p>
       <details className="mb-1.5 rounded-lg bg-surface-2 border border-border-soft">
         <summary className="px-2.5 py-2 text-[11px] font-bold uppercase tracking-[0.08em] text-text-3 cursor-pointer focus-visible:ring-2 focus-visible:ring-qp-red rounded-lg">Demo data coverage</summary>
@@ -97,7 +78,7 @@ function SpifdTweakBar({ tw, set, theme, setTheme }) {
         <TwRow label="SKU drawer" hint="Deactivate opens the confirm-inactive drawer over the form." value={tw.sku} onChange={v => set({ sku: v })}
           options={[['closed', 'Closed'], ['add', 'Add SKU'], ['edit', 'Edit SKU'], ['inactive', 'Deactivate confirm']]} />
       )}
-    </aside>
+    </TwSection>
   );
 }
 

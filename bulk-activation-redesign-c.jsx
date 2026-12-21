@@ -139,7 +139,7 @@ const HOW_STEPS_C = [
   { t: 'Upload & review', d: 'Drop the file here, then check pass/fail before processing.' },
 ];
 
-function BulkActivationRedesignC({ onCancel, onAdd, initialStage = 'list', initialFile = null, startModal = false, allPass = false }) {
+function BulkActivationRedesignC({ onCancel, onAdd, initialStage = 'upload', initialFile = null, startModal = false, allPass = false }) {
   const baseSet = allPass ? SAMPLE_DEVICES_C_ALLPASS : SAMPLE_DEVICES_C;
   const [stage, setStage] = React.useState(initialStage);
   const [file, setFile] = React.useState(initialFile);
@@ -166,26 +166,15 @@ function BulkActivationRedesignC({ onCancel, onAdd, initialStage = 'list', initi
     setModal(true);
   };
 
-  const [listToast, setListToast] = React.useState(null);
-  if (stage === 'list') return (
-    <div className="w-full relative">
-      <FlowHead onBack={onCancel} title="Bulk Activation" sub="Activate multiple lines at once by uploading a spreadsheet." carrierId="att" />
-      <POBulkView lockCarrier="att" onUpload={() => { setStage('upload'); setFile(null); setDevices([]); }}
-        notify={(m) => { setListToast(m); clearTimeout(window.__baToast); window.__baToast = setTimeout(() => setListToast(null), 2200); }} />
-      {listToast && <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-text-1 text-bg text-[12.5px] font-semibold shadow-qp-lg">{listToast}</div>}
-    </div>
-  );
-
   const steps = [{ n: 1, label: 'UPLOAD' }, { n: 2, label: 'REVIEW' }];
   const step = stage === 'upload' ? 1 : 2;
 
   return (
-    <div className="w-full relative">
+    <div className="max-w-[1040px] mx-auto relative">
       <FlowHead
-        onBack={() => setStage('list')}
+        onBack={onCancel}
         title="Bulk Activation"
-        sub="Activate multiple lines at once by uploading a spreadsheet."
-        carrierId="att"
+        sub="Activate multiple AT&T lines in one batch — upload a device sheet, review, and process."
         step={step}
         steps={steps}
       />
@@ -260,7 +249,7 @@ function BulkActivationRedesignC({ onCancel, onAdd, initialStage = 'list', initi
             </div>
 
             <FlowFooter>
-              <BtnGhost onClick={() => setStage('list')}><span className="w-4 h-4 inline-flex">{Icon.back}</span><span>Cancel</span></BtnGhost>
+              <BtnGhost onClick={onCancel}><span className="w-4 h-4 inline-flex">{Icon.back}</span><span>Cancel</span></BtnGhost>
               <div className="flex-1" />
               <BtnPrimary disabled={!file} onClick={submit}>
                 <span>Next</span>
@@ -336,7 +325,7 @@ function BulkActivationRedesignC({ onCancel, onAdd, initialStage = 'list', initi
         </div>
       )}
 
-      {modal && <ProcessDrawerC contained={startModal} onClose={() => { setModal(false); if (!startModal) { setStage('list'); setFile(null); setDevices([]); } }} />}
+      {modal && <ProcessDrawerC contained={startModal} onClose={() => { setModal(false); if (!startModal) onCancel && onCancel(); }} />}
     </div>
   );
 }

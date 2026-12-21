@@ -2,7 +2,7 @@
 // CARRIER · DEVICE INTAKE · ACCOUNT SETUP (conditional) · DEVICE SETUP · PLAN · REVIEW → Add to cart.
 // Nothing reaches the cart until "Add to cart · <total>"; then the dealer returns to POS home.
 // API outcomes come from the Tweaks cog (spec Tweaks M1).
-function SimpleActivation({ tr, mode = 'new', account, showTweaksBtn, spApproval, setSpApproval, onCancel, onChangeCarrier, onDone, onAddStay, entry, onEntry, onAtMax }) {
+function SimpleActivation({ tr, mode = 'new', account, showTweaksBtn, spApproval, setSpApproval, onHome, onCancel, onChangeCarrier, onDone, onAddStay, entry, onEntry, onAtMax }) {
   const hotspot = mode === 'hotspot';
   const addLine = mode === 'addLine';
   const [tw, setTw] = useSmTw();
@@ -441,7 +441,7 @@ function SimpleActivation({ tr, mode = 'new', account, showTweaksBtn, spApproval
 
   return (
     <div>
-      <FlowHead onBack={() => onCancel()} title={smT(hotspot ? 'Hotspot Activation' : 'New Activation')} sub={smT(hotspot ? 'Activate a mobile hotspot device' : 'Activate a SIM or eSIM')}
+      <FlowHead onBack={() => (onHome ? onHome() : onCancel())} title={smT(hotspot ? 'Hotspot Activation' : 'New Activation')} sub={smT(hotspot ? 'Activate a mobile hotspot device' : 'Activate a SIM or eSIM')}
         step={ids.indexOf(step) + 2} steps={steps} carrierId="simple" onChangeCarrier={onChangeCarrier} tr={tr} />
       {tw.smartPayFlag && window.SmartPayActivation && <window.SmartPayActivation approval={spApproval} setApproval={setSpApproval} />}
       <FlowCard>

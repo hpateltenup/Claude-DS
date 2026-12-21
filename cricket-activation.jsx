@@ -64,7 +64,6 @@ function CricketActivation({ tr, lang, dealer, mode = 'new', prefillAccount, sho
   const [tcOpen, setTcOpen] = React.useState(false);
   const [tcAckOpen, setTcAckOpen] = React.useState(false);
   const [csaAck, setCsaAck] = React.useState(false);
-  const [mktLang, setMktLang] = React.useState('en'); // Cricket promotional messages language
   const [csaOpen, setCsaOpen] = React.useState(false);
   const [plan55Ack, setPlan55Ack] = React.useState(false);
   const [rateMsgAck, setRateMsgAck] = React.useState(false);
@@ -366,14 +365,11 @@ function CricketActivation({ tr, lang, dealer, mode = 'new', prefillAccount, sho
               <FlowSection num={3} title={L('Number Source','Origen del Número')} sub={L('New line, or porting an existing number.','Línea nueva o portabilidad de un número existente.')}>
                 <Seg options={[{value:false, label:L('New number','Número nuevo')}, {value:true, label:L('Port-in','Portabilidad')}]}
                   value={isPort} onChange={(v) => setIsPort(v)} />
-              </FlowSection>
-            </div>
-
-            {isPort && (
-              <div className="mt-5">
-                <FlowGrid>
-                  <FlowSection num={4} title={L('Current Carrier & Number','Operador y Número Actual')} sub={L('The number and carrier being ported','El número y operador a portar')}>
-                    <FieldLabel>{L('Current carrier','Operador actual')}</FieldLabel>
+                {isPort && (
+                  <div className="mt-3 grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] gap-4 anim-in">
+                    <div className="bg-surface border border-border-soft rounded-lg p-4 min-w-0">
+                      <div className="mb-3"><div className="text-[13px] font-bold tracking-tight-2 text-text-1">{L('Current Carrier & Number','Operador y Número Actual')}</div><div className="text-[11px] text-text-2 mt-0.5 leading-snug">{L('The number and carrier being ported','El número y operador a portar')}</div></div>
+                      <FieldLabel>{L('Current carrier','Operador actual')}</FieldLabel>
                     <div className="relative">
                       <select value={port.carrier} onChange={e => setPort({...port, carrier: e.target.value})}
                         className="w-full h-11 pl-3.5 pr-10 rounded-lg border border-border-soft bg-surface text-[13px] font-semibold text-text-1 appearance-none cursor-pointer focus:border-qp-red focus:ring-2 focus:ring-[rgba(185,35,29,0.12)] transition-all">
@@ -395,20 +391,20 @@ function CricketActivation({ tr, lang, dealer, mode = 'new', prefillAccount, sho
                         </div>
                       </div>
                     )}
-                  </FlowSection>
-                  <FlowSection num={5} title={L('Account Credentials','Credenciales de Cuenta')} sub={L('Required by the losing carrier to release the number.','Requerido por el operador anterior para liberar el número.')}>
-                    <FieldLabel>{L('Account billing number','Número de cuenta de facturación')}</FieldLabel>
-                    <FieldInput mono placeholder="12345678" value={port.billingAcct} onChange={e => setPort({...port, billingAcct: e.target.value.replace(/[^a-zA-Z0-9]/g,'')})} />
-                    <FieldLabel className="mt-3">{L('Last 4 of SSN','Últimos 4 del SSN')}</FieldLabel>
-                    <FieldInput mono placeholder="1234" value={port.ssn} onChange={e => setPort({...port, ssn: e.target.value.replace(/\D/g,'').slice(0,4)})} />
-                    <FieldLabel className="mt-3">{L('Pin number','Número de PIN')}</FieldLabel>
-                    <FieldInput mono placeholder="••••••" value={port.pin} onChange={e => setPort({...port, pin: e.target.value.replace(/[^a-zA-Z0-9]/g,'')})} />
-                    <FieldLabel className="mt-3">{L('Port-In ZIP Code','Código Postal de Portabilidad')}</FieldLabel>
-                    <FieldInput mono placeholder="33135" value={port.zip} onChange={e => setPort({...port, zip: e.target.value.replace(/\D/g,'').slice(0,5)})} />
-                  </FlowSection>
-                </FlowGrid>
-              </div>
-            )}
+                    </div>
+                    <div className="bg-surface border border-border-soft rounded-lg p-4 min-w-0">
+                      <div className="mb-3"><div className="text-[13px] font-bold tracking-tight-2 text-text-1">{L('Account Credentials','Credenciales de Cuenta')}</div><div className="text-[11px] text-text-2 mt-0.5 leading-snug">{L('Required by the losing carrier to release the number.','Requerido por el operador anterior para liberar el número.')}</div></div>
+                      <div className="grid grid-cols-2 gap-x-3 gap-y-3">
+                      <div className="min-w-0"><FieldLabel>{L('Account billing number','Número de cuenta de facturación')}</FieldLabel><FieldInput mono placeholder="12345678" value={port.billingAcct} onChange={e => setPort({...port, billingAcct: e.target.value.replace(/[^a-zA-Z0-9]/g,'')})} /></div>
+                      <div className="min-w-0"><FieldLabel>{L('Last 4 of SSN','Últimos 4 del SSN')}</FieldLabel><FieldInput mono placeholder="1234" value={port.ssn} onChange={e => setPort({...port, ssn: e.target.value.replace(/\D/g,'').slice(0,4)})} /></div>
+                      <div className="min-w-0"><FieldLabel>{L('Pin number','Número de PIN')}</FieldLabel><FieldInput mono placeholder="••••••" value={port.pin} onChange={e => setPort({...port, pin: e.target.value.replace(/[^a-zA-Z0-9]/g,'')})} /></div>
+                      <div className="min-w-0"><FieldLabel>{L('Port-In ZIP Code','Código Postal de Portabilidad')}</FieldLabel><FieldInput mono placeholder="33135" value={port.zip} onChange={e => setPort({...port, zip: e.target.value.replace(/\D/g,'').slice(0,5)})} /></div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </FlowSection>
+            </div>
           </div>
         )}
 
@@ -504,19 +500,6 @@ function CricketActivation({ tr, lang, dealer, mode = 'new', prefillAccount, sho
                 </div>
               </div>
               <Seg options={[{value:false, label:L('No','No')}, {value:true, label:L('Yes','Sí')}]} value={autopay} onChange={(v) => { setAutopay(v); if (v) setToast({ kind: 'success', msg: L('AUTOPAY ENROLLMENT. Customer will receive a link from Cricket on their device to Enroll.','INSCRIPCIÓN A AUTOPAY. El cliente recibirá un enlace de Cricket en su dispositivo para inscribirse.') }); }} />
-            </div>
-
-            <div className="flex items-center justify-between gap-3 flex-wrap bg-surface-2 border border-border-soft rounded-xl px-4 py-3 mb-4">
-              <div className="min-w-0">
-                <span id="cra-mkt-lang-lbl" className="block text-[13px] font-semibold text-text-1">{L('Promotional messages','Mensajes promocionales')}</span>
-                <span className="block text-[11.5px] text-text-2 mt-0.5">{L('Language for Cricket offers and promotions','Idioma para ofertas y promociones de Cricket')}</span>
-              </div>
-              <div className="w-[160px] flex-shrink-0" aria-labelledby="cra-mkt-lang-lbl">
-                {React.createElement(window.QpayDesignSystem_d083ea.VSelect, {
-                  options: [{ value: 'en', label: L('English','Inglés') }, { value: 'es', label: L('Spanish','Español') }],
-                  modelValue: mktLang, onChange: (v) => setMktLang(v || 'en'), fluid: true, ariaLabel: L('Promotional messages language','Idioma de mensajes promocionales')
-                })}
-              </div>
             </div>
 
             <Disclosure review acked={tcAck} onAck={setTcAck} terms={L('Terms & Conditions','Términos y Condiciones')} onTerms={() => setTcOpen(true)}
@@ -640,20 +623,7 @@ function CricketActivation({ tr, lang, dealer, mode = 'new', prefillAccount, sho
         </div>
       )}
 
-      {showTweaksBtn && (
-      <button onClick={() => setTwOpen(v => !v)} title="Cricket Activation flows"
-        className="absolute bottom-4 right-4 z-[65] w-11 h-11 rounded-full bg-qp-black text-qp-yellow shadow-qp-lg grid place-items-center hover:brightness-110 transition-all">
-        <span className="w-5 h-5 inline-flex">{Icon.settings}</span>
-      </button>
-      )}
-      {twOpen && (
-        <div className="absolute bottom-[70px] right-4 z-[65] w-[300px] bg-surface border border-border-soft rounded-2xl shadow-qp-lg p-4 anim-in">
-          <div className="flex items-center justify-between mb-3">
-            <h5 className="text-[12px] font-bold uppercase tracking-wider text-text-3 m-0">{L('Cricket Activation flows','Flujos de Activación Cricket')}</h5>
-            <button onClick={() => setTwOpen(false)} className="w-6 h-6 grid place-items-center text-text-3 hover:text-text-1 rounded">
-              <span className="w-4 h-4 inline-flex">{Icon.close}</span>
-            </button>
-          </div>
+      <TwSection title={L('Cricket Activation flows','Flujos de Activación Cricket')}>
 
           <div className="flex items-start justify-between py-1.5 gap-3">
             <div className="min-w-0">
@@ -693,8 +663,7 @@ function CricketActivation({ tr, lang, dealer, mode = 'new', prefillAccount, sho
             <div className="text-[13px] font-semibold text-text-1">{L('Multi-line limit','L\u00edmite de l\u00edneas')}</div>
             <div className="text-[11px] text-text-2 mt-0.5 leading-snug">{L('Not a toggle \u2014 built-in behavior. Up to 9 lines per order; the line counter appears on Step 3 \u2014 Device once the first line is added, and "Add another line" disables at the cap. The 10th attempt shows a VToast (danger severity) with the max-lines message.','No es un interruptor \u2014 comportamiento incorporado. Hasta 9 l\u00edneas por pedido; el contador aparece en el Paso 3 \u2014 Equipo despu\u00e9s de agregar la primera l\u00ednea, y "Agregar otra l\u00ednea" se deshabilita al llegar al l\u00edmite. El d\u00e9cimo intento muestra un VToast (severidad danger) con el mensaje de l\u00edmite.')}</div>
           </div>
-        </div>
-      )}
+      </TwSection>
     </div>
   );
 }

@@ -3,7 +3,7 @@
 // the carrier explicitly before entering the phone number. If a carrier
 // is pre-selected (e.g. coming from a Carrier Hub link), step 1 is skipped.
 
-function Refill({ tr, carrierId, planId, title, sub, onCancel, onChangeCarrier, onAdd }) {
+function Refill({ tr, carrierId, planId, title, sub, onCancel, onChangeCarrier, onAdd, onGen }) {
   const [carrier, setCarrier] = React.useState(carrierId || null);
   const [phone, setPhone] = React.useState('');
   const [plan, setPlan] = React.useState(null);
@@ -22,7 +22,6 @@ function Refill({ tr, carrierId, planId, title, sub, onCancel, onChangeCarrier, 
   React.useEffect(() => { setPlan(null); }, [carrier]);
 
   const press = (k) => {
-    if (k === 'clr') { setPhone(''); return; }
     if (k === 'del') setPhone(p => p.slice(0, -1));
     else if (phone.length < 10) setPhone(p => p + k);
   };
@@ -79,11 +78,11 @@ function Refill({ tr, carrierId, planId, title, sub, onCancel, onChangeCarrier, 
             <h3 className="text-[16px] font-bold tracking-tight-2 text-text-1 mb-1">Select Carrier</h3>
             <div className="text-[12px] text-text-2 mb-4">Pick the wireless carrier for this refill.</div>
             <div className="grid grid-cols-3 gap-3">
-              {CARRIERS.map(c => {
-                const cs = c.comingSoon || c.id === 'spectrum' || c.id === 'tracfone';
+              {CARRIERS.filter(c => !c.paymentOnly).map(c => {
+                const cs = c.comingSoon;
                 return (
                   <button key={c.id}
-                    onClick={() => { if (!cs) setCarrier(c.id); }}
+                    onClick={() => { if (cs) return; if (c.id === 'genmobile' && onGen) { onGen(); return; } setCarrier(c.id); }}
                     aria-disabled={cs || undefined}
                     className={
                       'relative p-5 rounded-xl border bg-surface text-left transition-all flex flex-col items-center justify-center gap-2 min-h-[120px] ' +
@@ -144,8 +143,8 @@ function Refill({ tr, carrierId, planId, title, sub, onCancel, onChangeCarrier, 
 
               {/* Keypad */}
               <div className="grid grid-cols-3 gap-2 w-[260px]">
-                {['1','2','3','4','5','6','7','8','9','clr',0,'del'].map((k, i) => {
-                  if (k === 'clr') return <KeypadClearKey key={i} onClick={() => press('clr')} disabled={!phone} />;
+                {['1','2','3','4','5','6','7','8','9','',0,'del'].map((k, i) => {
+                  if (k === '') return <div key={i} />;
                   if (k === 'del') return (
                     <button key={i}
                       onClick={() => press('del')}

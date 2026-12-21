@@ -1,12 +1,8 @@
 // SPIFD Inventory — SKU Management + SkuForm dialog
 
 function SkuManagementView({ skus, upsertSku, demo, preset = 'closed', onCloseForm }) {
-  const DS = window.QpayDesignSystem_d083ea || {}; // the status filter uses the design system's VSelect
   const toast = useToast();
   const [status, setStatus] = React.useState(3); // 3 Active | 2 Inactive | 0 All
-  const [statusMenuOpen, setStatusMenuOpen] = React.useState(false);
-  const [statusSelectOpen, setStatusSelectOpen] = React.useState(false);
-  const STATUS_OPTS = [[3, 'Active'], [2, 'Inactive'], [0, 'All']];
   const [q, setQ] = React.useState('');
   const [editing, setEditing] = React.useState(preset === 'add' ? {} : (preset === 'edit' || preset === 'inactive') ? (skus[0] || {}) : null);
   const [state, setState] = React.useState('loading');
@@ -81,46 +77,17 @@ function SkuManagementView({ skus, upsertSku, demo, preset = 'closed', onCloseFo
           <div className="relative flex-1 min-w-[200px]">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 inline-flex text-text-3 pointer-events-none" aria-hidden="true">{Icon.search}</span>
             <input aria-label="Search SKU catalog" value={q} onChange={e => { setQ(e.target.value); setPage(1); }}
-              placeholder="Search SKU or description" className={invFilterCls + ' w-full pl-9'} />
+              placeholder="Search SKU code or description" className={invFilterCls + ' w-full pl-9'} />
           </div>
-          <div className="relative inline-flex flex-shrink-0">
-            {statusMenuOpen && (<div className="fixed inset-0 z-40" onClick={() => { setStatusMenuOpen(false); setStatusSelectOpen(false); }} />)}
-            <button onClick={() => setStatusMenuOpen(o => !o)} aria-expanded={statusMenuOpen} aria-label="Filter by status"
-              className={'h-11 w-11 rounded-lg border flex items-center justify-center transition-colors ' + (status !== 3 ? 'border-qp-red text-qp-red bg-qp-red/5' : 'border-border-soft text-text-2 hover:text-text-1 hover:bg-surface-2')}>
-              <span className="w-4 h-4 inline-flex">{Icon.filter}</span>
-            </button>
-            {statusMenuOpen && (
-              <div className="absolute z-50 top-full mt-2 right-0 w-64 bg-surface border border-border-soft rounded-xl shadow-qp-lg p-4 anim-in">
-                <h6 className="text-[14px] font-bold text-text-1 m-0 mb-3">Filters</h6>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-text-3 mb-1.5">Status</div>
-                <div className="relative">
-                  {DS.VSelect ? React.createElement(DS.VSelect, {
-                    options: STATUS_OPTS.map(([v, label]) => ({ label, value: v })),
-                    modelValue: status, fluid: true,
-                    onChange: v => { setStatus(v); setStatusMenuOpen(false); },
-                  }) : (
-                  <>
-                  <button onClick={() => setStatusSelectOpen(o => !o)} aria-expanded={statusSelectOpen}
-                    className={'w-full h-11 px-3 rounded-lg border bg-surface text-[13px] font-semibold text-text-1 flex items-center justify-between transition-colors ' + (statusSelectOpen ? 'border-qp-red' : 'border-border-soft')}>
-                    {STATUS_OPTS.find(o => o[0] === status)?.[1]}
-                    <span className={'w-3.5 h-3.5 inline-flex text-text-3 transition-transform ' + (statusSelectOpen ? 'rotate-180' : '')}>{Icon.chevronDown || Icon.chevron}</span>
-                  </button>
-                  {statusSelectOpen && (
-                    <div className="absolute z-10 top-full mt-1.5 left-0 right-0 bg-surface border border-border-soft rounded-xl shadow-qp-lg overflow-hidden anim-in">
-                      {STATUS_OPTS.map(([v, label]) => (
-                        <button key={v} onClick={() => { setStatus(v); setStatusSelectOpen(false); setStatusMenuOpen(false); }}
-                          className={'w-full flex items-center justify-between gap-2 px-3.5 py-2.5 text-[13px] font-semibold text-left transition-colors ' + (status === v ? 'text-qp-red bg-qp-red/10' : 'text-text-1 hover:bg-surface-2')}>
-                          {label}{status === v && <span className="w-3.5 h-3.5 inline-flex">{Icon.check}</span>}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                  </>
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
+          <select aria-label="SKU status filter" value={status} onChange={e => setStatus(+e.target.value)} className={invFilterCls}>
+            <option value={3}>Active</option>
+            <option value={2}>Inactive</option>
+            <option value={0}>All statuses</option>
+          </select>
+          <button onClick={() => setEditing({})}
+            className="h-11 px-4 rounded-lg bg-qp-red text-white text-[12.5px] font-bold shadow-qp-btn hover:brightness-95 active:translate-y-px focus-visible:ring-2 focus-visible:ring-qp-red transition-all flex items-center gap-1.5 flex-shrink-0">
+            <span className="w-4 h-4 inline-flex">{Icon.plus}</span>Add SKU
+          </button>
         </div>
 
         {/* Desktop table */}
@@ -280,7 +247,7 @@ function SkuFormDialog({ sku, presetConfirm = false, onClose, onSave }) {
             <input id="f-cost" inputMode="decimal" value={f.cost} onBlur={() => setTouched(t => ({ ...t, cost: 1 }))}
               onChange={e => set('cost', e.target.value.replace(/[^0-9.]/g, ''))} placeholder="0.00" className={invInputCls + ' font-mono tabular-nums'} />
           </InvField>
-          <InvField label="SALE PRICE" htmlFor="f-min">
+          <InvField label="Min price" htmlFor="f-min">
             <input id="f-min" inputMode="decimal" value={f.minPrice} onChange={e => set('minPrice', e.target.value.replace(/[^0-9.]/g, ''))} placeholder="0.00" className={invInputCls + ' font-mono tabular-nums'} />
           </InvField>
           <InvField label="UPC" htmlFor="f-upc">
@@ -291,6 +258,10 @@ function SkuFormDialog({ sku, presetConfirm = false, onClose, onSave }) {
               {SPIFD_STATUSES.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
             </select>
           </InvField>
+          <div className="min-[560px]:col-span-2 grid grid-cols-1 min-[560px]:grid-cols-2 gap-3">
+            <InvSwitch id="f-disc" checked={f.discountFlag} onChange={v => set('discountFlag', v)} label="Discount allowed" sub="Cashiers may discount this item." />
+            <InvSwitch id="f-nonrev" checked={f.nonRevenueFlag} onChange={v => set('nonRevenueFlag', v)} label="Non-revenue" sub="Excluded from revenue reporting." />
+          </div>
         </div>
 
         <div className="mt-6 pt-5 border-t border-border-soft">

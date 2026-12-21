@@ -1,0 +1,107 @@
+{
+    "customerID": 6675160,
+    "enrollmentId": "A7815918",
+    "carrier": "DISHATT",
+    "carrierProductCode": "112",
+    "currentPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+    "deviceImei": "356835115491143",
+    "dataBalance": "35840.0",
+    "planExpiracionDate": "2025-02-05 03:00:00",
+    "stackedPlanList": [
+        {
+            "oldPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "newPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "planEffectiveDate": "2025-02-05 03:00:00",
+            "planChangeMode": "On Expiry",
+            "requestId": "11300696",
+            "planExpirationDate": "2025-03-08"
+        },
+        {
+            "oldPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "newPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "planEffectiveDate": "2025-03-08 03:00:00",
+            "planChangeMode": "On Expiry",
+            "requestId": "11300698",
+            "planExpirationDate": "2025-04-08"
+        },
+        {
+            "oldPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "newPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "planEffectiveDate": "2025-04-08 03:00:00",
+            "planChangeMode": "On Expiry",
+            "requestId": "11300700",
+            "planExpirationDate": "2025-05-09"
+        },
+        {
+            "oldPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "newPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "planEffectiveDate": "2025-05-09 03:00:00",
+            "planChangeMode": "On Expiry",
+            "requestId": "11300702",
+            "planExpirationDate": "2025-06-09"
+        },
+        {
+            "oldPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "newPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "planEffectiveDate": "2025-06-09 03:00:00",
+            "planChangeMode": "On Expiry",
+            "requestId": "11300704",
+            "planExpirationDate": "2025-07-10"
+        },
+        {
+            "oldPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "newPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "planEffectiveDate": "2025-07-10 03:00:00",
+            "planChangeMode": "On Expiry",
+            "requestId": "11300706",
+            "planExpirationDate": "2025-08-10"
+        },
+        {
+            "oldPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "newPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "planEffectiveDate": "2025-08-10 03:00:00",
+            "planChangeMode": "On Expiry",
+            "requestId": "11300708",
+            "planExpirationDate": "2025-09-10"
+        },
+        {
+            "oldPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "newPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "planEffectiveDate": "2025-09-10 03:00:00",
+            "planChangeMode": "On Expiry",
+            "requestId": "11300710",
+            "planExpirationDate": "2025-10-11"
+        },
+        {
+            "oldPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "newPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+            "planEffectiveDate": "2025-10-11 03:00:00",
+            "planChangeMode": "On Expiry",
+            "requestId": "11300712",
+            "planExpirationDate": "2025-11-11"
+        }
+    ],
+    "lastStackedPlan": {
+        "oldPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+        "newPlan": "$50 Plan - Unlimited Data (10GB Hotspot)",
+        "planEffectiveDate": "2025-10-11 03:00:00",
+        "planChangeMode": "On Expiry",
+        "requestId": "11300712",
+        "planExpirationDate": "2025-11-11"
+    },
+    "advanceMonths": 9,
+    "firstName": "EDJ",
+    "lastName": "GONZALEZ",
+    "sim": "89014102333792814052",
+    "phoneNumber": "3234924329",
+    "secretInformation": {
+        "accountPassword": "3281"
+    },
+    "lastBillAmount": "550.00",
+    "disconnectDate": "",
+    "dueAmount": "",
+    "accountNumber": "6675160",
+    "pin": null,
+    "accountLineStatusStatus": "Inactive",
+    "accountStatus": "Active"
+}

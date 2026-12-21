@@ -92,14 +92,14 @@ function UPCHub({ unlocked, onOpen, onShortcut, onLock }) {
 }
 
 // ── Detail screen wrapper: back control + section body ───────────────
-function UPCDetail({ id, unlocked, onUnlock, onBack, notify, onAddStore }) {
+function UPCDetail({ id, unlocked, onUnlock, onBack, notify }) {
   const meta = UPC_META[id];
   const isAdvanced = ['security', 'receipts', 'clover'].includes(id);
   const showGate = isAdvanced && !unlocked;
   const body = () => {
     if (showGate) return <UnlockGate onUnlock={onUnlock} />;
     switch (id) {
-      case 'stores':   return <StoresSection onAddStore={onAddStore} />;
+      case 'stores':   return <StoresSection />;
       case 'profile':  return <ProfileSection notify={notify} />;
       case 'password': return <PasswordSection notify={notify} />;
       case 'security': return <SecuritySection notify={notify} />;
@@ -122,21 +122,14 @@ function UserPreferenceC({ onCancel }) {
 
   const meta = active ? UPC_META[active] : null;
 
-  if (active === 'addStore') return (
-    <div>
-      <AddStoreFlow onBack={() => setActive('stores')} />
-      <Toast msg={toast?.msg} tone={toast?.tone} />
-    </div>
-  );
-
   return (
-    <div>
+    <div className="max-w-[1120px] mx-auto">
       <FlowHead onBack={active ? () => setActive(null) : (onCancel || null)}
         title={meta ? meta.label : 'User Preferences'}
         sub={meta ? meta.desc : 'Choose a category to manage your account, security, receipts, and payment terminals.'} />
 
       {active
-        ? <UPCDetail id={active} unlocked={unlocked} onBack={() => setActive(null)} onAddStore={() => setActive('addStore')}
+        ? <UPCDetail id={active} unlocked={unlocked} onBack={() => setActive(null)}
             onUnlock={() => { setUnlocked(true); notify('Advanced settings unlocked.'); }} notify={notify} />
         : <UPCHub unlocked={unlocked}
             onOpen={(id) => setActive(id)}

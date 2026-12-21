@@ -70,14 +70,12 @@ function SkuLookupField({ inputRef, query, setQuery, open, setOpen, onPick }) {
   );
 }
 
-function ManualImportView({ staged, setStaged, onIntake, intakeError, clearIntakeError, preset = {}, onCloseUpload, onCloseConfirm, onBack }) {
+function ManualImportView({ staged, setStaged, onIntake, intakeError, clearIntakeError, preset = {}, onCloseUpload, onCloseConfirm }) {
   const toast = useToast();
-  const DS = window.QpayDesignSystem_d083ea || {};
   const presetSku = (preset.stage && preset.stage !== 'lookup')
     ? SPIFD_SKUS.find(x => x.carrierSKUTypeID === (preset.stage === 'serial' ? 1 : preset.stage === 'nonserial' ? 2 : 3)) || null
     : null;
   const [step, setStep] = React.useState(presetSku ? 2 : 1);
-  const [tab, setTab] = React.useState('serial'); // serial | nonserial
   const [lookup, setLookup] = React.useState(presetSku); // resolved SKU
   const [skuQuery, setSkuQuery] = React.useState('');
   const [skuOpen, setSkuOpen] = React.useState(false);
@@ -178,38 +176,17 @@ function ManualImportView({ staged, setStaged, onIntake, intakeError, clearIntak
   return (
     <>
       <div className="flex flex-col gap-5">
-        {DS.VFlowHead ? (
-          <div className="relative">
-            {React.createElement(DS.VFlowHead, { title: 'Add stock to this branch', sub: 'Look up units one at a time, or upload a CSV.', showBack: true, onBack })}
-            <button onClick={onBack} aria-label="Back to inventory list" className="absolute left-0 top-0 w-11 h-11 z-10" style={{ background: 'transparent' }} />
+        <div className="bg-surface border border-border-soft rounded-2xl shadow-qp-sm p-3.5 flex items-center gap-3.5">
+          <div className="min-w-0 flex-1">
+            <div className="text-[13px] font-bold text-text-1">Add stock to this branch</div>
+            <div className="text-[11.5px] text-text-2">Look up units one at a time, or upload a CSV.</div>
           </div>
-        ) : (
-        <div className="flex items-center gap-3">
-          <button onClick={onBack} aria-label="Back" className="w-11 h-11 rounded-full bg-surface border border-border-soft flex items-center justify-center text-text-1 hover:bg-surface-2 transition-colors flex-shrink-0">
-            <span className="w-4 h-4 inline-flex">{Icon.back}</span>
-          </button>
-          <div className="min-w-0">
-            <h2 className="text-[18px] sm:text-[20px] font-bold tracking-tight-2 text-text-1 m-0 leading-tight">Add stock to this branch</h2>
-            <p className="text-[12.5px] text-text-2 m-0 mt-0.5">Look up units one at a time, or upload a CSV.</p>
-          </div>
-        </div>
-        )}
-
-        <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex gap-1 p-1 bg-surface-2 border border-border-soft rounded-xl w-fit">
-            {[['serial', 'Serialized'], ['nonserial', 'Non-Serialized']].map(([id, label]) => (
-              <button key={id} onClick={() => setTab(id)}
-                className={'h-11 px-4 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-colors ' + (totalCount > 0 && tab === id ? 'bg-surface text-text-1 shadow-qp-sm' : 'text-text-2 hover:text-text-1')}>{label}</button>
-            ))}
-          </div>
-          <div className="ml-auto flex items-center gap-2">
-            <BtnGhost onClick={() => setUploader(true)} className="border border-border-soft bg-surface !h-11 !px-4 flex-shrink-0">
-              <span className="w-4 h-4 inline-flex mr-1.5">{Icon.upload}</span>Batch import
-            </BtnGhost>
-            <BtnPrimary onClick={() => setManualOpen(true)} className="!h-11 !px-4 flex-shrink-0">
-              <span className="w-4 h-4 inline-flex mr-1.5">{Icon.plus}</span>Add manually
-            </BtnPrimary>
-          </div>
+          <BtnGhost onClick={() => setUploader(true)} className="border border-border-soft bg-surface !h-9 !px-4 flex-shrink-0">
+            <span className="w-4 h-4 inline-flex mr-1.5">{Icon.upload}</span>Batch import
+          </BtnGhost>
+          <BtnPrimary onClick={() => setManualOpen(true)} className="!h-9 !px-4 flex-shrink-0">
+            <span className="w-4 h-4 inline-flex mr-1.5">{Icon.plus}</span>Add manually
+          </BtnPrimary>
         </div>
 
         {intakeError && (
@@ -228,52 +205,40 @@ function ManualImportView({ staged, setStaged, onIntake, intakeError, clearIntak
           </div>
         )}
 
-        {totalCount === 0 ? (
-          <section className="bg-surface border border-border-soft rounded-2xl shadow-qp-sm flex-1 flex flex-col justify-center min-h-[520px]">
-            <StateBlock kind="empty" icon={Icon.box} title="Nothing queued for intake" body="Add stock manually or upload a CSV to start a batch." />
-          </section>
-        ) : tab === 'serial' ? (
-          <StagedList title="Serialized Intake" count={serCount} emptyTitle="No serialized units in this batch" emptyBody="Add manually or batch import to add units."
-            columns={[['SKU', true], ['Serial number', true], ['Description', false], ['Cost', true, 'right']]}
-            rows={staged.serialized.map((r, i) => ({
-              key: r.serialNumber,
-              cells: [r.skuCode, <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-surface-2 border border-border-soft text-[11px] font-mono"><span className="text-text-3 font-bold">S/N</span>{r.serialNumber}</span>, r.skuDesc, fmtMoney(r.cost)],
-              onRemove: () => setStaged(s => ({ ...s, serialized: s.serialized.filter((_, j) => j !== i) })),
-              removeLabel: `Remove serial ${r.serialNumber} from the batch`,
-            }))} />
-        ) : (
-          <StagedList title="Non-Serialized Intake" count={nonSerCount} emptyTitle="No quantities in this batch" emptyBody="Add manually or batch import to add a quantity."
-            columns={[['SKU', true], ['Description', false], ['Qty', true, 'right']]}
-            rows={staged.nonSerialized.map((r, i) => ({
-              key: r.skuCode,
-              cells: [r.skuCode, r.skuDesc, '×' + fmtInt(r.qty)],
-              onRemove: () => setStaged(s => ({ ...s, nonSerialized: s.nonSerialized.filter((_, j) => j !== i) })),
-              removeLabel: `Remove ${r.skuCode} from the batch`,
-            }))} />
-        )}
+        <StagedList title="Serialized Intake" count={serCount} emptyTitle="No serialized units in this batch" emptyBody="Add manually or batch import to add units."
+          columns={[['Serial number', true], ['SKU', true], ['Description', false], ['Cost', true, 'right']]}
+          rows={staged.serialized.map((r, i) => ({
+            key: r.serialNumber,
+            cells: [r.serialNumber, r.skuCode, r.skuDesc, fmtMoney(r.cost)],
+            onRemove: () => setStaged(s => ({ ...s, serialized: s.serialized.filter((_, j) => j !== i) })),
+            removeLabel: `Remove serial ${r.serialNumber} from the batch`,
+          }))} />
 
-        {totalCount > 0 && (
-        <div className="bg-surface border border-border-soft rounded-2xl shadow-qp-sm px-5 py-4 flex items-center gap-8 flex-wrap">
-          <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-text-3 mb-0.5">Total units</div>
-            <div className="text-[20px] font-extrabold text-text-1 font-mono tabular-nums">{fmtInt(totalCount)}</div>
+        <StagedList title="Non-Serialized Intake" count={nonSerCount} emptyTitle="No quantities in this batch" emptyBody="Add manually or batch import to add a quantity."
+          columns={[['SKU', true], ['Description', false], ['Qty', true, 'right']]}
+          rows={staged.nonSerialized.map((r, i) => ({
+            key: r.skuCode,
+            cells: [r.skuCode, r.skuDesc, '×' + fmtInt(r.qty)],
+            onRemove: () => setStaged(s => ({ ...s, nonSerialized: s.nonSerialized.filter((_, j) => j !== i) })),
+            removeLabel: `Remove ${r.skuCode} from the batch`,
+          }))} />
+
+        <div className="bg-surface border border-border-soft rounded-2xl shadow-qp-sm overflow-hidden w-full">
+          <div className="px-5 py-3.5 border-b border-border-soft flex items-center gap-2">
+            <h3 className="text-[13px] font-bold text-text-1 m-0">Ready to intake</h3>
+            <span className="ml-auto inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[10px] font-bold font-mono tabular-nums bg-text-1 text-bg">{fmtInt(totalCount)}</span>
           </div>
-          <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-text-3 mb-0.5">Batch cost</div>
-            <div className="text-[20px] font-extrabold text-text-1 font-mono tabular-nums">{fmtMoney(staged.serialized.reduce((s, r) => s + (r.cost || 0), 0))}</div>
-          </div>
-          <div className="ml-auto flex items-center gap-3">
-            {totalCount > 0 && (
+          <div className="p-5">
+          <button onClick={() => { clearIntakeError(); setConfirming(true); }} disabled={!totalCount}
+            className="w-full h-[52px] rounded-xl bg-qp-red text-white text-[14px] font-bold shadow-qp-btn hover:brightness-95 active:translate-y-px disabled:bg-border-strong disabled:text-text-3 disabled:shadow-none disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-qp-red transition-all">
+            Intake devices ({fmtInt(totalCount)})
+          </button>
+          {totalCount > 0 && (
               <button onClick={() => setStaged({ serialized: [], nonSerialized: [] })}
-                className="h-11 px-2 text-[12.5px] font-semibold text-text-2 hover:text-text-1 focus-visible:ring-2 focus-visible:ring-qp-red rounded-lg transition-colors">Clear</button>
+                className="w-full mt-2 h-11 rounded-xl text-[12.5px] font-semibold text-text-2 hover:bg-surface-2 hover:text-text-1 focus-visible:ring-2 focus-visible:ring-qp-red transition-colors">Clear</button>
             )}
-            <button onClick={() => { clearIntakeError(); setConfirming(true); }} disabled={!totalCount}
-              className="h-11 px-5 rounded-xl bg-qp-red text-white text-[13.5px] font-bold shadow-qp-btn hover:brightness-95 active:translate-y-px disabled:bg-border-strong disabled:text-text-3 disabled:shadow-none disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-qp-red transition-all inline-flex items-center gap-2 whitespace-nowrap">
-              <span className="w-4 h-4 inline-flex">{Icon.check}</span>Intake devices ({fmtInt(totalCount)})
-            </button>
+            </div>
           </div>
-        </div>
-        )}
       </div>
 
       {manualOpen && (

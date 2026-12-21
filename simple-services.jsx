@@ -71,7 +71,7 @@ const SM_STOP_MSG = {
 };
 const SM_PENDING_MSG = 'Please complete or clear the pending transaction in your cart before starting a new one.';
 
-function SmServiceInner({ tr, kind: kind0, showTweaksBtn, onCancel, onChangeCarrier, onAddLine, onDone, onEntry, startAt, cartItems = [], onSuccessHome, onDoneHub }) {
+function SmServiceInner({ tr, kind: kind0, showTweaksBtn, onHome, onCancel, onChangeCarrier, onAddLine, onDone, onEntry, startAt, cartItems = [], onSuccessHome, onDoneHub }) {
   const [tw, setTw] = useSmTw();
   React.useEffect(() => { smTestReset(); }, []); // a new lookup starts from the normal flow (test numbers, see SM_SVC_TEST)
   const { toasts, dismiss, ok, bad } = useSmToasts();
@@ -353,7 +353,7 @@ function SmServiceInner({ tr, kind: kind0, showTweaksBtn, onCancel, onChangeCarr
 
   return (
     <div>
-      <FlowHead onBack={onCancel} title={smT(cfg.title)} sub={smT(sub)} step={stepNo} steps={steps} carrierId="simple" onChangeCarrier={onChangeCarrier} tr={tr} />
+      <FlowHead onBack={onHome || onCancel} title={smT(cfg.title)} sub={smT(sub)} step={stepNo} steps={steps} carrierId="simple" onChangeCarrier={onChangeCarrier} tr={tr} />
       <FlowCard>
         {stage === 'lookup' && (
           <div className="anim-in">

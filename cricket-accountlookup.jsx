@@ -165,13 +165,9 @@ function CricketAccountLookup({ tr, lang, mode = 'lookup', showTweaksBtn, onCanc
   const [tcOpen, setTcOpen] = React.useState(false);
   const [enrolled, setEnrolled] = React.useState({ autopay: false, roaming: false });
   const [enrollAsk, setEnrollAsk] = React.useState(null); // 'autopay' | 'roaming' | null
-  const [mktLang, setMktLang] = React.useState('en'); // Cricket marketing material language
   const [toast, setToast] = React.useState(null);
   const [acctMenuOpen, setAcctMenuOpen] = React.useState(false);
   const [twOpen, setTwOpen] = React.useState(false);
-  // allowAddLine — returned on the matched line; Add Line can only continue to 03 Verify when true.
-  const [allowAddLine, setAllowAddLineState] = React.useState(() => { try { return localStorage.getItem('ck-allowAddLine') !== 'false'; } catch { return true; } });
-  const setAllowAddLine = (v) => { setAllowAddLineState(v); try { localStorage.setItem('ck-allowAddLine', String(v)); } catch {} };
   const [idFormsOpen, setIdFormsOpen] = React.useState(false);
 
   React.useEffect(() => { if (!toast) return; const t0 = setTimeout(() => setToast(null), 2800); return () => clearTimeout(t0); }, [toast]);
@@ -200,7 +196,6 @@ function CricketAccountLookup({ tr, lang, mode = 'lookup', showTweaksBtn, onCanc
   React.useEffect(() => { if (cooldown <= 0) return; const t1 = setTimeout(() => setCooldown(c => c - 1), 1000); return () => clearTimeout(t1); }, [cooldown]);
 
   const press = (k) => {
-    if (k === 'clr') { setPhone(''); return; }
     if (k === 'del') setPhone(p => p.slice(0, -1));
     else if (phone.length < 10) setPhone(p => p + k);
   };
@@ -538,8 +533,8 @@ function CricketAccountLookup({ tr, lang, mode = 'lookup', showTweaksBtn, onCanc
                 )}
               </div>
               <div className="grid grid-cols-3 gap-2 w-[260px]">
-                {['1','2','3','4','5','6','7','8','9','clr',0,'del'].map((k, i) => {
-                  if (k === 'clr') return <KeypadClearKey key={i} onClick={() => press('clr')} disabled={!phone} />;
+                {['1','2','3','4','5','6','7','8','9','',0,'del'].map((k, i) => {
+                  if (k === '') return <div key={i} />;
                   if (k === 'del') return (
                     <button key={i} onClick={() => press('del')}
                       className="h-[60px] rounded-xl bg-surface-2 border border-border-soft text-text-2 grid place-items-center hover:bg-qp-red/10 hover:border-qp-red/40 hover:text-qp-red active:translate-y-px transition-all">
@@ -574,11 +569,6 @@ function CricketAccountLookup({ tr, lang, mode = 'lookup', showTweaksBtn, onCanc
                     )}
                   </div>
                 </div>
-                {isAL && !allowAddLine && (
-                  <div className="mt-4 anim-in">
-                    {React.createElement((window.QpayDesignSystem_d083ea || {}).VMessage, { severity: 'warn', subtitle: L('This account has reached its line limit or isn\'t eligible for another line. Ask the customer to contact Cricket customer care.','Esta cuenta alcanzó su límite de líneas o no es elegible para otra línea. Pida al cliente que contacte a atención al cliente de Cricket.') }, L("Can't add a new line.",'No se puede agregar una nueva línea.'))}
-                  </div>
-                )}
               </div>
             )}
 
@@ -604,7 +594,7 @@ function CricketAccountLookup({ tr, lang, mode = 'lookup', showTweaksBtn, onCanc
                   </div>
                 )}
               </div>
-              <BtnPrimary disabled={!found || (isAL && !allowAddLine)} onClick={() => { if (isAL && !allowAddLine) return; beginVerify(); }}>{L('Begin verification','Iniciar verificación')}</BtnPrimary>
+              <BtnPrimary disabled={!found} onClick={beginVerify}>{L('Begin verification','Iniciar verificación')}</BtnPrimary>
             </FlowFooter>
           </div>
         )}
@@ -832,18 +822,6 @@ function CricketAccountLookup({ tr, lang, mode = 'lookup', showTweaksBtn, onCanc
                   )}
                 </div>
               ))}
-              <div className="flex items-center justify-between gap-3 px-4 py-3 flex-wrap">
-                <div className="min-w-0">
-                  <span id="cr-mkt-lang-lbl" className="block text-[13px] font-semibold text-text-1">{L('Promotional messages','Mensajes promocionales')}</span>
-                  <span className="block text-[11.5px] text-text-2 mt-0.5">{L('Language for Cricket offers and promotions','Idioma para ofertas y promociones de Cricket')}</span>
-                </div>
-                <div className="w-[160px] flex-shrink-0" aria-labelledby="cr-mkt-lang-lbl">
-                  {React.createElement(window.QpayDesignSystem_d083ea.VSelect, {
-                    options: [{ value: 'en', label: L('English','Inglés') }, { value: 'es', label: L('Spanish','Español') }],
-                    modelValue: mktLang, onChange: (v) => setMktLang(v || 'en'), fluid: true, ariaLabel: L('Promotional messages language','Idioma de mensajes promocionales')
-                  })}
-                </div>
-              </div>
             </div>
 
             <div className="mt-5">
@@ -901,6 +879,7 @@ function CricketAccountLookup({ tr, lang, mode = 'lookup', showTweaksBtn, onCanc
                       <div key={p.id} role="radio" aria-checked={sel} aria-disabled={cur} tabIndex={cur ? -1 : 0}
                         onKeyDown={e => { if (!cur && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setSelectedPlan(p); } }}
                         className={'relative rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-qp-red/40 ' + (cur ? 'cursor-not-allowed' : '')}>
+                        {cur && <span className="absolute -top-2.5 left-4 z-10 px-2 h-5 inline-flex items-center rounded-full bg-qp-sage text-white text-[10px] font-bold uppercase tracking-[0.06em]">{L('Current plan','Plan actual')}<span className="sr-only"> — {L('not selectable','no seleccionable')}</span></span>}
                         <div className={cur ? 'h-full opacity-75' : 'h-full'}>
                           <window.PlanCardDetailed plan={p} selected={sel} current={cur}
                             onSelect={cur ? undefined : () => setSelectedPlan(p)} onDetails={setDetailsPlan} />
@@ -919,8 +898,11 @@ function CricketAccountLookup({ tr, lang, mode = 'lookup', showTweaksBtn, onCanc
                         <div id="ck-eff-warn" className="text-[11px] text-text-2 mt-0.5 leading-snug" style={{ textWrap: 'pretty' }}>{L('*Be Aware - All remaining balance and/or days remaining on current plan will be lost.','*Atención - Todo el saldo restante y/o los días restantes del plan actual se perderán.')}</div>
                       </div>
                     </div>
-                    <div aria-labelledby="ck-eff-label" aria-describedby="ck-eff-warn" className="flex-shrink-0 self-start mt-0.5">
-                      {React.createElement(window.QpayDesignSystem_d083ea.VSelectButton, { key: 'ckeff' + effDate, options: [{ value: 'NEXT BILL', label: L('Next Billing','Próxima factura') }, { value: 'TODAY', label: L('Immediately','Inmediatamente') }], modelValue: effDate, onChange: v => setEffDate(v) })}
+                    <div role="radiogroup" aria-labelledby="ck-eff-label" aria-describedby="ck-eff-warn" className="inline-flex bg-surface border border-border-soft rounded-full p-0.5 flex-shrink-0">
+                      {[['NEXT BILL', L('Next Billing','Próxima factura')], ['TODAY', L('Immediately','Inmediatamente')]].map(([v, l]) => (
+                        <button key={v} type="button" role="radio" aria-checked={effDate === v} onClick={() => setEffDate(v)}
+                          className={'h-9 px-4 rounded-full text-[12.5px] font-semibold transition-colors whitespace-nowrap ' + (effDate === v ? 'bg-qp-red text-white shadow-qp-sm' : 'text-text-2 hover:text-text-1')}>{l}</button>
+                      ))}
                     </div>
                   </div>
                   {selectedPlan && (
@@ -1105,11 +1087,7 @@ function CricketAccountLookup({ tr, lang, mode = 'lookup', showTweaksBtn, onCanc
         {/* ADD LINE 05 — Plan selection */}
         {stage === 'alplan' && (
           <div className="anim-in">
-            <div className="flex items-center gap-2.5 mb-1">
-              <h3 className="text-[16px] font-bold tracking-tight-2 text-text-1 mb-0">{L('Select Cricket Plan','Seleccionar Plan Cricket')}</h3>
-              {alSimType === 'esim' && <span className="text-[9px] font-bold uppercase tracking-[0.06em] text-qp-sage bg-qp-sage/10 border border-qp-sage/25 rounded-full px-1.5 py-0.5 leading-none">eSIM</span>}
-            </div>
-            <div className="text-[12px] text-text-2 mb-4">{L(<>You may be able to lower the monthly cost of your wireless service if you are eligible for the federal government’s Affordable Connectivity Program. Visit <a href="https://cricketwireless.com/acp" target="_blank" rel="noopener noreferrer" className="text-qp-red font-semibold hover:underline">cricketwireless.com/acp</a> for details.</>,<>Es posible que pueda reducir el costo mensual de su servicio inalámbrico si es elegible para el Programa de Conectividad Asequible del gobierno federal. Visite <a href="https://cricketwireless.com/acp" target="_blank" rel="noopener noreferrer" className="text-qp-red font-semibold hover:underline">cricketwireless.com/acp</a> para más detalles.</>)}</div>
+            <StepHeading title={L('Select plan','Seleccionar plan')} sub={L('Choose a plan for the new line. Tap \u201cMore\u201d for the full breakdown.','Elija un plan para la nueva línea. Toque \u201cMás\u201d para ver todo.')} />
             <div role="radiogroup" aria-label={L('Available plans','Planes disponibles')} className="grid grid-cols-3 gap-3 items-stretch pt-2">
               {PLANS.cricket.map(p => (
                 <window.PlanCardDetailed key={p.id} plan={p} selected={alPlan?.id === p.id} onSelect={() => { setAlPlan(p); alPriceIt(p); }} onDetails={setDetailsPlan} />
@@ -1533,38 +1511,12 @@ function CricketAccountLookup({ tr, lang, mode = 'lookup', showTweaksBtn, onCanc
         </div>
       ))}
 
-      {showTweaksBtn && (
-      <button onClick={() => setTwOpen(v => !v)} title="Cricket Account Lookup flows"
-        className="absolute bottom-4 right-4 z-[65] w-11 h-11 rounded-full bg-qp-black text-qp-yellow shadow-qp-lg grid place-items-center hover:brightness-110 transition-all">
-        <span className="w-5 h-5 inline-flex">{Icon.settings}</span>
-      </button>
-      )}
-      {twOpen && (
-        <div className="absolute bottom-[70px] right-4 z-[65] w-[300px] bg-surface border border-border-soft rounded-2xl shadow-qp-lg p-4 anim-in">
-          <div className="flex items-center justify-between mb-3">
-            <h5 className="text-[12px] font-bold uppercase tracking-wider text-text-3 m-0">{L('Cricket Account Lookup flows','Flujos de Búsqueda de Cuenta Cricket')}</h5>
-            <button onClick={() => setTwOpen(false)} className="w-6 h-6 grid place-items-center text-text-3 hover:text-text-1 rounded">
-              <span className="w-4 h-4 inline-flex">{Icon.close}</span>
-            </button>
-          </div>
-          {isAL && (
-            <div className="border-t border-border-soft py-2.5 flex items-start gap-3">
-              <div className="flex-1 min-w-0">
-                <div className="text-[13px] font-semibold text-text-1">allowAddLine</div>
-                <div className="text-[11px] text-text-2 mt-0.5 leading-snug">{L('Matched-line flag. Off shows the “Can\'t add a new line.” warning and blocks 03 Verify.','Indicador de la línea. Apagado muestra la advertencia y bloquea 03 Verificar.')}</div>
-              </div>
-              <button type="button" role="switch" aria-checked={allowAddLine} aria-label="allowAddLine" onClick={() => setAllowAddLine(!allowAddLine)}
-                className={'relative w-10 h-6 rounded-full flex-shrink-0 transition-colors focus-visible:ring-2 focus-visible:ring-qp-red ' + (allowAddLine ? 'bg-qp-red' : 'bg-border-strong')}>
-                <span className={'absolute top-0.5 w-5 h-5 rounded-full bg-white shadow-qp-sm transition-all ' + (allowAddLine ? 'left-[18px]' : 'left-0.5')}></span>
-              </button>
-            </div>
-          )}
+      <TwSection title={L('Cricket Account Lookup flows','Flujos de Búsqueda de Cuenta Cricket')}>
           <div className="border-t border-border-soft pt-2.5">
             <div className="text-[13px] font-semibold text-text-1">{L('eSIM resubmit test numbers','Números de prueba de reenvío de eSIM')}</div>
             <div className="text-[11px] text-text-2 mt-0.5 leading-snug">{L('"New eSIM" and "Lookup Number" are separate actions, shared across Lookup, Add Line, Add-ons, and Change Plan — both enable once 10 digits are entered. New eSIM always fires a simulated resubmit call; entering 8888888880 simulates its failure toast, any other number simulates success. Lookup Number runs the match check and reveals the matched/not-found block; Begin verification only enables after a successful lookup.','"Nuevo eSIM" y "Buscar Número" son acciones separadas, compartidas en Búsqueda, Añadir Línea, Complementos y Cambiar Plan — ambas se habilitan al ingresar 10 dígitos. Nuevo eSIM siempre simula un reenvío; 8888888880 simula su error, cualquier otro número simula éxito. Buscar Número ejecuta la coincidencia y muestra el bloque de línea encontrada/no encontrada; "Iniciar verificación" solo se habilita tras una búsqueda exitosa.')}</div>
           </div>
-        </div>
-      )}
+      </TwSection>
       {idFormsOpen && <CricketIdFormsDrawer lang={lang} onAgree={() => { setIdAck(true); setIdFormsOpen(false); }} onClose={() => setIdFormsOpen(false)} />}
     </div>
   );

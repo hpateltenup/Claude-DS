@@ -6,7 +6,7 @@
 const { useState: useInvD, useMemo: useMemoInvD } = React;
 
 const INV_TERMINALS = ['Counter 1 · T-4821', 'Counter 2 · T-4822', 'Back office · T-4830'];
-const INV_TYPE_LABEL = { device: 'Device', accessory: 'Accessory', service_plan: 'Service plan' };
+const INV_TYPE_LABEL = { device: 'Device', accessory: 'Accessory', service_plan: 'Service plan', carrier_service: 'Carrier service' };
 
 // ── Editable inline field (Name / Notes) ─────────────────────────────
 function InvInlineEdit({ label, value, placeholder, multiline, onSave, hint }) {
@@ -54,12 +54,14 @@ function InvInlineEdit({ label, value, placeholder, multiline, onSave, hint }) {
 // ── Item card ────────────────────────────────────────────────────────
 function InvItemCard({ it, paid, smartPayOn, financedOn, onDelete }) {
   const on = financedOn[it.invoiceItemID] !== false;
+  const [, setVzTick] = React.useState(0);
   return (
     <div className="bg-surface-2 border border-border-soft rounded-xl px-4 py-3.5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <span className="text-[13px] font-bold text-text-1">{it.invoiceItemDesc}</span>
+            {it.vz && <span className={'text-[9.5px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ' + (it.vz.awaiting ? 'bg-qp-yellow/15 text-[#8A6A00]' : it.vz.voided ? 'tint-red text-qp-red' : 'bg-qp-sage/10 text-qp-sage')}>{it.vz.awaiting ? 'Awaiting funds' : it.vz.voided ? 'Voided' : 'Funded'}</span>}
             {smartPayOn && on && it.item_type !== 'service_plan' && (
               <span className="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-qp-moss/12 text-qp-moss">
                 <span className="w-3 h-3 inline-flex">{Icon.shield}</span>SmartPay
@@ -88,7 +90,8 @@ function InvItemCard({ it, paid, smartPayOn, financedOn, onDelete }) {
         </div>
       </div>
 
-      {paid && it.carrier && (
+      {it.vz && <VZFundingPanel vz={it.vz} onChange={() => setVzTick(n => n + 1)} />}
+      {paid && it.carrier && !it.vz && (
         <div className="mt-3 pt-3 border-t border-dashed border-border-strong grid grid-cols-2 gap-y-1.5 text-[11px]">
           <span className="text-text-3">Confirmation</span><span className="text-right font-mono font-semibold text-text-1 tabular-nums">QP{it.invoiceItemID}8420</span>
           <span className="text-text-3">Phone</span><span className="text-right font-mono font-semibold text-text-1 tabular-nums">(602) 555-0142</span>
@@ -427,6 +430,7 @@ function InvoiceDetail({ inv, onBack, notify, patch, cloverEnabled, smartPayEnab
   const [agreeConfirm, setAgreeConfirm] = useInvD(null);
   const [delItem, setDelItem] = useInvD(null);
   const [processing, setProcessing] = useInvD(false);
+  const [payMethod, setPayMethod] = useInvD('Cash');
 
   const totals = useMemoInvD(() => invTotals(inv, financedOn), [inv, financedOn]);
   const smartPayOn = smartPayEnabled && inv.smartPay;
@@ -464,6 +468,9 @@ function InvoiceDetail({ inv, onBack, notify, patch, cloverEnabled, smartPayEnab
     patch(inv.invoiceID, { invoiceStatusID: 4 });
     setCharged(amount);
     notify(`Payment of ${INV_FMT(amount)} committed. Invoice paid.`);
+    // Verizon activation invoice: once paid, continue to Submit Funds (Datascape) for its lines.
+    const vzLines = inv.items.filter(i => i.vzLine && !i.vz).map(i => i.vzLine);
+    if (vzLines.length && window.qpOpenVzFunds) setTimeout(() => window.qpOpenVzFunds(vzLines, { total: amount, method: payMethod }, inv.invoiceID), 1200);
   };
 
   const isDraft = inv.invoiceStatusID === 1;
@@ -478,13 +485,14 @@ function InvoiceDetail({ inv, onBack, notify, patch, cloverEnabled, smartPayEnab
 
   const onCharge = (splits, { paid: amount }) => {
     setPay(false);
+    setPayMethod(splits.length > 1 ? 'Split payment' : splits[0].type === 'cash' ? 'Cash' : 'Clover terminal');
     if (carrierItems.length) { setActivation({ amount }); return; }
     setProcessing(true);
     setTimeout(() => { setProcessing(false); finalize(amount); setReceipt(true); }, 1400);
   };
 
   return (
-    <div className="w-full">
+    <div className="max-w-[1180px] mx-auto">
       <FlowHead onBack={onBack} title={`Invoice #${inv.invoiceID}`} sub={inv.title} />
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_378px] gap-5 items-start">
@@ -568,7 +576,7 @@ function InvoiceDetail({ inv, onBack, notify, patch, cloverEnabled, smartPayEnab
               <SectionLabel className="mb-2">Totals</SectionLabel>
               <InvRecord label="Order total" value={INV_FMT(totals.orderTotal)} mono />
               {smartPayOn && <InvRecord label="SmartPay financed" value={'−' + INV_FMT(totals.financed)} mono />}
-              <div className="flex items-baseline justify-between gap-4 pt-3 mt-2 border-t border-border-soft">
+              <div className="flex items-baseline justify-between gap-4 pt-3">
                 <span className="text-[12.5px] font-bold text-text-1">{refunded ? 'Refunded' : voided ? 'Voided total' : paid ? 'Paid' : 'Due today'}</span>
                 <span className={'text-[22px] font-extrabold tracking-tight-3 font-mono tabular-nums ' + (settled ? 'text-text-3' : 'text-text-1')}>{refunded ? '−' + INV_FMT(totals.dueToday) : INV_FMT(totals.dueToday)}</span>
               </div>

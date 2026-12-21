@@ -1,0 +1,6 @@
+*, *::before, *::after { box-sizing: border-box; border: 0 solid; }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+body { margin: 0; line-height: inherit; font-family: var(--app-font-sans); color: var(--p-surface-900); background: var(--p-surface-0); }
+button, input, optgroup, select, textarea { font: inherit; line-height: 1.5; margin: 0; color: inherit; }
+button { background: transparent; }
+:root[data-theme="dark"] body, body.dark { background: var(--p-surface-950); color: var(--p-surface-0); }

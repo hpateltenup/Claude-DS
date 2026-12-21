@@ -2,7 +2,6 @@
 // (Tweaks edit GEN_RES fields), product adapters, session, formatters and the
 // small hoisted components the flows reuse. Loaded before genmobile-*.jsx.
 
-window.GEN_RES = window.GEN_RES || {};
 const GEN_BYOD_URL = 'https://genmobile-website.telgoo5.com/BYOD.php';
 const GEN_TERMS_URL = 'https://www.genmobile.com/pages/terms';
 const GEN_INACTIVE_PLAN_CODES = ['63', '64', '119', '144'];
@@ -397,7 +396,7 @@ function GenTwPanel({ title, closeLabel, resetLabel = 'Reset tweaks', children }
 }
 
 // Generic pickers (Refill / Activation carrier tiles) read PLANS[carrier]; derive it from the response.
-// (reference sets PLANS.genmobile here — skipped so this design's own GenMobile plans stay untouched)
+PLANS.genmobile = genCatalog(genReadRes().activationProducts).plans;
 
 Object.assign(window, { genNetTag, genWithNet, GenPromoBanner, GenBannerTweaks, genPinLenOk, GenEmpty, GenPinBoxes, genServiceRequest, genMeta,
   GEN_BYOD_URL, GEN_TERMS_URL, GEN_INACTIVE_PLAN_CODES, GEN_NETWORK_MAP, GEN_PLAN_DISCLAIMER,

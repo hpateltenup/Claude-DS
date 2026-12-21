@@ -5,9 +5,9 @@ const { useState: useStateA } = React;
 
 // Touch-first choice list: full-width option rows (52px targets) instead of
 // small segmented tabs — sized for a POS screen, styled like the form's cards.
-function ChoiceList({ options, value, onChange, cols = 1, gridClass }) { // gridClass (optional) replaces the default grid layout classes
+function ChoiceList({ options, value, onChange, cols = 1 }) {
   return (
-    <div className={gridClass || ('grid gap-1.5 ' + (cols === 2 ? 'grid-cols-2' : 'grid-cols-1'))}>
+    <div className={'grid gap-1.5 ' + (cols === 2 ? 'grid-cols-2' : 'grid-cols-1')}>
       {options.map(o => {
         const on = o.value === value;
         return (

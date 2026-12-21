@@ -492,9 +492,8 @@ function Transactions({ tr, demoScenario, demoScenarioToken, demoQuickDate, demo
   const dateCls = "h-10 px-3 bg-surface-2 border border-border-soft rounded-lg text-[12px] text-text-1 outline-none focus:border-qp-red focus:ring-2 focus:ring-[rgba(185,35,29,0.12)] transition-colors";
 
   return (
-    <div className="w-full">
+    <div className="max-w-[1280px] mx-auto">
       <FlowHead onBack={onCancel} title="Transactions" sub="View, filter, print receipts for, and cancel transactions processed at your location." />
-      <SalesTabs value="transactions" />
 
       <FlowCard padding={false}>
         {/* Filter bar + search — single row */}

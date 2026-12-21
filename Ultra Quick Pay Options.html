@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="3db2ca6a-0388-4ff5-a135-49bbec009afe" data-libraries="react react-dom babel"></script>
+<meta charset="utf-8" />
+<title>Ultra Quick Pay — Layout Options</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
+
+<!-- Tailwind Play CDN with custom theme -->
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/styles.css">
+<link rel="stylesheet" href="https://unpkg.com/primeicons@7.0.0/primeicons.css">
+<style>
+.qp-toast{max-width:360px;margin-bottom:8px;border:1px solid transparent;border-radius:12px;box-shadow:var(--app-shadow-qp-lg);font-family:var(--app-font-sans);white-space:pre-line}
+.qp-toast__content{display:flex;align-items:center;padding:12px 16px;gap:12px}
+.qp-toast__icon{display:grid;place-items:center;height:24px;width:24px;flex-shrink:0;border-radius:9999px}
+.qp-toast__icon svg{width:14px;height:14px}
+.qp-toast__body{display:flex;flex:1 1 auto;gap:8px;line-height:24px;flex-direction:column}
+.qp-toast__summary{font-size:var(--app-qp-fontsize-13);letter-spacing:var(--app-tracking-qp-tight-4);font-weight:600}
+.qp-toast__detail{font-size:var(--app-qp-fontsize-13);letter-spacing:var(--app-tracking-qp-tight-4);font-weight:400;color:var(--p-surface-500)}
+.qp-toast__close{display:flex;align-items:center;justify-content:center;width:16px;height:16px;padding:0;border:0;background:transparent;color:currentColor;opacity:.6;cursor:pointer;transition:opacity .2s;flex-shrink:0}
+.qp-toast__close:hover{opacity:1}
+.qp-toast__close svg{width:16px;height:16px}
+.qp-toast--success{background:var(--p-sage-50);border-color:var(--p-sage-200);color:var(--p-sage-600)}
+.qp-toast__icon--success{background:var(--p-sage-500);color:#fff}
+.qp-toast--danger{background:var(--p-surface-0);border-color:color-mix(in srgb,var(--p-red-500) 30%,transparent);color:var(--app-qp-color-black)}
+.qp-toast__icon--danger{background:var(--p-red-500);color:#fff}
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: ['class', '[data-theme="dark"]'],
+    theme: {
+      extend: {
+        colors: {
+          // Brand
+          'qp-white':    '#FFFFFF',
+          'qp-black':    '#181812',
+          'qp-red':      'var(--qp-red)',
+          'qp-yellow':   '#FAAE42',
+          'qp-offwhite': '#F6F4F0',
+          'qp-orange':   '#E45526',
+          'qp-green':    '#529452',
+          'qp-sage':     '#168B6A',
+          'qp-moss':     '#0F3D35',
+          // Semantic
+          'bg':            'var(--bg)',
+          'surface':       'var(--surface)',
+          'surface-2':     'var(--surface-2)',
+          'border-soft':   'var(--border)',
+          'border-strong': 'var(--border-strong)',
+          'text-1':        'var(--text)',
+          'text-2':        'var(--text-2)',
+          'text-3':        'var(--text-3)',
+          'highlight':     'var(--highlight)',
+        },
+        fontFamily: {
+          sans: ['Geist', 'Inter', 'system-ui', 'sans-serif'],
+          mono: ['Geist Mono', 'JetBrains Mono', 'ui-monospace', 'monospace'],
+        },
+        boxShadow: {
+          'qp-sm': '0 1px 2px rgba(24,24,18,0.04), 0 1px 1px rgba(24,24,18,0.03)',
+          'qp-md': '0 4px 14px rgba(24,24,18,0.06), 0 1px 3px rgba(24,24,18,0.04)',
+          'qp-lg': '0 20px 50px rgba(24,24,18,0.14), 0 6px 16px rgba(24,24,18,0.08)',
+          'qp-stage': '0 40px 120px rgba(0,0,0,0.55), 0 10px 40px rgba(0,0,0,0.35)',
+          'qp-btn': '0 1px 0 rgba(0,0,0,0.08), 0 6px 14px -6px rgba(185,35,29,0.55)',
+        },
+        letterSpacing: {
+          'tight-1': '-0.005em',
+          'tight-2': '-0.02em',
+          'tight-3': '-0.04em',
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  /* Design tokens — light/dark themes */
+  :root {
+    --qp-red: #B9231D;
+    --bg: #F6F4F0;
+    --surface: #FFFFFF;
+    --surface-2: #FAF8F4;
+    --border: #E8E4DC;
+    --border-strong: #D6D0C4;
+    --text: #181812;
+    --text-2: #5A5A55;
+    --text-3: #8A8A82;
+    --highlight: rgba(250, 174, 66, 0.18);
+    /* SmartPay financing accent (QPAY sage/green) */
+    --sp-tint: #E7F1EC; --sp-tintB: #B9D9CC; --sp-deep: #0F3D35; --sp-title: #181812; --sp-muted: #5A5A55; --sp-basebg: #FFFFFF; --sp-basefg: #168B6A; --sp-baseborder: #B9D9CC;
+  }
+  [data-theme="dark"] {
+    --qp-red: #D94A43;
+    --bg: #0B0B08;
+    --surface: #151510;
+    --surface-2: #1D1D17;
+    --border: #2A2A22;
+    --border-strong: #3A3A30;
+    --text: #F6F4F0;
+    --text-2: #B5B3AB;
+    --text-3: #7D7B73;
+    --highlight: rgba(250, 174, 66, 0.14);
+    --sp-tint: rgba(22,139,106,0.13); --sp-tintB: rgba(22,139,106,0.32); --sp-deep: #7FCBB0; --sp-title: #F6F4F0; --sp-muted: #9c9a90; --sp-basebg: rgba(22,139,106,0.10); --sp-basefg: #7FCBB0; --sp-baseborder: rgba(22,139,106,0.38);
+  }
+  html, body { margin: 0; padding: 0; overflow: hidden; letter-spacing: -0.005em; }
+  body { font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif; background: #1a1a15; }
+  button { font: inherit; }
+  /* Override the user-agent blue focus ring on form controls — we use our own */
+  input:focus, textarea:focus, select:focus,
+  input:focus-visible, textarea:focus-visible, select:focus-visible,
+  button:focus, button:focus-visible { outline: none; }
+  /* Force native option-list rendering to match our light popups (prevents white-on-white hover text) */
+  select { color-scheme: light; }
+  [data-theme="dark"] select { color-scheme: dark; }
+  /* Hide native number spinners */
+  input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type=number] { -moz-appearance: textfield; }
+  /* Scrollbar */
+  .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+  .scroll-thin::-webkit-scrollbar-track { background: transparent; }
+  .scroll-thin { overflow-anchor: none; }
+  /* Animation */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .anim-in { animation: fadeIn .25s ease-out; }
+  @keyframes drawerSlide { from { transform: translateX(100%); } to { transform: none; } }
+  .anim-drawer { animation: drawerSlide .28s cubic-bezier(.2,.8,.2,1); }
+  @keyframes backdropFade { from { opacity: 0; } to { opacity: 1; } }
+  .anim-backdrop { animation: backdropFade .2s ease-out; }
+  @keyframes qSpin { to { transform: rotate(360deg); } }
+  .q-spin { animation: qSpin .9s linear infinite; }
+  /* Step indicator separator bar */
+  .step-bar { width: 14px; height: 1px; background: var(--border); flex-shrink: 0; }
+  /* Cart group accordion — smooth height reveal + staggered row cascade */
+  .acc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s cubic-bezier(.32,.72,0,1); }
+  .acc[data-open="true"] { grid-template-rows: 1fr; }
+  .acc-clip { overflow: hidden; }
+  .acc-row { opacity: 0; transform: translateY(-5px); transition: opacity .22s ease, transform .26s cubic-bezier(.32,.72,0,1); }
+  .acc[data-open="true"] .acc-row { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .acc { transition: none; }
+    .acc-row { transition: none; transform: none; opacity: 1; }
+  }
+
+  /* Dark-mode accent corrections — brand hues lifted for legibility on dark surfaces */
+  [data-theme="dark"] .text-qp-sage{color:#6FC7A6}
+  [data-theme="dark"] .text-qp-sage\/80{color:rgba(111,199,166,.8)}
+  [data-theme="dark"] .text-qp-moss{color:#8FD8BC}
+  [data-theme="dark"] .bg-qp-moss{background-color:#17453C}
+  [data-theme="dark"] .text-qp-red{color:#E8635C}
+  [data-theme="dark"] .text-qp-green{color:#84C384}
+  [data-theme="dark"] .text-qp-orange{color:#F2865C}
+  [data-theme="dark"] .text-\[\#8A6A00\]{color:#E9B85C}
+  [data-theme="dark"] [style*="8A6A00"]{color:#E9B85C!important}
+  input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,input:-webkit-autofill:active,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px var(--surface,#fff) inset!important;box-shadow:0 0 0 1000px var(--surface,#fff) inset!important;-webkit-text-fill-color:var(--text,#181812)!important;caret-color:var(--text,#181812);transition:background-color 9999s ease-out 0s}
+  input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px var(--surface,#fff) inset,0 0 0 2px rgba(185,35,29,0.12)!important}
+  input:autofill{background-color:var(--surface,#fff)!important}
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/_ds_bundle.js"></script>
+<style>html,body{overflow:auto!important;height:auto!important;background:var(--bg)}a{color:var(--qp-red,#B9231D)}a:hover{text-decoration:underline}</style>
+</head>
+<body>
+<div id="stage" class="relative" style="background:var(--bg);color:var(--text);min-height:100vh"><div id="root"></div></div>
+<script type="text/babel" src="icons.jsx"></script>
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="ui.jsx"></script>
+<script type="text/babel" src="servicepay.jsx"></script>
+<script type="text/babel" src="ultra-pay.jsx"></script>
+<script type="text/babel" src="ultra-pay-options.jsx"></script>
+</body>
+</html>

@@ -134,15 +134,15 @@ const t = {
     pinTitle: 'PIN / Voucher',
     pinDesc: 'Print carrier PINs & vouchers',
     addonsTitle: 'Add-ons',
-    addonsDesc: 'Add extras to an existing line',
+    addonsDesc: 'Add or remove roaming packs',
     simSwapTitle: 'SIM Swap',
-    simSwapDesc: 'Move the number to a new SIM',
-    numberChangeTitle: 'Number Change',
-    numberChangeDesc: 'Assign the customer a new phone number',
+    simSwapDesc: 'Move a number to a new SIM or eSIM',
     addLineTitle: 'Add Line',
     addLineDesc: 'Add a new line to an existing account',
     planChangeTitle: 'Change Plan',
     planChangeDesc: 'Upgrade or switch plan',
+    numberChangeTitle: 'Number Change',
+    numberChangeDesc: 'Assign the customer a new phone number',
     unlockTitle: 'Device Unlock',
     unlockDesc: 'Carrier unlock request',
     simTitle: 'SIM / eSIM',
@@ -378,15 +378,15 @@ const t = {
     pinTitle: 'PIN / Cupón',
     pinDesc: 'Imprimir PINs y cupones',
     addonsTitle: 'Complementos',
-    addonsDesc: 'Agregar extras a una línea existente',
+    addonsDesc: 'Agregue o quite paquetes de roaming',
     simSwapTitle: 'Cambio de SIM',
-    simSwapDesc: 'Mover el número a un nuevo SIM',
-    numberChangeTitle: 'Cambio de Número',
-    numberChangeDesc: 'Asigne un nuevo número al cliente',
+    simSwapDesc: 'Mover un número a un nuevo SIM o eSIM',
     addLineTitle: 'Agregar Línea',
     addLineDesc: 'Agregue una nueva línea a una cuenta existente',
     planChangeTitle: 'Cambiar Plan',
     planChangeDesc: 'Actualizar o cambiar plan',
+    numberChangeTitle: 'Cambio de Número',
+    numberChangeDesc: 'Asigne un nuevo número al cliente',
     unlockTitle: 'Desbloqueo',
     unlockDesc: 'Solicitud de desbloqueo',
     simTitle: 'SIM / eSIM',
@@ -494,13 +494,13 @@ const t = {
 const CARRIERS = [
   { id: 'att',      name: 'AT&T',          color: '#00A8E0', short: 'AT', hasLogo: true },
   { id: 'cricket',  name: 'Cricket',       color: '#000000', short: 'CKT', hasLogo: true, logoImg: 'assets/cricket-logo.png' },
-  { id: 'verizon',  name: 'Verizon',       color: '#CD040B', short: 'V',  hasLogo: true, comingSoon: true },
-  { id: 'ultra',    name: 'Ultra Mobile',  color: '#F5A623', short: 'U',  hasLogo: true, logoImg: 'assets/ultra-logo.png' },
-  { id: 'genmobile', name: 'GenMobile',    color: '#181812', short: 'G',  hasLogo: true, logoImg: 'assets/genmobile-logo.png' },
-  { id: 'spectrum', name: 'Spectrum',      color: '#181812', short: 'S',  hasLogo: true, logoImg: 'assets/spectrum-logo.png' },
-  { id: 'tracfone', name: 'Tracfone',      color: '#181812', short: 'TF', hasLogo: true, logoImg: 'assets/tracfone-logo.png' },
+  { id: 'verizon',  name: 'Verizon',       color: '#CD040B', short: 'V',  hasLogo: true },
   { id: 'lyca',     name: 'Lycamobile',    color: '#F26A1B', short: 'L',  hasLogo: true, comingSoon: true },
-  { id: 'simple',   name: 'Simple Mobile', color: '#1B5FB3', short: 'S',  hasLogo: true, logoImg: 'assets/simple-mobile-logo.png' },
+  { id: 'simple',   name: 'Simple Mobile', color: '#1B5FB3', short: 'S',  hasLogo: true },
+  { id: 'ultra',    name: 'Ultra Mobile',  color: '#6B2C91', short: 'U',  hasLogo: true, paymentOnly: true },
+  { id: 'genmobile', name: 'GenMobile',    color: '#181812', short: 'GEN', hasLogo: true, logoImg: 'assets/genmobile-logo.png' },
+  { id: 'tracfone', name: 'Tracfone',      color: '#181812', short: 'TF', hasLogo: true, logoImg: 'assets/tracfone-logo.png' },
+  { id: 'charter',  name: 'Spectrum', color: '#0099D8', short: 'SPEC', hasLogo: true, logoImg: 'assets/spectrum-logo.png', paymentOnly: true, keywords: 'spectrum charter charter communications' },
 ];
 
 // Carrier logo marks — SVG wordmarks rendered on a neutral tile.
@@ -548,12 +548,9 @@ const CarrierLogo = ({ id, size = 44, radius, square = false, bare = false }) =>
       />
     );
   } else if (id === 'verizon') {
-    // Verizon checkmark
+    // Verizon prepaid wordmark (PNG with transparency)
     mark = (
-      <svg height={h} viewBox="0 0 130 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <text x="0" y="24" fontFamily="Geist, system-ui, sans-serif" fontWeight="800" fontSize="22" fill="#000" letterSpacing="-1">verizon</text>
-        <path d="M104 4 L122 4 L112 28 L106 28 L100 16 L104 14 L108 22 L118 8 L104 8 Z" fill="#CD040B"/>
-      </svg>
+      <img src="assets/verizon-prepaid-logo.png" alt="Verizon prepaid" style={{ height: h, width: 'auto', display: 'block' }} />
     );
   } else if (id === 'lyca') {
     // Lycamobile — orange wordmark with dot
@@ -565,20 +562,20 @@ const CarrierLogo = ({ id, size = 44, radius, square = false, bare = false }) =>
       </svg>
     );
   } else if (id === 'simple') {
-    // Simple Mobile — supplied brand mark (logo only)
-    mark = <img src={c.logoImg} alt="Simple Mobile" style={{ height: bare ? Math.round(h * 0.8) : Math.round(size * 0.5), width: 'auto', display: 'block', borderRadius: 4 }} />;
+    // Simple Mobile — real brand logo (PNG)
+    mark = <img src="assets/simple-mobile-logo.png" alt="Simple Mobile" style={{ height: h, width: 'auto', display: 'block', borderRadius: Math.max(2, Math.round(h * 0.12)) }} />;
   } else if (id === 'ultra') {
-    // Ultra Mobile — supplied brand mark (logo only; no carrier colors elsewhere)
-    mark = <img src={c.logoImg} alt="Ultra Mobile" style={{ height: bare ? h : Math.round(size * 0.7), width: 'auto', display: 'block' }} />;
-  } else if (id === 'genmobile') {
-    // GenMobile — supplied brand mark (logo only; no carrier colors elsewhere)
-    mark = <img src={c.logoImg} alt="GenMobile" style={{ height: bare ? Math.round(h * 0.62) : Math.round(size * 0.36), width: 'auto', display: 'block' }} />;
+    // Ultra Mobile — real brand logo (PNG)
+    mark = <img src="assets/ultra-mobile-logo.png" alt="Ultra Mobile" style={{ height: h, width: 'auto', display: 'block' }} />;
+  } else if (id === 'charter') {
+    // Spectrum (Charter) — logo PNG; plain wordmark fallback until the asset is added.
+    mark = <ImgMark h={h} src={c.logoImg} label="Spectrum" />;
   } else if (id === 'tracfone') {
-    // Tracfone — supplied brand mark (logo only; no carrier colors elsewhere)
+    // Tracfone — supplied brand mark (logo only; no carrier colors elsewhere) — same as the reference design.
     mark = <img src={c.logoImg} alt="Tracfone" style={{ height: bare ? Math.round(h * 0.85) : Math.round(size * 0.52), width: 'auto', display: 'block' }} />;
-  } else if (id === 'spectrum') {
-    // Spectrum — supplied brand mark (logo only; no carrier colors elsewhere). Fallback = "no image found".
-    mark = <SpectrumMark h={bare ? Math.round(h * 0.5) : Math.round(size * 0.32)} src={c.logoImg} />;
+  } else if (id === 'genmobile') {
+    // GenMobile — brand PNG; plain wordmark fallback until the asset is added.
+    mark = <ImgMark h={h} src={c.logoImg} label="GenMobile" />;
   } else if (id === 'cricket') {
     // Cricket — brand mark image only; no invented colors. Falls back to a
     // plain text wordmark if the hosted asset can't be reached.
@@ -586,12 +583,6 @@ const CarrierLogo = ({ id, size = 44, radius, square = false, bare = false }) =>
   }
   return <span style={wrapStyle} title={c.name}>{mark}</span>;
 };
-
-function SpectrumMark({ h, src }) {
-  const [failed, setFailed] = React.useState(false);
-  if (failed) return <span style={{ fontSize: 10, color: 'var(--text-3)', fontFamily: 'Geist, system-ui, sans-serif' }}>no image found</span>;
-  return <img src={src} alt="Brand Logo" style={{ height: h, width: 'auto', display: 'block' }} onError={() => setFailed(true)} />;
-}
 
 function CricketMark({ h, src }) {
   const [failed, setFailed] = React.useState(false);
@@ -603,6 +594,17 @@ function CricketMark({ h, src }) {
     );
   }
   return <img src={src} alt="Cricket" style={{ height: h, width: 'auto', display: 'block' }} onError={() => setFailed(true)} />;
+}
+function ImgMark({ h, src, label }) {
+  const [failed, setFailed] = React.useState(false);
+  if (failed) {
+    return (
+      <svg height={h} viewBox="0 0 150 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="23" fontFamily="Geist, system-ui, sans-serif" fontWeight="800" fontSize="19" fill="var(--text)" letterSpacing="-0.6">{label}</text>
+      </svg>
+    );
+  }
+  return <img src={src} alt={label} style={{ height: h, width: 'auto', display: 'block' }} onError={() => setFailed(true)} />;
 }
 window.CarrierLogo = CarrierLogo;
 
@@ -699,12 +701,6 @@ const CRICKET_SERVICE_ACCOUNT = {
   billingAddress: { addressLine1: '1450 SW 8th St', city: 'Miami', state: 'FL', zipCode: '33135' },
   plan: { name: 'Unlimited Basic $50', iasProductCode: 'CKT50UNL', cricketProductCode: '50UNL', amount: 50.00, min: 5, max: 200, fee: 0 },
 };
-const GENMOBILE_SERVICE_ACCOUNT = {
-  firstName: 'Marcus', lastName: 'Bell', accountNumber: 'GM-5530912', customerId: 'GM-CUST-4419027', zipCode: '30303',
-  amountDue: 35.00, dueDate: 'Sep 22, 2026', preferredLanguage: 'English',
-  billingAddress: { addressLine1: '220 Peachtree St NW', city: 'Atlanta', state: 'GA', zipCode: '30303' },
-  plan: { name: 'Unlimited $35', iasProductCode: 'GMB35UNL', productCode: 'GM35UNL', amount: 35.00, min: 5, max: 200, fee: 0 },
-};
 
 // Cricket add-ons (International Calling / International Roaming) — ONE-TIME vs Monthly Recurring
 const CRICKET_ADDON_COUNTRIES = ['Mexico','Canada','Cuba','Dominican Republic','Colombia','Honduras','Guatemala','El Salvador','India','Philippines','China','Vietnam'];
@@ -724,6 +720,82 @@ const CRICKET_PAYMENT_METHODS = {
   en: ['Cash', 'Debit Card', 'Credit Card', 'Check'],
   es: ['Efectivo', 'Tarjeta de débito', 'Tarjeta de crédito', 'Cheque'],
 };
+
+// GenMobile — demo API responses (from the uploaded real samples). Screens read ONLY these
+// fields; Tweaks edit these responses (see genmobile-shared.jsx useGenRes), never "result" enums.
+// GET /product?isActivationServiceMethodId=true
+const GEN_ACTIVATION_PRODUCTS = [
+  { productCode: '202655', carrierProductCode: '108', name: 'Gen Mobile Activation $10', amount: 10, min: 0, max: 10, data: '2 GB', talk: 'UNLIMITED', text: 'UNLIMITED', isAddon: false,
+    abbreviatedDescription: ["2GB of high-speed data.","Unlimited nationwide talk & global text.","Mobile hotspot included.","Powered by America’s largest 5G networks."], fullDescription: ["2GB of high-speed data.","Unlimited nationwide talk & global text.","Mobile hotspot included.","Unlimited calling to 100+ int’l destinations while in the U.S.","Powered by America’s largest 5G networks."] },
+  { productCode: '202656', carrierProductCode: '109', name: 'Gen Mobile Activation $20', amount: 20, min: 0, max: 20, data: '8 GB', talk: 'UNLIMITED', text: 'UNLIMITED', isAddon: false,
+    abbreviatedDescription: ["8GB of high-speed data.","Unlimited nationwide talk & global text.","Up to 5GB mobile hotspot.","Unlimited calling to 100+ int’l destinations."], fullDescription: ["8GB of high-speed data.","Unlimited nationwide talk & global text.","Up to 5GB mobile hotspot (uses plan high-speed data).","Unlimited calling to 100+ int’l destinations while in the U.S.","$10 monthly international talk credit to call outside the 100+ destinations.","$10 monthly Canada & Mexico roaming credit.","Powered by America’s largest 5G networks."] },
+  { productCode: '202657', carrierProductCode: '110', name: 'Gen Mobile Activation $30', amount: 30, min: 0, max: 30, data: '15 GB', talk: 'UNLIMITED', text: 'UNLIMITED', isAddon: false,
+    abbreviatedDescription: ["15GB of high-speed data.","Unlimited nationwide talk & global text.","Up to 10GB mobile hotspot.","Unlimited calling to 100+ int’l destinations."], fullDescription: ["15GB of high-speed data.","Unlimited nationwide talk & global text.","Up to 10GB mobile hotspot (uses plan high-speed data).","Unlimited calling to 100+ int’l destinations while in the U.S.","$10 monthly international talk credit to call outside the 100+ destinations.","$10 monthly Canada & Mexico roaming credit.","Powered by America’s largest 5G networks."] },
+  { productCode: '202658', carrierProductCode: '111', name: 'Gen Mobile Activation $40', amount: 40, min: 0, max: 40, data: '25 GB', talk: 'UNLIMITED', text: 'UNLIMITED', isAddon: false,
+    abbreviatedDescription: ["25GB of high-speed data.","Unlimited nationwide talk & global text.","Up to 10GB mobile hotspot.","Unlimited calling to 100+ int’l destinations."], fullDescription: ["25GB of high-speed data.","Unlimited nationwide talk & global text.","Up to 10GB mobile hotspot (uses plan high-speed data).","Unlimited calling to 100+ int’l destinations while in the U.S.","$10 monthly international talk credit to call outside the 100+ destinations.","$10 monthly Canada & Mexico roaming credit.","Powered by America’s largest 5G networks."] },
+  { productCode: '202659', carrierProductCode: '112', name: 'Gen Mobile Activation $50', amount: 50, min: 0, max: 50, data: 'UNLIMITED', talk: 'UNLIMITED', text: 'UNLIMITED', isAddon: false,
+    abbreviatedDescription: ["Unlimited data, nationwide talk & global text.","45GB of high-speed data, reduced speeds thereafter.","Up to 10GB mobile hotspot.","Unlimited calling to 100+ int’l destinations."], fullDescription: ["Unlimited data, nationwide talk & global text.","45GB of high-speed data, reduced speeds thereafter.","Up to 10GB mobile hotspot (uses plan high-speed data).","Unlimited calling to 100+ int’l destinations while in the U.S.","$10 monthly international talk credit to call outside the 100+ destinations.","$10 monthly Canada & Mexico roaming credit.","Powered by America’s largest 5G networks."] },
+];
+// GET /product?isActivationServiceMethodId=false — plans + add-ons
+const GEN_PLAN_PRODUCTS = [
+  { productCode: '202661', carrierProductCode: '108', name: 'Gen Mobile Service Payment $10', amount: 10, min: 0, max: 10, data: '2 GB', talk: 'UNLIMITED', text: 'UNLIMITED', isAddon: false,
+    abbreviatedDescription: ["2GB of high-speed data.","Unlimited nationwide talk & global text.","Mobile hotspot included.","Powered by America’s largest 5G networks."], fullDescription: ["2GB of high-speed data.","Unlimited nationwide talk & global text.","Mobile hotspot included.","Unlimited calling to 100+ int’l destinations while in the U.S.","Powered by America’s largest 5G networks."] },
+  { productCode: '202662', carrierProductCode: '109', name: 'Gen Mobile Service Payment $20', amount: 20, min: 0, max: 20, data: '8 GB', talk: 'UNLIMITED', text: 'UNLIMITED', isAddon: false,
+    abbreviatedDescription: ["8GB of high-speed data.","Unlimited nationwide talk & global text.","Up to 5GB mobile hotspot.","Unlimited calling to 100+ int’l destinations."], fullDescription: ["8GB of high-speed data.","Unlimited nationwide talk & global text.","Up to 5GB mobile hotspot (uses plan high-speed data).","Unlimited calling to 100+ int’l destinations while in the U.S.","$10 monthly international talk credit to call outside the 100+ destinations.","$10 monthly Canada & Mexico roaming credit.","Powered by America’s largest 5G networks."] },
+  { productCode: '202663', carrierProductCode: '110', name: 'Gen Mobile Service Payment $30', amount: 30, min: 0, max: 30, data: '15 GB', talk: 'UNLIMITED', text: 'UNLIMITED', isAddon: false,
+    abbreviatedDescription: ["15GB of high-speed data.","Unlimited nationwide talk & global text.","Up to 10GB mobile hotspot.","Unlimited calling to 100+ int’l destinations."], fullDescription: ["15GB of high-speed data.","Unlimited nationwide talk & global text.","Up to 10GB mobile hotspot (uses plan high-speed data).","Unlimited calling to 100+ int’l destinations while in the U.S.","$10 monthly international talk credit to call outside the 100+ destinations.","$10 monthly Canada & Mexico roaming credit.","Powered by America’s largest 5G networks."] },
+  { productCode: '202664', carrierProductCode: '111', name: 'Gen Mobile Service Payment $40', amount: 40, min: 0, max: 40, data: '25 GB', talk: 'UNLIMITED', text: 'UNLIMITED', isAddon: false,
+    abbreviatedDescription: ["25GB of high-speed data.","Unlimited nationwide talk & global text.","Up to 10GB mobile hotspot.","Unlimited calling to 100+ int’l destinations."], fullDescription: ["25GB of high-speed data.","Unlimited nationwide talk & global text.","Up to 10GB mobile hotspot (uses plan high-speed data).","Unlimited calling to 100+ int’l destinations while in the U.S.","$10 monthly international talk credit to call outside the 100+ destinations.","$10 monthly Canada & Mexico roaming credit.","Powered by America’s largest 5G networks."] },
+  { productCode: '202665', carrierProductCode: '112', name: 'Gen Mobile Service Payment $50', amount: 50, min: 0, max: 50, data: 'UNLIMITED', talk: 'UNLIMITED', text: 'UNLIMITED', isAddon: false,
+    abbreviatedDescription: ["Unlimited data, nationwide talk & global text.","45GB of high-speed data, reduced speeds thereafter.","Up to 10GB mobile hotspot.","Unlimited calling to 100+ int’l destinations."], fullDescription: ["Unlimited data, nationwide talk & global text.","45GB of high-speed data, reduced speeds thereafter.","Up to 10GB mobile hotspot (uses plan high-speed data).","Unlimited calling to 100+ int’l destinations while in the U.S.","$10 monthly international talk credit to call outside the 100+ destinations.","$10 monthly Canada & Mexico roaming credit.","Powered by America’s largest 5G networks."] },
+];
+const GEN_ADDON_PRODUCTS = [
+  { productCode: '204276', carrierProductCode: '187', name: 'Gen Mobile North America Roaming $5', amount: 5, min: 0, max: 5, data: '250 MB', talk: '250 Minutes', text: '250 Texts', isAddon: true,
+    abbreviatedDescription: ["Talk, Text & Data in Canada and Mexico","250 Minutes","250 Texts","250MB Data"], fullDescription: ["Talk, Text & Data in Canada and Mexico","250 Minutes","250 Texts","250MB Data"] },
+  { productCode: '204277', carrierProductCode: '188', name: 'Gen Mobile North America Roaming $10', amount: 10, min: 0, max: 10, data: '500 MB', talk: '500 Minutes', text: '500 Texts', isAddon: true,
+    abbreviatedDescription: ["Talk, Text & Data in Canada and Mexico","500 Minutes","500 Texts","500MB Data"], fullDescription: ["Talk, Text & Data in Canada and Mexico","500 Minutes","500 Texts","500MB Data"] },
+  { productCode: '204304', carrierProductCode: 'GENDATA05', name: 'Gen Mobile RTR Add-On 1GB Data $5', amount: 5, min: 0, max: 5, data: '1 GB', talk: 'N/A', text: 'N/A', isAddon: true,
+    abbreviatedDescription: ["1GB High-Speed Data"], fullDescription: ["1GB High-Speed Data"] },
+  { productCode: '204305', carrierProductCode: 'GENDATA10', name: 'Gen Mobile RTR Add-On 2 GB Data $10', amount: 10, min: 0, max: 10, data: '2 GB', talk: 'N/A', text: 'N/A', isAddon: true,
+    abbreviatedDescription: ["2GB High-Speed Data"], fullDescription: ["2GB High-Speed Data"] },
+];
+const GEN_RES = {
+  // GET /customer/details/{phone}   (error → { detail })
+  customerDetails: { customerID: 6675160, firstName: 'EDJ', lastName: 'GONZALEZ', phoneNumber: '3234924329', sim: '89014102333792814052', deviceImei: '356835115491143',
+    carrier: 'DISHATT', carrierProductCode: '109', enrollmentId: 'A7815918', planExpiracionDate: '2026-11-07 03:00:00', advanceMonths: 0,
+    lastStackedPlan: null, secretInformation: { accountPassword: '1234' } },
+  customerDetailsError: null,
+  // GET /customer/balance/{phone}
+  balance: { data: '6.2 GB' }, balanceError: false,
+  // POST /customer/port-status {PhoneNumber, Carrier} — errors are silent
+  portStatus: { responseDescription: 'PS-104 - Account number required or incorrect' },
+  // GET /product?isActivationServiceMethodId=false / =true
+  serviceProducts: [...GEN_PLAN_PRODUCTS, ...GEN_ADDON_PRODUCTS], serviceProductsError: false,
+  activationProducts: GEN_ACTIVATION_PRODUCTS, activationProductsError: false,
+  // GET /product/discounts
+  discounts: [],
+  // GET /activation/device-info/{carrier}/{imei}
+  deviceInfo: { isEsim: true, isPsim: true, blocked: 'clean', carrierLocked: 'unlocked', networkCodes: ['TMO_MVNO', 'ATT_MVNO', 'DISH_5G', 'TMB'] }, deviceInfoError: null,
+  // GET /activation/validate-sim/{sim}
+  validateSim: { isValidSim: true, carrier: 'DISHATT' }, validateSimError: null, capsValues: false,
+  // Feature flag DynamicSmallBannerIsEnabled + GET connect.api/banner/get-small-banners (demo set)
+  bannerFlag: false, bannerSet: 'two',
+  // POST /customer/send-password
+  sendPassword: { ok: true },
+  // POST /customer/sim-swap   (error → { detail } or {})
+  simSwap: { ok: true },
+  // POST /customer/mdn-swap → { newMdn }   (error → { detail } or {})
+  mdnSwap: { ok: true, newMdn: '7865550142' },
+  // POST /payment/activation — phone | esim | pending | errDetail | errNone (demo tweak)
+  paymentActivation: 'phone',
+  // POST /payment/rtr — ok | noCarrier | errDetail | errNone (demo tweak)
+  paymentRtr: 'ok',
+  // Flags
+  flags: { GenMobileEsimForPortIsEnabled: true },
+};
+// Sample /product/discounts response (default; Tweak "Pay-ahead discounts" off → []).
+const GEN_SAMPLE_DISCOUNTS = [2, 5, 11].map(additionalMonths => ({ additionalMonths,
+  options: GEN_PLAN_PRODUCTS.map(p => ({ planCode: p.carrierProductCode, discount: +(p.amount * (additionalMonths + 1) * (additionalMonths === 2 ? 0.95 : additionalMonths === 5 ? 0.9 : 0.85)).toFixed(2) })) }));
 
 // US states (postal codes) — for service address selection
 const US_STATES = ['AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY','DC','PR'];
@@ -794,7 +866,9 @@ const BILLERS = [
   { id: 'claro',      name: 'Claro',                    cat: 'intl',   region: 'Latin America', mode: "Int'l Top-up", balance: 15.00, due: '—' },
 ];
 
-Object.assign(window, { t, GENMOBILE_SERVICE_ACCOUNT, CARRIERS, PLANS, CarrierLogo, BILLERS, BILLER_CATEGORIES, PORT_CARRIERS, US_STATES, CRICKET_ADDONS, CRICKET_ADDON_COUNTRIES, CRICKET_ESIM_FEE, CRICKET_PAYMENT_METHODS, CRICKET_SERVICE_ACCOUNT });
+GEN_RES.discounts = GEN_SAMPLE_DISCOUNTS;
+Object.assign(window, { GEN_RES, GEN_SAMPLE_DISCOUNTS });
+Object.assign(window, { t, CARRIERS, PLANS, CarrierLogo, BILLERS, BILLER_CATEGORIES, PORT_CARRIERS, US_STATES, CRICKET_ADDONS, CRICKET_ADDON_COUNTRIES, CRICKET_ESIM_FEE, CRICKET_PAYMENT_METHODS, CRICKET_SERVICE_ACCOUNT });
 
 // ── Inventory ───────────────────────────────────────────────
 
@@ -825,6 +899,7 @@ const SKUS = [
   { id: 'SIM-ATT-3CUT',   name: 'AT&T Prepaid SIM',          cat: 'sim',    cost:   1.50, minPrice:  10.00, upc: '850001234581',  carrier: 'att',     color: '—',         serialized: true,  onHand: 41, status: 'active', discount: false, nonRev: false },
   { id: 'SIM-VZ-3CUT',    name: 'Verizon Prepaid SIM',       cat: 'sim',    cost:   1.80, minPrice:  10.00, upc: '850001234598',  carrier: 'verizon', color: '—',         serialized: true,  onHand: 22, status: 'active', discount: false, nonRev: false },
   { id: 'SIM-ULTRA',      name: 'Ultra Mobile SIM',          cat: 'sim',    cost:   1.20, minPrice:   9.99, upc: '850001234604',  carrier: 'ultra',   color: '—',         serialized: true,  onHand: 4,  status: 'active', discount: false, nonRev: false },
+  { id: 'SIM-GEN-3CUT',   name: 'GenMobile SIM',             cat: 'sim',    cost:   1.20, minPrice:   9.99, upc: '850001234611',  carrier: 'genmobile', color: '—',       serialized: true,  onHand: 5,  status: 'active', discount: false, nonRev: false },
   { id: 'ESIM-TM-QR',     name: 'T-Mobile eSIM QR',          cat: 'sim',    cost:   0.50, minPrice:   5.00, upc: '',              carrier: 'tmobile', color: '—',         serialized: false, onHand: 0,  status: 'active', discount: false, nonRev: true },
 
   // Accessories — non-serialized
@@ -844,6 +919,7 @@ const SKUS = [
 
   // Devices & MiFi — serialized
   { id: 'MIFI-FRANKLIN',  name: 'Franklin T10 Hotspot',      cat: 'devices', cost: 49.00, minPrice:  79.00, upc: '857230001230', carrier: 'tmobile', color: 'Black',     serialized: true,  onHand: 6,  status: 'active', discount: true,  nonRev: false },
+  { id: 'TF-HINT-5G',     name: 'Tracfone 5G Home Internet Gateway', cat: 'devices', cost: 99.00, minPrice: 129.00, upc: '616960301245', carrier: 'tracfone', color: 'White', serialized: true,  onHand: 4,  status: 'active', discount: false, nonRev: false },
   { id: 'TAB-A9-32',      name: 'Galaxy Tab A9 32GB Wi-Fi',  cat: 'devices', cost: 118.00, minPrice: 149.00, upc: '887276923405', carrier: '',       color: 'Graphite',  serialized: true,  onHand: 2,  status: 'active', discount: true,  nonRev: false },
 
   // Other
