@@ -152,7 +152,7 @@ function StepHeading({ title, sub }) {
   );
 }
 
-function AccountLookup({ tr, carrierId, mode = 'lookup', onCancel, onChangeCarrier, onAdd, onCricket, onGen, onVerizon }) {
+function AccountLookup({ tr, carrierId, mode = 'lookup', onCancel, onChangeCarrier, onAdd, onCricket, onGen, onVerizon, onSimple, onTracfone }) {
   const carrierLocked = !!carrierId;
   const [carrier, setCarrier] = React.useState(carrierId || null);
   const [phone, setPhone] = React.useState('');
@@ -290,7 +290,7 @@ function AccountLookup({ tr, carrierId, mode = 'lookup', onCancel, onChangeCarri
                 const cs = c.comingSoon;
                 return (
                   <button key={c.id}
-                    onClick={() => { if (cs) return; if (c.id === 'cricket' && onCricket) { onCricket(); return; } if (c.id === 'genmobile' && onGen) { onGen(); return; } if (c.id === 'verizon' && onVerizon) { onVerizon(); return; } setCarrier(c.id); setStage('lookup'); }}
+                    onClick={() => { if (cs) return; if (c.id === 'cricket' && onCricket) { onCricket(); return; } if (c.id === 'genmobile' && onGen) { onGen(); return; } if (c.id === 'verizon' && onVerizon) { onVerizon(); return; } if (c.id === 'simple' && onSimple) { onSimple(); return; } if (c.id === 'tracfone' && onTracfone) { onTracfone(); return; } setCarrier(c.id); setStage('lookup'); }}
                     aria-disabled={cs || undefined}
                     className={
                       'relative p-5 rounded-xl border bg-surface text-left transition-all flex flex-col items-center justify-center gap-2 min-h-[120px] ' +
