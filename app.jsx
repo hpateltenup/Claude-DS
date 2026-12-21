@@ -222,6 +222,7 @@ function App() {
               onChangeCarrier={carrierPre ? () => { setHubCarrierId(carrierPre); setScreen('carrierHub'); setCarrierPre(null); } : null}
               onCricket={() => setCarrierPre('cricket')}
               onGen={() => setCarrierPre('genmobile')}
+              onSimple={() => onPickService('quickpay', 'simple')}
               onAdd={addItem} />
           ))}
           {screen === 'refill' && (
@@ -249,6 +250,9 @@ function App() {
               onCricket={() => setCarrierPre('cricket')}
               onGen={() => { const cp = changePlan; setChangePlan(false); genOpen(cp ? 'changePlan' : 'accountLookup'); }}
               onVerizon={() => setCarrierPre('verizon')}
+              // Picked from the home services list: Simple Mobile / Tracfone open their own Account Lookup / Change Plan.
+              onSimple={() => { const cp = changePlan; setChangePlan(false); onPickService(cp ? 'plan' : 'accountLookup', 'simple'); }}
+              onTracfone={() => { const cp = changePlan; setChangePlan(false); onPickService(cp ? 'plan' : 'accountLookup', 'tracfone'); }}
               onAdd={addItem} />
           ))}
           {screen === 'genService' && genSvc && (

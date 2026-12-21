@@ -532,7 +532,7 @@ function SmServiceTweaks({ show, kind, tw, setTw, at, onJump, addLine }) {
     <SmTwPanel show={show} title={'Simple Mobile · ' + (kind === 'upgrade' ? 'Device Upgrade' : SM_SVC[kind].title)}>
       <div className="text-[11px] text-text-2 leading-snug">Changes apply at once to the number already looked up.</div>
       <div className="mt-2 rounded-lg border border-border-soft bg-surface-2 divide-y divide-border-soft text-[11.5px]" role="list" aria-label="Test values">
-        {[['Phone / ESN (found)', 'Any valid value'], ['ESN (real test)', SM_V_MOCK.esn], ['Ending 0000', 'Account not Found'], ['Ending 2222', 'No devices found'], ['Account PIN', SM_V_MOCK.pin], ['PIN → fallback (12416)', SM_V_MOCK.pinFb1], ['PIN → fallback (12503)', SM_V_MOCK.pinFb2], ['PIN → Locked (12432)', SM_V_MOCK.pinLock]].map(([k, v]) => (
+        {[['Phone / ESN (found)', 'Any valid value'], ['ESN (real test)', SM_V_MOCK.esn], ['Ending 0000', 'Account not Found'], ['Ending 2222', 'No devices found'], ['Code (OTP)', SM_V_MOCK.code], ['Code → PIN (12416)', SM_V_MOCK.codeFb1], ['Code → PIN (12503)', SM_V_MOCK.codeFb2], ['Code → Locked (12432)', SM_V_MOCK.codeLock], ['Account PIN', SM_V_MOCK.pin], ['PIN → Locked', SM_V_MOCK.pinLock]].map(([k, v]) => (
           <div key={k} role="listitem" className="flex items-center justify-between gap-2 px-2.5 py-1.5"><span className="text-text-3">{k}</span><span className="font-mono tabular-nums font-semibold text-text-1 truncate">{v}</span></div>
         ))}
       </div>

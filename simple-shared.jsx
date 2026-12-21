@@ -39,6 +39,7 @@ const SM_SVC_TEST = [
   ['1106', 'Account', 'Line 1 plan has no name (Not Specified)', { line1Plan: 'notSpecified' }],
   ['1107', 'Account', 'One line on the account', { lineCount: 1 }],
   ['1108', 'Account', '4 lines: active · inactive · past due · expired', { lineCount: 4, l2: 'inactive', l3: 'pastDue', l4: 'expired' }],
+  ['1113', 'Account', '2 lines to reactivate (pick one in the drawer)', { lineCount: 3, l2: 'inactive', l3: 'pastDue' }],
   ['1109', 'Account', 'Line 1 locked (blocks SIM Swap / Upgrade)', { lineLock: true }],
   ['1110', 'Account', 'Amount-due pricing fails (no Amount Due, no Refill)', { amountDue: false }],
   ['1111', 'Account', '5 active lines → Add Line disabled', { activeCount: 'max' }],
@@ -163,6 +164,11 @@ const SM_PORT_CARRIERS = ['ASSURANCE WIRELESS', 'AT&T', 'BELLSOUTH', 'BOOST MOBI
 const SM_STATES = [...US_STATES, ...['AS', 'GU', 'MP', 'VI', 'FM', 'MH', 'PW'].filter(x => !US_STATES.includes(x))];
 const SM_EMPTY_PORT = { account: '', pin: '', phone: '', carrier: '', other: '', first: '', last: '', address: '', city: '', state: '', zip: '' };
 const SM_INACTIVE = ['INACTIVE', 'PASTDUE', 'PAST_DUE', 'EXPIRED', 'DEACTIVATED', 'SUSPENDED'];
+// Line status → design-system VBadge severity, same as Tracfone: Active = success · Past Due = warn · Suspended = danger ·
+// Expired = caution · Inactive / Deactivated / other = secondary.
+const smStatusSev = (st) => { const u = String(st || '').toUpperCase();
+  return u === 'ACTIVE' ? 'success' : (u === 'PASTDUE' || u === 'PAST_DUE') ? 'warn' : u === 'SUSPENDED' ? 'danger' : u === 'EXPIRED' ? 'caution' : 'secondary'; };
+window.smStatusSev = smStatusSev;
 const SM_LOCK_TIP = 'This action is blocked because this line is locked. To unlock line(s), the customer must log in to their account and update their line lock settings, or contact customer support.';
 const smNetName = (n) => (n === 'tmobile' ? 'T-Mobile' : n === 'verizon' ? 'Verizon' : '');
 const smMoney = (v) => (v < 0 ? '-$' : '$') + Math.abs(Number(v) || 0).toFixed(2);
@@ -195,6 +201,7 @@ function SmMsg({ severity = 'info', title, closable, onClose, className = '', ch
 // Normal state = the one-time code texted to the customer, so every text there says code / OTP (legacy: "One-Time Password
 // Required." · "To view or change your account, please enter code. We've sent a code to your customer at:"). PIN wording only in the PIN state.
 function SmCpniForm({ expected, onValid, onWrong, autoFocus = true, idPrefix = 'sm-cpni', backBtn, fallback = false, phone }) {
+  const n = fallback ? 4 : 6;
   const [pin, setPin] = React.useState('');
   const [err, setErr] = React.useState(null);
   const [cooldown, setCooldown] = React.useState(90);
@@ -213,12 +220,13 @@ function SmCpniForm({ expected, onValid, onWrong, autoFocus = true, idPrefix = '
     // Legacy wording: incomplete → "PIN must be 4 digits" · non-digits → "PIN must contain only numbers" · wrong PIN →
     // the carrier's message (onWrong may return it), or "Incorrect PIN" when there is none.
     const w = fallback ? 'PIN' : 'OTP';
-    if (v.length !== 4) { setErr(w + ' must be 4 digits'); return; }
-    if (!/^\d{4}$/.test(v)) { setErr(w + ' must contain only numbers'); return; }
+    if (v.length !== n) { setErr(w + ' must be ' + n + ' digits'); return; }
+    if (!new RegExp('^\\d{' + n + '}$').test(v)) { setErr(w + ' must contain only numbers'); return; }
     if (v !== String(expected)) { const r = onWrong && onWrong(v); if (r === true) return; setErr(typeof r === 'string' && r ? r : fallback ? 'Incorrect PIN' : 'Incorrect code'); return; }
     setErr(null); onValid();
   };
   const label = smT(fallback ? 'Enter PIN' : 'Enter OTP');
+  // OTP (texted code) = 6 digits, shown; PIN = 4 digits, masked — same as Tracfone.
   return (
     <div>
       {!fallback && <div className="flex items-start gap-3 rounded-xl border p-3.5" style={{ background: 'rgba(22,139,106,0.06)', borderColor: 'rgba(22,139,106,0.25)' }}>
@@ -234,7 +242,7 @@ function SmCpniForm({ expected, onValid, onWrong, autoFocus = true, idPrefix = '
           <div key={otpKey} id={idPrefix + '-pin'} role="group" aria-label={label} aria-describedby={idPrefix + '-err'}
             onChange={e => { const v = Array.from(e.currentTarget.querySelectorAll('.qp-otp input')).map(i => i.value).join(''); setPin(v); setErr(null); }}
             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); validate(); } }}>
-            {React.createElement(window.QpayDesignSystem_d083ea.VInputOtp, { length: 4, integerOnly: true, mask: true, size: 'large', invalid: !!err, autoFocus })}
+            {React.createElement(window.QpayDesignSystem_d083ea.VInputOtp, { length: n, integerOnly: true, mask: fallback, size: 'large', invalid: !!err, autoFocus })}
           </div>
         </div>
         {resent && <div className="mt-2 flex items-center gap-1.5 text-[12px] font-semibold text-qp-sage anim-in" role="status"><span className="w-3.5 h-3.5 inline-flex">{Icon.check}</span>{fallback ? smT('A new PIN has been sent. Enter it above.') : 'A new code has been sent. Enter it above.'}</div>}
@@ -244,7 +252,7 @@ function SmCpniForm({ expected, onValid, onWrong, autoFocus = true, idPrefix = '
         {backBtn}
         <div className="flex-1" />
         {!fallback && resendBtn}
-        <BtnPrimary disabled={pin.length !== 4} onClick={() => validate()}>{fallback ? smT('Validate PIN') : 'Validate Code'}</BtnPrimary>
+        <BtnPrimary disabled={pin.length !== n} onClick={() => validate()}>{fallback ? smT('Validate PIN') : 'Validate Code'}</BtnPrimary>
       </FlowFooter>
     </div>
   );
@@ -604,6 +612,11 @@ const SM_ES = {
   "Validate PIN": "Validar PIN",
   "PIN must be 4 digits": "El PIN debe tener 4 dígitos",
   "PIN must contain only numbers": "El PIN debe contener solo números",
+  "OTP must be 6 digits": "El OTP debe tener 6 dígitos",
+  "Account actions": "Acciones de la cuenta",
+  "Select the line to reactivate.": "Seleccione la línea a reactivar.",
+  "Reactivate": "Reactivar",
+  "OTP must contain only numbers": "El OTP debe contener solo números",
   "PIN is required": "Se requiere el PIN",
   "PIN must be 4 digits long": "El PIN debe tener 4 dígitos",
   "Line": "Línea",

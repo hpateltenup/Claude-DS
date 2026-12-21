@@ -12,7 +12,7 @@ function spFmtPhone(n) {
   return `(${p.slice(0, 3)}) ${p.slice(3, 6)}-${p.slice(6, 10)}`;
 }
 
-function ServicePay({ tr, carrierId, onCancel, onChangeCarrier, onAdd, onCricket, onUltra, onCharter, onGen }) {
+function ServicePay({ tr, carrierId, onCancel, onChangeCarrier, onAdd, onCricket, onUltra, onCharter, onGen, onSimple }) {
   const [carrier, setCarrier] = React.useState(carrierId || null);
   const [phone, setPhone] = React.useState('');
   const [confirm, setConfirm] = React.useState('');
@@ -123,7 +123,7 @@ function ServicePay({ tr, carrierId, onCancel, onChangeCarrier, onAdd, onCricket
                 const cs = c.comingSoon;
                 return (
                   <button key={c.id}
-                    onClick={() => { if (cs) return; if (c.id === 'cricket' && onCricket) { onCricket(); return; } if (c.id === 'ultra' && onUltra) { onUltra(); return; } if (c.id === 'charter' && onCharter) { onCharter(); return; } if (c.id === 'genmobile' && onGen) { onGen(); return; } setCarrier(c.id); }}
+                    onClick={() => { if (cs) return; if (c.id === 'cricket' && onCricket) { onCricket(); return; } if (c.id === 'ultra' && onUltra) { onUltra(); return; } if (c.id === 'charter' && onCharter) { onCharter(); return; } if (c.id === 'genmobile' && onGen) { onGen(); return; } if (c.id === 'simple' && onSimple) { onSimple(); return; } setCarrier(c.id); }}
                     aria-disabled={cs || undefined}
                     className={
                       'relative p-5 rounded-xl border bg-surface text-left transition-all flex flex-col items-center justify-center gap-2 min-h-[120px] ' +
