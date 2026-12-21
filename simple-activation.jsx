@@ -44,7 +44,12 @@ function SimpleActivation({ tr, mode = 'new', account, showTweaksBtn, spApproval
   const showAcct = !addLine && lines.length === 0 && !a.done && !(d.check && !d.check.byop && d.check.account);
   const ids = ['intake', ...(showAcct ? ['account'] : []), 'setup', 'plan', 'review'];
   const names = { intake: 'DEVICE', account: 'ACCOUNT', setup: 'SETUP', plan: 'PLAN', review: 'REVIEW' };
-  const steps = [{ n: 1, label: smT('CARRIER') }, ...ids.map((id, i) => ({ n: i + 2, label: smT(names[id]) }))];
+  // Add Line continues the lookup's stepper (as Tracfone Add a Device): LOOKUP · VERIFY (· ACCOUNT from the account page).
+  const pre = addLine ? ['LOOKUP', 'VERIFY', ...(entry === 'tile' ? [] : ['ACCOUNT'])] : [];
+  const steps = [{ n: 1, label: smT('CARRIER') }, ...pre.map((l, i) => ({ n: i + 2, label: smT(l) })), ...ids.map((id, i) => ({ n: pre.length + i + 2, label: smT(names[id]) }))];
+  // Header: from the account page it stays "Account Lookup" (AT&T / Tracfone); from the Add Line tile it says "Add Line".
+  const head = addLine ? (entry === 'tile' ? { t: tr.addLineTitle || 'Add Line', s: tr.addLineDesc } : { t: tr.accountLookupTitle, s: tr.accountLookupDesc })
+    : { t: smT(hotspot ? 'Hotspot Activation' : 'New Activation'), s: smT(hotspot ? 'Activate a mobile hotspot device' : 'Activate a SIM or eSIM') };
   const goAfterIntake = (check) => setStep(!addLine && lines.length === 0 && !a.done && (check.byop || !check.account) ? 'account' : 'setup');
   // Pills only once the device is known (device check passed or BYOP registered): eSIM line → eSIM; dual-SIM left on physical → SIM;
   // physical-only phone → no pill (spec §4).
@@ -441,8 +446,8 @@ function SimpleActivation({ tr, mode = 'new', account, showTweaksBtn, spApproval
 
   return (
     <div>
-      <FlowHead onBack={() => (onHome ? onHome() : onCancel())} title={smT(hotspot ? 'Hotspot Activation' : 'New Activation')} sub={smT(hotspot ? 'Activate a mobile hotspot device' : 'Activate a SIM or eSIM')}
-        step={ids.indexOf(step) + 2} steps={steps} carrierId="simple" onChangeCarrier={onChangeCarrier} tr={tr} />
+      <FlowHead onBack={() => (onHome ? onHome() : onCancel())} title={head.t} sub={head.s}
+        step={pre.length + ids.indexOf(step) + 2} steps={steps} carrierId="simple" onChangeCarrier={onChangeCarrier} tr={tr} />
       {tw.smartPayFlag && window.SmartPayActivation && <window.SmartPayActivation approval={spApproval} setApproval={setSpApproval} />}
       <FlowCard>
         {step === 'intake' && <SmIntake c={c} />}

@@ -96,7 +96,7 @@ function CPFeat({ children }) {
     </div>
   );
 }
-function PlanCardDetailed({ plan, selected, current, onDetails, onSelect, badge }) {
+function PlanCardDetailed({ plan, selected, current, onDetails, onSelect, badge, notes }) {
   const tr = t[window.LANG || 'en'];
   return (
     <div onClick={onSelect}
@@ -104,7 +104,12 @@ function PlanCardDetailed({ plan, selected, current, onDetails, onSelect, badge 
         (selected ? 'border-qp-red shadow-qp-md ring-1 ring-[rgba(185,35,29,0.40)]' : 'border-border-soft hover:border-border-strong hover:shadow-qp-sm')}>
       <div className={'flex items-center justify-between gap-2 px-4 py-3 border-b ' +
         (selected ? 'bg-highlight border-qp-red/30' : 'bg-surface-2 border-border-soft')}>
-        <span className={'text-[14px] font-bold tracking-tight-2 text-text-1 min-w-0 ' + (plan.perLabel ? 'leading-snug' : 'truncate')}>{plan.name}</span>
+        {/* Optional badge = design-system VBadge (variant "tag") in the header, with the title — as VPlanCard. badge: { value, severity } */}
+        {/* Title: always one line with "…" (full name on hover) — same as the reference GenMobile card, at every width. */}
+        <span className="min-w-0 flex-1 flex flex-col items-start gap-1">
+          {badge && window.QpayDesignSystem_d083ea && window.QpayDesignSystem_d083ea.VBadge && React.createElement(window.QpayDesignSystem_d083ea.VBadge, { variant: 'tag', severity: badge.severity, value: badge.value })}
+          <span title={plan.name} className="block max-w-full text-[14px] font-bold tracking-tight-2 text-text-1 truncate">{plan.name}</span>
+        </span>
         <span className="flex items-baseline gap-0.5 flex-shrink-0">
           <span className="text-[11px] font-bold text-text-2">$</span>
           <span className="text-[22px] font-extrabold tracking-tight-3 text-text-1 leading-none">{plan.price.toFixed(0)}</span>
@@ -118,6 +123,12 @@ function PlanCardDetailed({ plan, selected, current, onDetails, onSelect, badge 
             {tr.cpCurrentLine}
           </div>
         )}
+        {/* Extra plan notes (e.g. "Annual plan") — same line as "This line's current plan", in place of badges. */}
+        {(notes || []).filter(Boolean).map((n, i) => (
+          <div key={i} className="flex items-center gap-1.5 mb-3 text-qp-sage text-[11px] font-semibold">
+            <span className="w-3.5 h-3.5 inline-flex">{Icon.check}</span>{n}
+          </div>
+        ))}
         <div className="flex flex-col gap-2 mb-3">
           {(plan.perks || []).slice(0, 3).map((p, i) => <CPFeat key={i}>{p}</CPFeat>)}
           {onDetails && (

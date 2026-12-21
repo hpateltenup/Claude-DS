@@ -385,6 +385,7 @@ function TracfoneAccountLookup({ tr, kind: kind0 = 'accountLookup', showTweaksBt
   const cardOf = (p) => { const term = String(p.planLenght == null ? '' : p.planLenght).trim() ? '/ ' + String(p.planLenght).trim() : '';
     return { id: p.id, name: p.name, price: Number(p.amount) || 0, perLabel: term || ' ', perks: [...(p.autoPay ? [p.autoPay] : []), ...[].concat(p.abbreviatedDescription || [])], talk: p.talk || '-', text: p.text || '-', data: p.data || '-' }; };
   const isCurOf = (p, cur) => (p.carrierProductCode && p.carrierProductCode === cur.carrierProductCode) || (p.productCode && p.productCode === cur.productCode);
+  const noteOf = (p) => [parseInt(p.planLenght, 10) > 30 ? 'Annual plan' : '']; // same text lines as the plan list cards
   const cpConfirmScreen = (onBack) => {
     const cur = acct.devices[reIdx].currentPlan;
     const curP = (rePlans || []).find(p => isCurOf(p, cur)) || { id: 'cur', name: cur.name || 'Not Specified', amount: cur.amount, planLenght: '', data: '-', talk: '-', text: '-' };
@@ -397,9 +398,9 @@ function TracfoneAccountLookup({ tr, kind: kind0 = 'accountLookup', showTweaksBt
         {!same ? (
           <div className="grid grid-cols-3 gap-x-3 gap-y-1 items-stretch">
             {label('Current plan')}<div />{label('New plan', true)}
-            <window.PlanCardDetailed plan={cardOf(curP)} current onDetails={curP.id !== 'cur' ? () => setDetails(curP) : undefined} />
+            <window.PlanCardDetailed plan={cardOf(curP)} current notes={noteOf(curP)} onDetails={curP.id !== 'cur' ? () => setDetails(curP) : undefined} />
             <div className="self-center justify-self-center w-9 h-9 rounded-full border border-border-soft bg-surface grid place-items-center text-text-2" aria-hidden="true"><svg viewBox="0 0 24 24" className="w-4 h-4" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></div>
-            <window.PlanCardDetailed plan={cardOf(rePlan)} selected onDetails={() => setDetails(rePlan)} />
+            <window.PlanCardDetailed plan={cardOf(rePlan)} selected notes={noteOf(rePlan)} onDetails={() => setDetails(rePlan)} />
           </div>
         ) : (<>
           <div className="flex items-center gap-3 rounded-xl border px-4 py-3.5 mb-5" role="status" style={{ background: 'rgba(250,174,66,0.12)', borderColor: 'rgba(250,174,66,0.4)' }}>
@@ -408,7 +409,7 @@ function TracfoneAccountLookup({ tr, kind: kind0 = 'accountLookup', showTweaksBt
           </div>
           <div className="w-[240px] mx-auto">
             <div className="text-center text-[11px] font-bold uppercase tracking-[0.08em] text-qp-red mb-2">Selected Plan</div>
-            <window.PlanCardDetailed plan={cardOf(rePlan)} selected onDetails={() => setDetails(rePlan)} />
+            <window.PlanCardDetailed plan={cardOf(rePlan)} selected current notes={noteOf(rePlan)} onDetails={() => setDetails(rePlan)} />
           </div>
         </>)}
         {orderBlock}
@@ -436,7 +437,8 @@ function TracfoneAccountLookup({ tr, kind: kind0 = 'accountLookup', showTweaksBt
                   {rePlans == null ? (
                     <div role="status" className="text-[12.5px] text-text-2 py-6 inline-flex items-center gap-2"><span className="w-3.5 h-3.5 rounded-full border-2 border-border-strong border-t-transparent animate-spin" aria-hidden="true"></span>Loading plans...</div>
                   ) : rePlans.length === 0 ? (
-                    <TFMsg severity="info">No eligible plans found for this line. Please contact support.</TFMsg>
+                    /* Same empty state as Cricket / GenMobile change plan (GenEmpty); legacy text kept. */
+                    <div role="status"><GenEmpty icon={Icon.plan} title="No eligible plans found for this line." body="Please contact support." /></div>
                   ) : (
                     <div className="grid gap-3 items-stretch pt-2" style={TF_GRID3} role="radiogroup" aria-label={isCP ? 'Plans' : 'Reactivation plans'}>
                       {rePlans.map(p => {
@@ -449,8 +451,8 @@ function TracfoneAccountLookup({ tr, kind: kind0 = 'accountLookup', showTweaksBt
                           <div key={p.id} role="radio" aria-checked={!!sel} tabIndex={0} className="relative h-full rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-qp-red/40"
                             onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickRePlan(p); } }}>
                             {/* Badge on the card's top border — Cricket's "Current plan" pill. */}
-                            {b && <span className={'absolute -top-2.5 left-4 z-10 px-2 h-5 inline-flex items-center rounded-full text-white text-[10px] font-bold uppercase tracking-[0.06em] ' + (b === 'ANNUAL' ? 'bg-qp-red' : 'bg-qp-sage')}>{b}</span>}
                             <div className="h-full"><window.PlanCardDetailed plan={{ id: p.id, name: p.name, price: Number(p.amount) || 0, perLabel: term || ' ', perks: [...(p.autoPay ? [p.autoPay] : []), ...[].concat(p.abbreviatedDescription || [])], talk: p.talk || '-', text: p.text || '-', data: p.data || '-' }}
+                              current={isCur} notes={[parseInt(p.planLenght, 10) > 30 ? 'Annual plan' : '']}
                               selected={!!sel} onSelect={() => pickRePlan(p)} onDetails={() => setDetails(p)} /></div>
                           </div>
                         );
