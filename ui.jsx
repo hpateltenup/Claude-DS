@@ -23,13 +23,7 @@ function StepIndicator({ step, steps }) {
 // Layout: [back] | [title / sub stack] (flex-1) | [chip (top) / stepper (bottom) stack].
 // The stepper is pinned to the bottom — it does NOT shift position when the
 // carrier chip appears or disappears (chip floats in above it).
-function FlowHead({ onBack, title, sub, step, steps, carrierId, onChangeCarrier, tr, stepsRow }) {
-  if (stepsRow) return (
-    <div className="mb-5">
-      <FlowHead onBack={onBack} title={title} sub={sub} carrierId={carrierId} onChangeCarrier={onChangeCarrier} tr={tr} />
-      {steps && <div className={'-mt-2 flex justify-end'}><StepIndicator step={step} steps={steps} /></div>}
-    </div>
-  );
+function FlowHead({ onBack, title, sub, step, steps, carrierId, onChangeCarrier, tr }) {
   return (
     <div className="flex items-stretch gap-4 mb-5">
       {onBack && (
@@ -119,7 +113,13 @@ function FieldLabel({ children, className = '' }) {
 }
 
 // Plain field input
-function FieldInput({ mono, big, className = '', ...rest }) {
+// No `...rest` destructuring here: in-browser Babel compiles it with a shared global helper
+// (`_excluded`) that a later script overwrites, which leaked `className` into the input and
+// wiped these base classes whenever a caller passed one. Copy the props by hand instead.
+function FieldInput(props) {
+  const { mono, big, className = '' } = props;
+  const rest = Object.assign({}, props);
+  delete rest.mono; delete rest.big; delete rest.className;
   return (
     <input
       className={
@@ -244,8 +244,8 @@ const DiscSpeaker = (
   </svg>
 );
 
-function Disclosure({ body, acked, onAck, review, terms, onTerms, label, head, className = '' }) {
-  const headLabel = head || (review ? 'Review Terms & Conditions' : 'Read aloud to customer');
+function Disclosure({ body, acked, onAck, review, terms, onTerms, label, headLabel: headLabelProp, className = '' }) {
+  const headLabel = headLabelProp || (review ? 'Review Terms & Conditions' : 'Read aloud to customer');
   const headIcon = review ? Icon.shield : DiscSpeaker;
   const ackLabel = label || (review
     ? 'I have read the following information to the customer.'
@@ -257,13 +257,12 @@ function Disclosure({ body, acked, onAck, review, terms, onTerms, label, head, c
     <div className={'rounded-xl border border-border-soft bg-surface overflow-hidden shadow-qp-sm ' + className}>
       <div className="flex items-center gap-2.5 px-4 py-2.5" style={{ background: 'rgba(250,174,66,0.20)' }}>
         <span className="w-[18px] h-[18px] inline-flex text-[#8A6A00] flex-shrink-0">{headIcon}</span>
-        <span className="text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#8A6A00]">{headLabel}</span>
+        <span className="text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#8A6A00] whitespace-nowrap">{headLabel}</span>
       </div>
       {!review && body && <p className="text-[12.5px] text-text-2 leading-snug m-0 px-4 py-3.5">{body}</p>}
       <button
-        type="button" role="checkbox" aria-checked={!!acked}
         onClick={() => onAck(!acked)}
-        className={'w-full flex items-center gap-3 px-4 py-3 border-t text-left focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-qp-red transition-colors min-h-[52px] ' +
+        className={'w-full flex items-center gap-3 px-4 py-3 border-t text-left transition-colors min-h-[52px] ' +
           (acked ? 'border-qp-sage/30' : 'border-border-soft hover:bg-black/[0.02]')}
         style={acked ? { background: 'rgba(22,139,106,0.07)' } : {}}>
         <span className={'w-5 h-5 rounded-md grid place-items-center flex-shrink-0 border-2 transition-all ' +
@@ -287,124 +286,9 @@ function dataDisclaimer(carrierName) {
   return `${carrierName || 'The carrier'} may slow data speeds when the network is busy. Data usage will allow 30 GB high speed, then 1.5 Mbps for the remainder of the monthly plan cycle.`;
 }
 
-// Pay Ahead bar — calendar icon + question/sub on the left, DS VSelectButton (1/3/6/12) on the right.
-function PayAheadBar({ labelId, title, sub, flag, options, value, onChange, className = '' }) {
-  return (
-    <div className={'flex items-center justify-between gap-4 flex-wrap rounded-xl border border-border-soft bg-surface-2 px-4 py-3 ' + className}>
-      <div className="flex items-center gap-3 min-w-0">
-        <span className="w-8 h-8 rounded-full grid place-items-center flex-shrink-0 text-[#8A6A00]" style={{ background: 'rgba(250,174,66,0.16)' }} aria-hidden="true"><svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></span>
-        <div className="min-w-0">
-          <div id={labelId} className="text-[12px] font-bold tracking-[0.04em] text-text-1 inline-flex items-center gap-2">{title}{flag}</div>
-          <div className="text-[11.5px] text-text-2 mt-0.5">{sub}</div>
-        </div>
-      </div>
-      <div role="group" aria-labelledby={labelId} className="flex-shrink-0 flex items-center">
-        {React.createElement(window.QpayDesignSystem_d083ea.VSelectButton, { key: labelId + value, options, modelValue: value, onChange })}
-      </div>
-    </div>
-  );
-}
-
-// Page-to-page navigation that works inside the migrated canvas: assigning
-// window.location.href is blocked there, but a real link click is routed to the page.
-function openProjectPage(file) {
-  const a = document.createElement('a');
-  a.href = file; a.style.display = 'none';
-  document.body.appendChild(a); a.click(); a.remove();
-}
-// Open the POS app on a given screen (the POS restores its screen from qpay-state).
-function goToPOS(screen) {
-  const known = ['billpay','inventory','orders','invoices','transactions','preferences'];
-  try {
-    const s = JSON.parse(localStorage.getItem('qpay-state') || '{}');
-    s.screen = known.includes(screen) ? screen : 'home';
-    localStorage.setItem('qpay-state', JSON.stringify(s));
-  } catch (e) {}
-  openProjectPage('QPAY POS.html');
-}
-
-function SalesTabs({ value }) {
-  const pages = { invoices: 'Invoices.html', orders: 'Orders.html', transactions: 'Transactions.html' };
-  return (
-    <div className="mb-4">
-      <Seg options={[{ value: 'invoices', label: 'Invoices' }, { value: 'orders', label: 'Orders' }, { value: 'transactions', label: 'Transactions' }]} value={value}
-        onChange={(v) => { if (v === value) return; if (window.__qpNav) window.__qpNav(v); else openProjectPage(pages[v]); }} />
-    </div>
-  );
-}
-
-// Keypad "Clear all" key (bottom-left slot): empties the number field(s) in one tap. Shared by every phone keypad.
-function KeypadClearKey({ onClick, disabled, label = 'Clear all' }) {
-  return (
-    <button type="button" onClick={onClick} disabled={disabled} aria-label={label} title={label}
-      className="h-[60px] rounded-xl bg-surface-2 border border-border-soft text-text-2 grid place-items-center hover:bg-qp-red/10 hover:border-qp-red/40 hover:text-qp-red active:translate-y-px transition-all focus-visible:ring-2 focus-visible:ring-qp-red disabled:opacity-40 disabled:pointer-events-none">
-      <i className="pi pi-eraser" style={{ fontSize: 18 }} aria-hidden="true" />
-    </button>
-  );
-}
-
-// Confirm Payment drawer (DS VConfirmDrawer): username + password checked by an API call before a sale is added to the cart.
-// verify(user, pwd, done) runs the check and calls done(true | false); onVerified runs after a correct login.
-const CPD_EN = { title: 'Confirm Payment', body: 'Please Enter Username and Password', username: 'Username', password: 'Password',
-  showPwd: 'Show password', hidePwd: 'Hide password', bad: 'Username or password is incorrect.', cancel: 'Cancel', submit: 'Submit', verifying: 'Verifying…' };
-function ConfirmPaymentDrawer({ labels, verify, onVerified, onClose, idPrefix = 'cpd' }) {
-  const DS = window.QpayDesignSystem_d083ea || {};
-  const L = { ...CPD_EN, ...(labels || {}) };
-  const [user, setUser] = React.useState('');
-  const [pwd, setPwd] = React.useState('');
-  const [show, setShow] = React.useState(false);
-  const [busy, setBusy] = React.useState(false);
-  const [err, setErr] = React.useState(null);
-  const alive = React.useRef(true);
-  React.useEffect(() => () => { alive.current = false; }, []);
-  const ready = !!user.trim() && !!pwd && !busy;
-  const close = () => { if (!busy) onClose(); };
-  const submit = () => {
-    if (!ready) return;
-    setBusy(true); setErr(null);
-    verify(user.trim(), pwd, (ok) => {
-      if (!alive.current) return;
-      setBusy(false);
-      if (ok) { onVerified(); return; }
-      setErr(L.bad); setPwd('');
-      setTimeout(() => { const el = document.getElementById(idPrefix + '-pwd'); if (el) el.focus(); }, 0);
-    });
-  };
-  const stage = document.getElementById('stage');
-  if (!DS.VConfirmDrawer || !stage) return null;
-  const req = <span className="text-qp-red ml-1" aria-hidden="true">*</span>;
-  return ReactDOM.createPortal(React.createElement(DS.VConfirmDrawer, {
-    visible: true, position: 'right', header: L.title, onCancel: close,
-    footer: () => (
-      <div className="flex gap-2">
-        {React.createElement(DS.VButton, { buttonType: 'button', severity: 'secondary', variant: 'outlined', customClass: 'flex-1', label: L.cancel, disabled: busy, onClick: close })}
-        {React.createElement(DS.VButton, { buttonType: 'submit', form: idPrefix + '-form', severity: 'primary', customClass: 'flex-1', label: busy ? L.verifying : L.submit, loading: busy, disabled: !ready })}
-      </div>
-    ),
-  },
-    <form id={idPrefix + '-form'} noValidate onSubmit={e => { e.preventDefault(); submit(); }} className="flex flex-col gap-4">
-      <p className="text-[13px] text-text-2 m-0">{L.body}</p>
-      {err && (DS.VMessage ? React.createElement(DS.VMessage, { severity: 'error', size: 'small' }, <span role="alert">{err}</span>) : <div role="alert" className="text-[11.5px] text-qp-red font-semibold">{err}</div>)}
-      <div>
-        <FieldLabel><span id={idPrefix + '-user-l'}>{L.username}</span>{req}</FieldLabel>
-        <FieldInput id={idPrefix + '-user'} aria-labelledby={idPrefix + '-user-l'} aria-required="true" autoComplete="username" autoFocus value={user} disabled={busy} aria-invalid={!!err}
-          onChange={e => { setUser(e.target.value); setErr(null); }} />
-      </div>
-      <div>
-        <FieldLabel><span id={idPrefix + '-pwd-l'}>{L.password}</span>{req}</FieldLabel>
-        <div className="relative">
-          <FieldInput id={idPrefix + '-pwd'} aria-labelledby={idPrefix + '-pwd-l'} aria-required="true" type={show ? 'text' : 'password'} autoComplete="current-password" className="pr-11" value={pwd} disabled={busy} aria-invalid={!!err}
-            onChange={e => { setPwd(e.target.value); setErr(null); }} />
-          <button type="button" onClick={() => setShow(v => !v)} disabled={busy} aria-label={show ? L.hidePwd : L.showPwd} aria-pressed={show}
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-lg text-text-3 hover:text-text-1 hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-qp-red disabled:opacity-50">
-            <i className={'pi ' + (show ? 'pi-eye-slash' : 'pi-eye')} style={{ fontSize: 15 }} aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-    </form>
-  ), stage);
-}
-
+// Screen demo controls. They no longer float on the design: each screen's controls render
+// as a titled section inside the single Tweaks panel, which opens from the editor's
+// Tweaks toggle at the top. Closed panel = no demo controls on screen.
 function TwSection({ title, onReset, resetLabel = 'Reset tweaks', children }) {
   const [slot, setSlot] = React.useState(() => window.__qpTwSlot || null);
   React.useEffect(() => {
@@ -428,7 +312,7 @@ function TwSection({ title, onReset, resetLabel = 'Reset tweaks', children }) {
 
 Object.assign(window, {
   TwSection,
-  KeypadClearKey, ConfirmPaymentDrawer, SalesTabs, StepIndicator, PayAheadBar, openProjectPage, goToPOS,
+  StepIndicator,
   FlowHead, FlowCard, FlowGrid, FlowSection,
   CarrierChip,
   FieldLabel, FieldInput, FieldWithScan, FieldHint,

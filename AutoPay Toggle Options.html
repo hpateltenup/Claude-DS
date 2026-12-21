@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><script src="./_runtime/open-from-disk.js" data-key="3db2ca6a-0388-4ff5-a135-49bbec009afe" data-libraries="react react-dom babel"></script>
+<meta charset="utf-8">
+<title>AutoPay Toggle — Options</title>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/colors.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/typography.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/radii.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/shadows.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/base.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/_ds_bundle.js"></script>
+<style>
+body{font-family:'Geist',sans-serif;color:var(--p-text-color)}
+a{color:var(--p-primary-500)}a:hover{color:var(--p-primary-600)}
+.ab{position:absolute;width:760px;background:var(--p-surface-100);border-radius:16px;padding:28px}
+.ab-h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color);margin-bottom:4px}
+.ab-t{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:0 0 4px}
+.ab-n{font-size:13px;color:var(--p-text-muted-color);margin:0 0 20px;text-wrap:pretty}
+
+.lbl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)}
+.t1{font-size:13px;font-weight:600;color:var(--p-text-color)}
+.t2{font-size:11px;color:var(--p-text-muted-color)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+
+
+
+.strike{font-size:12px;font-weight:500;color:var(--p-text-muted-color);text-decoration:line-through}
+.save{font-size:11px;font-weight:600;color:var(--p-sage-600)}
+.row{display:flex;align-items:center;gap:14px}
+
+
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { VToggleSwitch, VBadge, VPlanCard, VSelectButton, VCard } = window.QpayDesignSystem_d083ea;
+const PLANS = [{ id: 'basic', n: 'Unlimited Basic', p: 30, d: 5 }, { id: 'plus', n: 'Unlimited Plus', p: 45, d: 10 }, { id: 'max', n: 'Unlimited Max', p: 60, d: 10 }];
+const $ = (v) => '$' + v.toFixed(2);
+
+function Plans({ on, top = 14 }) {
+  const [sel, setSel] = React.useState('plus');
+  return (
+    <div className="plans" style={{ marginTop: top }}>
+      {PLANS.map((p) => (
+        <VPlanCard key={p.id} value={p.id} modelValue={sel} onChange={setSel} title={p.n}
+          subtitle={on ? 'AutoPay −' + $(p.d) + '/mo' : 'per month'}
+          price={on ? <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 8 }}>{$(p.p - p.d)}<span className="strike">{$(p.p)}</span></span> : $(p.p)} />
+      ))}
+    </div>
+  );
+}
+
+/* A — Refined row: switch on the right, savings pill, card tints sage when on */
+function OptA() {
+  const [on, setOn] = React.useState(true);
+  return (<>
+    <VCard variant="review" tone={on ? 'success' : 'default'}>
+      <div className="row">
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="row" style={{ gap: 8 }}><span className="t1">Enroll in AutoPay</span><VBadge variant="pill" severity="success" value="Save up to $10/mo" /></div>
+          <div className="t2" style={{ marginTop: 3 }}>{on ? 'Discount applied to every plan below.' : 'Turn on to see the discounted price on each plan.'}</div>
+        </div>
+        <VToggleSwitch modelValue={on} onChange={setOn} ariaLabel="Enroll in AutoPay" />
+      </div>
+    </VCard>
+    <Plans on={on} />
+  </>);
+}
+
+/* B — Section-header control: AutoPay on the plan list's header row, no extra card */
+function OptB() {
+  const [on, setOn] = React.useState(true);
+  return (<>
+    <div className="row" style={{ justifyContent: 'space-between' }}>
+      <div><div className="t1" style={{ fontSize: 15 }}>Choose a plan</div><div className="t2" style={{ marginTop: 2 }}>Select a plan that fits your needs.</div></div>
+      <div className="row" style={{ gap: 10 }}>
+        <div style={{ textAlign: 'right' }}><div className="t1">AutoPay</div><div className="save">{on ? 'Saving up to $10/mo' : 'Save up to $10/mo'}</div></div>
+        <VToggleSwitch modelValue={on} onChange={setOn} ariaLabel="Enroll in AutoPay" />
+      </div>
+    </div>
+    <Plans on={on} />
+  </>);
+}
+
+/* C — Pricing tabs via VSelectButton (segmented) */
+function OptC() {
+  const [mode, setMode] = React.useState('auto');
+  return (<>
+    <div className="row" style={{ justifyContent: 'space-between' }}>
+      <span className="lbl">Pricing</span>
+      <VSelectButton variant="segmented" modelValue={mode} onChange={setMode}
+        options={[{ label: 'With AutoPay −$10', value: 'auto' }, { label: 'Without AutoPay', value: 'std' }]} />
+    </div>
+    <Plans on={mode === 'auto'} />
+  </>);
+}
+
+/* D — Modifier strip below the plans */
+function OptD() {
+  const [on, setOn] = React.useState(false);
+  return (<>
+    <Plans on={on} top={0} />
+    <div style={{ marginTop: 12 }}>
+      <VCard variant="review" tone={on ? 'success' : 'default'}>
+        <div className="row">
+          <VToggleSwitch modelValue={on} onChange={setOn} ariaLabel="Enroll in AutoPay" />
+          <div style={{ flex: 1 }}><span className="t1">Enroll in AutoPay</span><span className="t2" style={{ marginLeft: 8 }}>Save up to $10/mo on the selected plan</span></div>
+          {on && <span className="save">−$10.00/mo applied</span>}
+        </div>
+      </VCard>
+    </div>
+  </>);
+}
+
+const BOARDS = [
+  ['A', 'Refined row', 'Closest to today. Switch moves right (standard settings position), savings becomes a success pill, card tints sage when on.', OptA],
+  ['B', 'In the section header', 'No extra card. AutoPay sits beside the "Choose a plan" heading — lightest footprint, clearly scoped to the list.', OptB],
+  ['C', 'Pricing tabs', 'Segmented control instead of a switch. Frames AutoPay as a price mode, so both prices feel equally valid.', OptC],
+  ['D', 'Modifier strip below', 'Plans first, AutoPay after. Good when you want the clerk to pick the plan before the discount.', OptD],
+];
+
+function App() {
+  return BOARDS.map(([k, t, n, C], i) => (
+    <div key={k} className="ab" style={{ left: 40 + (i % 2) * 820, top: 40 + Math.floor(i / 2) * 480 }} data-screen-label={'Option ' + k}>
+      <div className="ab-h">Option {k}</div>
+      <h2 className="ab-t">{t}</h2>
+      <p className="ab-n">{n}</p>
+      <C />
+    </div>
+  ));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

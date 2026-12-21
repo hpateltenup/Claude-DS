@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="./_runtime/open-from-disk.js" data-key="565e88bd-fced-4a80-b2bf-b92de4d3c911" data-libraries="react react-dom babel"></script>
+<head><script src="./_runtime/open-from-disk.js" data-key="3db2ca6a-0388-4ff5-a135-49bbec009afe" data-libraries="react react-dom babel"></script>
 <meta charset="utf-8" />
 <title>QPAY · Activation Review — options</title>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -95,6 +95,11 @@
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/colors.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/typography.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/radii.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/shadows.css">
+<script src="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/_ds_bundle.js"></script>
 </head>
 <body>
   <div id="root" style="width:100vw; height:100vh;"></div>
@@ -104,6 +109,9 @@
   <script type="text/babel" src="ui.jsx"></script>
   <script type="text/babel" src="design-canvas.jsx"></script>
   <script type="text/babel" src="review-options.jsx"></script>
+  <script type="text/babel" src="review-number-options.jsx"></script>
+  <script type="text/babel" src="review-lines-options.jsx"></script>
+  <script type="text/babel" src="review-addons-many.jsx"></script>
 
   <script type="text/babel" data-presets="env,react">
     function ReviewExplorer() {
@@ -125,6 +133,27 @@
             <DCArtboard id="D" label="D · A + B + C combined" width={800} height={690}>
               <ReviewD />
             </DCArtboard>
+          </DCSection>
+
+          <DCSection id="review-number" title="Activation · Review — choose a mobile number" subtitle="Design-system parts only. Click a number in any option — the Number card above updates to the chosen number.">
+            <DCArtboard id="num-A" label="A · VRadioButton tiles (plan-tile pattern)" width={800} height={760}><NumPickA /></DCArtboard>
+            <DCArtboard id="num-B" label="B · VListbox" width={800} height={760}><NumPickB /></DCArtboard>
+            <DCArtboard id="num-C" label="C · VChip (most compact)" width={800} height={760}><NumPickC /></DCArtboard>
+            <DCArtboard id="num-D" label="D · VSelectButton segmented (SIM-type tabs)" width={800} height={760}><NumPickD /></DCArtboard>
+          </DCSection>
+
+          <DCSection id="vz-lines" title="Verizon · Account Lookup — lines on this account" subtitle="Design-system parts only. Click a line — the Change Plan / Refill actions follow the selected line.">
+            <DCArtboard id="lines-A" label="A · Cricket “Lines Information” cards (Add Line review)" width={800} height={860}><LinesA /></DCArtboard>
+            <DCArtboard id="lines-B" label="B · Seg tabs + account panels (Cricket / AT&T account review)" width={800} height={690}><LinesB /></DCArtboard>
+            <DCArtboard id="lines-C" label="C · Matched-line card + standard dropdown" width={800} height={560}><LinesC /></DCArtboard>
+            <DCArtboard id="lines-D" label="D · Cricket add-on list concept" width={800} height={700}><LinesD /></DCArtboard>
+            <DCArtboard id="lines-E" label="E · 8 lines — list (D) folded to 4 + search" width={800} height={700}><LinesManyList /></DCArtboard>
+            <DCArtboard id="lines-F" label="F · 8 lines — tiles folded to 6 + show more" width={800} height={760}><LinesManyTiles /></DCArtboard>
+          </DCSection>
+
+<DCSection id="vz-addons-many" title="Verizon · Add-ons when there are 30+" subtitle="Cricket add-on rows, filters and empty state. 32 demo add-ons across 6 types.">
+            <DCArtboard id="addons-many-A" label="A · Search + type filter, folded to 6 (recommended)" width={760} height={850}><AddonsManyA /></DCArtboard>
+            <DCArtboard id="addons-many-B" label="B · Grouped by type (accordion)" width={760} height={1040}><AddonsManyB /></DCArtboard>
           </DCSection>
 
           <DCPostIt top={120} left={32} rotate={-3} width={230}>

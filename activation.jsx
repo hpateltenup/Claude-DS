@@ -1,6 +1,6 @@
 // Activation wizard — Carrier → SIM/Device → Number → Plan → Customer → Review (Tailwind)
 
-function Activation({ tr, carrierPre, onCancel, onChangeCarrier, onAdd, onCricket, onGenMobile, onSimple, onTracfone, spApproval: spApprovalProp, setSpApproval: setSpApprovalProp }) {
+function Activation({ tr, carrierPre, dealer, onCancel, onChangeCarrier, onAdd, onCricket, onGen, onVerizon, onSimple, onTracfone, spApproval: spApprovalProp, setSpApproval: setSpApprovalProp }) {
   const [step, setStep] = React.useState(carrierPre ? 2 : 1);
   const [carrierId, setCarrierId] = React.useState(carrierPre || null);
   const [sim, setSim] = React.useState('');
@@ -133,11 +133,12 @@ function Activation({ tr, carrierPre, onCancel, onChangeCarrier, onAdd, onCricke
             <h3 className="text-[16px] font-bold tracking-tight-2 text-text-1 mb-1">Select Carrier</h3>
             <div className="text-[12px] text-text-2 mb-4">Pick the wireless carrier you're activating service on.</div>
             <div className="grid grid-cols-3 gap-3">
-              {CARRIERS.map(c => {
-                const cs = c.comingSoon || c.id === 'spectrum';
+              {CARRIERS.filter(c => !c.paymentOnly).map(c => {
+                const genOff = c.id === 'genmobile' && !!dealer && dealer.genmobileActivation === false;
+                const cs = c.comingSoon || genOff;
                 return (
                   <button key={c.id}
-                    onClick={() => { if (cs) return; if (c.id === 'cricket' && onCricket) { onCricket(); return; } if (c.id === 'genmobile' && onGenMobile) { onGenMobile(); return; } if (c.id === 'tracfone' && onTracfone) { onTracfone(); return; } if (c.id === 'simple' && onSimple) { onSimple(); return; } setCarrierId(c.id); setStep(2); }}
+                    onClick={() => { if (cs) return; if (c.id === 'cricket' && onCricket) { onCricket(); return; } if (c.id === 'genmobile' && onGen) { onGen(); return; } if (c.id === 'simple' && onSimple) { onSimple(); return; } if (c.id === 'verizon' && onVerizon) { onVerizon(); return; } if (c.id === 'tracfone' && onTracfone) { onTracfone(); return; } setCarrierId(c.id); setStep(2); }}
                     aria-disabled={cs || undefined}
                     className={
                       'relative p-5 rounded-xl border bg-surface text-left transition-all flex flex-col items-center justify-center gap-2 min-h-[120px] ' +
@@ -146,9 +147,9 @@ function Activation({ tr, carrierPre, onCancel, onChangeCarrier, onAdd, onCricke
                         : 'border-border-soft hover:border-border-strong hover:-translate-y-0.5 hover:shadow-qp-sm')
                     }>
                     <CarrierLogo id={c.id} size={40} bare />
-                    <div className="text-[11px] text-text-2">{c.id === 'tracfone' ? TF_PRODUCTS.length : (PLANS[c.id] || []).length} prepaid plans</div>
+                    <div className="text-[11px] text-text-2">{c.id === 'tracfone' && window.TF_PRODUCTS ? TF_PRODUCTS.length : (PLANS[c.id] || []).length} prepaid plans</div>
                     {cs && (
-                      <div className="absolute top-2 right-2 text-[9px] font-bold uppercase tracking-[0.06em] text-qp-orange bg-qp-orange/10 border border-qp-orange/25 rounded-full px-1.5 py-0.5 leading-none">{tr.comingSoon}</div>
+                      <div className="absolute top-2 right-2 text-[9px] font-bold uppercase tracking-[0.06em] text-qp-orange bg-qp-orange/10 border border-qp-orange/25 rounded-full px-1.5 py-0.5 leading-none">{genOff ? (window.LANG === 'es' ? 'No disponible' : 'Not available') : tr.comingSoon}</div>
                     )}
                   </button>
                 );
@@ -663,14 +664,13 @@ function PlanDetailsDrawer({ plan, carrier, onClose, onSelect, isSelected }) {
             <div className="flex items-baseline justify-center gap-1">
               <span className="text-[16px] font-bold text-text-2">$</span>
               <span className="text-[44px] font-extrabold tracking-tight-3 text-text-1 leading-none">{plan.price.toFixed(0)}</span>
-              <span className="text-[14px] text-text-3 ml-1">{plan.period || ('/' + (plan.days === 365 ? 'year' : 'month'))}</span>
+              <span className="text-[14px] text-text-3 ml-1">{plan.perLabel || ('/' + (plan.days === 365 ? 'year' : 'month'))}</span>
             </div>
             <div className="text-[14px] font-bold tracking-tight-2 text-text-1 mt-2">{plan.name}</div>
             <div className="flex items-center justify-center gap-2 mt-2">
               {plan.popular && <span className="text-[9px] font-bold uppercase tracking-[0.06em] text-qp-red bg-qp-red/10 border border-qp-red/25 rounded-full px-1.5 py-0.5 leading-none">Popular</span>}
-              {plan.tag && <span className="text-[9px] font-bold uppercase tracking-[0.06em] text-text-2 bg-surface border border-border-soft rounded-full px-1.5 py-0.5 leading-none">{plan.tag}</span>}
               {plan.bestValue && <span className="text-[9px] font-bold uppercase tracking-[0.06em] text-[#8A6A00] bg-qp-yellow/15 border border-qp-yellow/40 rounded-full px-1.5 py-0.5 leading-none">Best value</span>}
-              <span className="text-[10px] text-text-3 font-mono">{[plan.g5, plan.days + ' day cycle'].filter(Boolean).join(' · ')}</span>
+              {!plan.specsMin && <span className="text-[10px] text-text-3 font-mono">{plan.g5} · {plan.days} day cycle</span>}
             </div>
           </div>
 
@@ -691,16 +691,21 @@ function PlanDetailsDrawer({ plan, carrier, onClose, onSelect, isSelected }) {
           <div className="mt-5">
             <div className="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-2.5">Specs</div>
             <div className="bg-surface border border-border-soft rounded-xl p-4 grid grid-cols-2 gap-x-4 gap-y-4">
-              <Stat label="Data"     value={plan.data} />
-              {!plan.period && <Stat label="Hotspot"  value={plan.hotspot || 'Not included'} />}
-              <Stat label="Talk"     value={plan.talk} />
-              <Stat label="Text"     value={plan.text} />
-              {!plan.period && <Stat label="Network"  value={plan.g5} mono />}
-              <Stat label="Cycle"    value={`${plan.days} days`} mono />
-              {!plan.period && <div className="col-span-2">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-text-3">International</div>
-                <div className="text-[12px] text-text-1 mt-1 leading-snug">{plan.intl}</div>
-              </div>}
+              {plan.code != null && <Stat label={plan.specsMin ? 'Plan Rate' : 'Rate'} value={`$${plan.price.toFixed(2)}`} mono />}
+              {plan.code != null && <Stat label="Plan code" value={plan.code} mono />}
+              {plan.data != null && <Stat label="Data"     value={plan.data} />}
+              {!plan.specsMin && <Stat label="Hotspot"  value={plan.hotspot || 'Not included'} />}
+              {!plan.noTalk && <Stat label="Talk"     value={plan.talk} />}
+              {!plan.noTalk && <Stat label="Text"     value={plan.text} />}
+              {plan.specsMin && plan.network && <Stat label="Network" value={plan.network} />}
+              {!plan.specsMin && <Stat label="Network"  value={plan.g5} mono />}
+              {!plan.specsMin && <Stat label="Cycle"    value={`${plan.days} days`} mono />}
+              {!plan.specsMin && (
+                <div className="col-span-2">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-text-3">International</div>
+                  <div className="text-[12px] text-text-1 mt-1 leading-snug">{plan.intl}</div>
+                </div>
+              )}
             </div>
           </div>
         </div>

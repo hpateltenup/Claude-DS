@@ -17,7 +17,6 @@ function Home({ tr, onPickService }) {
     { id: 'plan',          title: tr.planChangeTitle,    desc: tr.planChangeDesc,    icon: Icon.plan,     accent: 'orange', hint: 'F6' },
     { id: 'billpay',       title: tr.billPayTitle,       desc: tr.billPayDesc,       icon: Icon.bill,     accent: 'sage',   hint: '',   comingSoon: true },
     { id: 'orders',        title: tr.ordersTitle,        desc: tr.ordersDesc,        icon: Icon.receipt,  accent: 'moss',   hint: 'F5' },
-    { id: 'topups',        title: 'Top Ups', desc: 'International mobile top-ups', icon: <i className="pi pi-arrow-circle-up" style={{ fontSize: 22, lineHeight: '22px' }} aria-hidden="true" />, accent: 'sage', hint: '' },
   ];
 
   return (
@@ -45,9 +44,9 @@ function Home({ tr, onPickService }) {
               <p className="text-[12px] text-text-2 mt-1 mb-0 leading-snug">{s.desc}</p>
               {cs ? (
                 <div className="absolute top-4 right-4 text-[10px] font-bold uppercase tracking-[0.06em] text-qp-orange bg-qp-orange/10 border border-qp-orange/25 rounded-full px-2 py-0.5">{tr.comingSoon}</div>
-              ) : s.hint ? (
+              ) : (
                 <div className="absolute top-4 right-4 text-[10px] font-mono font-semibold text-text-3 bg-surface-2 border border-border-soft rounded px-1.5 py-0.5">{s.hint}</div>
-              ) : null}
+              )}
             </button>
           );
         })}

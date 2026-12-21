@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><script src="./_runtime/open-from-disk.js" data-key="3db2ca6a-0388-4ff5-a135-49bbec009afe" data-libraries="react react-dom babel"></script>
+<meta charset="utf-8" />
+<title>QPAY · Inventory v3</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/colors.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/typography.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/radii.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/shadows.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/spacing.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: ['class', '[data-theme="dark"]'],
+    theme: { extend: {
+      colors: {
+        'qp-white': '#FFFFFF', 'qp-black': '#181812', 'qp-red': 'var(--qp-red)',
+        'qp-yellow': '#FAAE42', 'qp-offwhite': '#F6F4F0', 'qp-orange': '#E45526',
+        'qp-green': '#529452', 'qp-sage': '#168B6A', 'qp-moss': '#0F3D35',
+        'bg': 'var(--bg)', 'surface': 'var(--surface)', 'surface-2': 'var(--surface-2)',
+        'border-soft': 'var(--border)', 'border-strong': 'var(--border-strong)',
+        'text-1': 'var(--text)', 'text-2': 'var(--text-2)', 'text-3': 'var(--text-3)',
+        'highlight': 'var(--highlight)',
+      },
+      fontFamily: { sans: ['var(--app-font-sans)'], mono: ['var(--app-font-mono)'] },
+      boxShadow: {
+        'qp-sm': '0 1px 2px rgba(24,24,18,0.04), 0 1px 1px rgba(24,24,18,0.03)',
+        'qp-md': '0 4px 14px rgba(24,24,18,0.06), 0 1px 3px rgba(24,24,18,0.04)',
+        'qp-lg': '0 20px 50px rgba(24,24,18,0.14), 0 6px 16px rgba(24,24,18,0.08)',
+        'qp-btn': '0 1px 0 rgba(0,0,0,0.08), 0 6px 14px -6px rgba(185,35,29,0.55)',
+      },
+      letterSpacing: { 'tight-1': '-0.005em', 'tight-2': '-0.02em', 'tight-3': '-0.04em' },
+    }},
+  };
+</script>
+<style>
+  :root { --qp-red:#B9231D; --bg:#F6F4F0; --surface:#FFFFFF; --surface-2:#FAF8F4; --border:#E8E4DC; --border-strong:#D6D0C4; --text:#181812; --text-2:#5A5A55; --text-3:#8A8A82; --highlight:rgba(250,174,66,0.18); }
+  [data-theme="dark"] { --qp-red:#D94A43; --bg:#0B0B08; --surface:#151510; --surface-2:#1D1D17; --border:#2A2A22; --border-strong:#3A3A30; --text:#F6F4F0; --text-2:#B5B3AB; --text-3:#7D7B73; --highlight:rgba(250,174,66,0.14); }
+  /* Dark-mode accent corrections — brand hues lifted for legibility on dark surfaces */
+  [data-theme="dark"] .text-qp-sage{color:#6FC7A6}
+  [data-theme="dark"] .bg-qp-sage{background-color:#1E8467}
+  [data-theme="dark"] .text-qp-moss{color:#8FD8BC}
+  [data-theme="dark"] .bg-qp-moss{background-color:#17453C}
+  [data-theme="dark"] .text-qp-red{color:#E8635C}
+  [data-theme="dark"] .text-qp-green{color:#84C384}
+  [data-theme="dark"] .text-qp-orange{color:#F2865C}
+  [data-theme="dark"] .text-\[\#8A6A00\]{color:#E9B85C}
+  [data-theme="dark"] [style*="8A6A00"]{color:#E9B85C!important}
+  html,body{margin:0;padding:0;height:100%;letter-spacing:-0.005em}
+  body{font-family:var(--app-font-sans);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+  button{font:inherit}
+  input,select,textarea{font:inherit}
+  input:focus,textarea:focus,select:focus,button:focus{outline:none}
+  :focus-visible{outline:2px solid var(--qp-red);outline-offset:2px}
+  .scroll-thin::-webkit-scrollbar{width:8px;height:8px}
+  .scroll-thin::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:8px}
+  .scroll-thin::-webkit-scrollbar-track{background:transparent}
+  .step-bar{width:14px;height:1px;background:var(--border);flex-shrink:0}
+  a{color:var(--qp-red)}a:hover{color:color-mix(in srgb,var(--qp-red) 80%,#000)}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .anim-in{animation:fadeIn .25s ease-out}
+  @keyframes slideUp{from{transform:translateY(8px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .anim-toast{animation:slideUp .22s ease-out}
+  @keyframes poPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .po-pulse{animation:poPulse 1.4s ease-in-out infinite}
+  @keyframes drawerIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+  .anim-drawer{animation:drawerIn .28s cubic-bezier(0.32,0.72,0,1)}
+  .acc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+  .acc[data-open="true"]{grid-template-rows:1fr}
+  .acc-clip{overflow:hidden;min-height:0}
+  .inv-noscroll{scrollbar-width:none}.inv-noscroll::-webkit-scrollbar{display:none}
+  .inv-select{appearance:none;-webkit-appearance:none;padding-right:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A8A82' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:14px}
+  .inv-flow-on{background:color-mix(in srgb,var(--qp-red) 7%,var(--surface));border-color:color-mix(in srgb,var(--qp-red) 28%,transparent)}
+  .inv-flash{background:color-mix(in srgb,var(--p-sage-500) 10%,var(--surface))}
+  /* Design-system VTabList / VTab (Tabs/VTabs) */
+  .vtablist{display:inline-flex;align-self:flex-start;gap:2px;padding:4px;border-radius:var(--app-radius-lg);background:var(--p-surface-50);border:1px solid var(--p-surface-200)}
+  [data-theme="dark"] .vtablist{background:var(--p-surface-800);border-color:var(--p-surface-700)}
+  .vtab{flex-shrink:0;cursor:pointer;user-select:none;position:relative;white-space:nowrap;padding:8px 16px;border-radius:var(--app-radius-md);font-size:13px;font-weight:600;line-height:1.5;border:0;background:transparent;font-family:var(--app-font-sans);color:var(--p-surface-500);transition:color .2s,background .2s,box-shadow .2s}
+  [data-theme="dark"] .vtab{color:var(--app-qp-color-gray)}
+  .vtab:not(.is-active):not(:disabled):hover{color:var(--app-qp-color-black)}
+  [data-theme="dark"] .vtab:not(.is-active):not(:disabled):hover{color:var(--p-surface-0)}
+  .vtab.is-active{background:var(--p-surface-0);color:var(--app-qp-color-black);box-shadow:var(--app-shadow-qp-sm)}
+  [data-theme="dark"] .vtab.is-active{background:var(--p-surface-900);color:var(--p-surface-0)}
+  .vtab:focus-visible{outline:1px solid var(--p-primary-color);outline-offset:-1px;z-index:10}
+  .vtablist.sm{padding:3px;border-radius:var(--app-radius-md)}
+  .vtablist.sm .vtab{padding:5px 12px;font-size:13px;border-radius:7px}
+  /* DS VButton severity="secondary" (small height) */
+  .inv-btn-sec{height:36px;padding:0 16px;gap:6px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;flex-shrink:0;background:var(--p-surface-0);border:1px solid var(--p-surface-200);color:var(--p-surface-500);box-shadow:var(--app-shadow-qp-btn-secondary);font-family:var(--app-font-sans);font-size:var(--app-qp-fontsize-13,13px);font-weight:700;letter-spacing:var(--app-tracking-qp-tight-4);transition:all 120ms cubic-bezier(.4,0,.2,1);cursor:pointer}
+  .inv-btn-sec:hover{color:var(--app-qp-color-black);border-color:var(--p-surface-300)}
+  .inv-btn-sec:active{color:var(--app-qp-color-black);border-color:var(--p-surface-400);transform:translateY(1px)}
+  .inv-btn-sec:focus-visible{outline:1px solid var(--p-surface-500);outline-offset:2px}
+  [data-theme="dark"] .inv-btn-sec{background:var(--p-surface-900);border-color:var(--p-surface-700);color:var(--p-surface-400)}
+  /* DS VButton severity="primary" text variant (small) */
+  .inv-btn-text{height:32px;padding:0 12px;border-radius:10px;border:0;background:transparent;color:var(--p-primary-color);font-family:var(--app-font-sans);font-size:var(--app-qp-fontsize-13,13px);font-weight:700;letter-spacing:var(--app-tracking-qp-tight-4);white-space:nowrap;cursor:pointer;transition:all 120ms cubic-bezier(.4,0,.2,1)}
+  .inv-btn-text:hover{background:var(--p-primary-50)}
+  .inv-btn-text:active{background:var(--p-primary-100);transform:translateY(1px)}
+  .inv-btn-text:focus-visible{outline:1px solid var(--p-primary-color);outline-offset:2px}
+  .inv-menu-danger:hover{background:color-mix(in srgb,var(--qp-red) 8%,transparent)}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/_ds_bundle.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="icons.jsx"></script>
+  <script type="text/babel" src="data.jsx"></script>
+  <script type="text/babel" src="inventory-store.jsx"></script>
+  <script type="text/babel" src="ui.jsx"></script>
+  <script type="text/babel" src="inventory-add-modal.jsx"></script>
+  <script type="text/babel" src="inventory-add-options.jsx"></script>
+  <script type="text/babel" src="smartpay-cart-drawer.jsx"></script>
+  <script type="text/babel" src="shell.jsx"></script>
+  <script type="text/babel" src="payment.jsx"></script>
+  <script type="text/babel" src="spifd-inv-data.jsx"></script>
+  <script type="text/babel" src="spifd-inv3-core.jsx"></script>
+  <script type="text/babel" src="spifd-inv3-list.jsx"></script>
+  <script type="text/babel" src="spifd-inv3-import.jsx"></script>
+  <script type="text/babel" src="spifd-inv3-skus.jsx"></script>
+  <script type="text/babel" src="spifd-inv3-tweaks.jsx"></script>
+  <script type="text/babel" src="spifd-inv3-app.jsx"></script>
+
+  <script type="text/babel" data-presets="env,react">
+    // Page chrome: shared Rail + a POS-safe header that sheds context items on
+    // narrow screens. Content is the SPIFD Inventory module.
+    function InventoryChrome() {
+      const [lang, setLang] = React.useState('en');
+      const [theme, setTheme] = React.useState('light');
+      const [items, setItems] = React.useState([]);
+      const [spApproval, setSpApproval] = React.useState(null);
+      const [showAddInv, setShowAddInv] = React.useState(false);
+      const [showPay, setShowPay] = React.useState(false);
+      const [cartOpen, setCartOpen] = React.useState(() => localStorage.getItem('inv3-cart-open') === '1');
+      React.useEffect(() => { localStorage.setItem('inv3-cart-open', cartOpen ? '1' : '0'); }, [cartOpen]);
+      const cartCount = items.filter(i => !i.info).length;
+      const tr = t[lang];
+      const total = (() => { const b = items.filter(i => !i.info && typeof i.price === 'number'); const s = b.reduce((a, i) => a + i.price, 0); return +(s + b.length * 0.99 + s * 0.07).toFixed(2); })();
+      React.useEffect(() => { window.LANG = lang; document.documentElement.setAttribute('data-theme', theme); }, [lang, theme]);
+
+      return (
+        <div className="w-full h-full grid grid-cols-1 md:grid-cols-[72px_1fr] grid-rows-[56px_1fr]" style={{ background: 'var(--bg)' }}>
+          <div className="hidden md:grid row-span-2 col-start-1 row-start-1">
+            <Rail active="inventory" onNav={(id) => { if (id !== 'inventory') window.location.href = 'QPAY POS.html'; }} />
+          </div>
+
+          <header className="col-start-1 md:col-start-2 row-start-1 h-14 bg-surface border-b border-border-soft flex items-center px-3 sm:px-5 gap-3 shadow-qp-sm">
+            <div className="flex items-center gap-1.5 text-xs text-text-2 whitespace-nowrap md:hidden">
+              <span className="w-[18px] h-[18px] inline-flex text-text-1">{Icon.inventory}</span>
+              <strong className="text-text-1 font-semibold">Inventory</strong>
+            </div>
+            <div className="hidden md:flex items-center gap-1.5 text-xs text-text-2 whitespace-nowrap">
+              <span className="w-3.5 h-3.5 inline-flex">{Icon.store}</span>
+              <strong className="text-text-1 font-semibold">{tr.store}</strong>
+            </div>
+            <div className="hidden lg:block w-px h-5 bg-border-soft" />
+            <div className="hidden lg:block text-xs text-text-2 whitespace-nowrap">{tr.branch}: <strong className="text-text-1 font-semibold">#74002222</strong></div>
+            <div className="hidden xl:block w-px h-5 bg-border-soft" />
+            <div className="hidden xl:block text-xs text-text-2 whitespace-nowrap">{tr.cashier}: <strong className="text-text-1 font-semibold">M. Alvarez</strong></div>
+
+            <div className="flex-1" />
+
+            <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-semibold text-qp-sage bg-qp-sage/10 px-2.5 py-1 rounded-full whitespace-nowrap">
+              <span className="w-1.5 h-1.5 rounded-full bg-qp-sage" />{tr.online}
+            </div>
+            <div role="radiogroup" aria-label="Language" className="flex bg-surface-2 border border-border-soft rounded-full p-0.5 text-[11px] font-semibold">
+              {['en', 'es'].map(l => (
+                <button key={l} role="radio" aria-checked={lang === l} onClick={() => setLang(l)}
+                  className={'px-2.5 py-1 rounded-full transition-colors ' + (lang === l ? 'bg-text-1 text-bg' : 'text-text-2 hover:text-text-1')}>{l.toUpperCase()}</button>
+              ))}
+            </div>
+            <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="w-11 h-11 grid place-items-center rounded-lg text-text-2 hover:bg-surface-2 hover:text-text-1 transition-colors flex-shrink-0">
+              <span className="w-[18px] h-[18px] inline-flex">{theme === 'dark' ? Icon.sun : Icon.moon}</span>
+            </button>
+            <button aria-label="Notifications" className="hidden sm:grid w-11 h-11 place-items-center rounded-lg text-text-2 hover:bg-surface-2 hover:text-text-1 transition-colors flex-shrink-0">
+              <span className="w-[18px] h-[18px] inline-flex">{Icon.bell}</span>
+            </button>
+          </header>
+
+          <main className="col-start-1 md:col-start-2 row-start-2 flex min-w-0 overflow-hidden relative">
+            <section className="flex-1 min-w-0 overflow-y-auto scroll-thin px-4 sm:px-6 lg:px-7 py-5 lg:py-6">
+              <SpifdToastHost>
+                <SpifdInventory theme={theme} setTheme={setTheme} onAddToCart={(it) => setItems(arr => [...arr, it])} />
+              </SpifdToastHost>
+            </section>
+            {cartOpen ? (
+              <Cart items={items} tr={tr} spApproval={spApproval} onSpApproval={setSpApproval}
+                onCharge={() => setShowPay(true)}
+                onRemove={(i) => setItems(a => a.filter((_, idx) => idx !== i))}
+                onClear={() => { setItems([]); setSpApproval(null); }}
+                onAddInventory={() => setShowAddInv(true)}
+                onCollapse={() => setCartOpen(false)} headerV3 />
+            ) : (
+              <aside aria-label="Cart (collapsed)" className="w-[60px] flex-shrink-0 bg-surface border-l border-border-soft flex flex-col items-center pt-4 pb-3 gap-2">
+                <button onClick={() => setCartOpen(true)} aria-label="Expand cart" title="Expand cart"
+                  className="w-8 h-8 grid place-items-center rounded-md text-text-2 hover:text-text-1 hover:bg-surface-2 transition-colors">
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button onClick={() => setCartOpen(true)} aria-label={'Open cart, ' + cartCount + ' items'} title="Open cart"
+                  className="relative w-11 h-11 grid place-items-center rounded-lg text-text-2 hover:text-text-1 hover:bg-surface-2 transition-colors">
+                  <span className="w-[18px] h-[18px] inline-flex">{window.CART_BASKET}</span>
+                  {cartCount > 0 && <span className="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-qp-red text-white text-[10px] font-bold tabular-nums grid place-items-center ring-2 ring-surface">{cartCount}</span>}
+                </button>
+                {cartCount > 0 && <>
+                  <span className="w-6 h-px bg-border-soft my-1" />
+                  <span className="text-[11px] font-semibold tabular-nums text-text-1 [writing-mode:vertical-rl] rotate-180">{'$' + total.toFixed(2)}</span>
+                </>}
+              </aside>
+            )}
+            {showAddInv && <AddInventoryDrawer onClose={() => setShowAddInv(false)} onAdd={(it) => setItems(arr => [...arr, it])} />}
+          </main>
+          {showPay && <PayDrawer tr={tr} total={total} items={items} onClose={() => setShowPay(false)} onComplete={() => { setShowPay(false); setItems([]); setSpApproval(null); }} />}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<InventoryProvider><InventoryChrome /></InventoryProvider>);
+    const root = document.getElementById('root');
+    root.style.position = 'fixed'; root.style.inset = '0';
+  </script>
+</body>
+</html>

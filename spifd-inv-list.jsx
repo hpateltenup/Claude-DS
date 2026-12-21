@@ -1,7 +1,6 @@
 // SPIFD Inventory — Inventory List (By Serial / By SKU)
 
 function InventoryListView({ units, demo, presetView = 'serial', presetScan = false, onRetire, onCart, onActivate, cartQty }) {
-  const DS = window.QpayDesignSystem_d083ea || {};
   const [view, setView] = React.useState(presetView); // serial = detailed, sku = aggregated
   const [status, setStatus] = React.useState('loading');
   const [q, setQ] = React.useState('');
@@ -113,62 +112,24 @@ function InventoryListView({ units, demo, presetView = 'serial', presetScan = fa
     );
   };
 
-  const [menuRow, setMenuRow] = React.useState(null);
-  const [menuPos, setMenuPos] = React.useState(null);
-  const rowActions = (r) => {
-    const rid = r.serialNumber || r.skuCode;
-    const { total, inCart, left } = qtyInfo(r);
-    const out = left === 0;
-    const openMenu = (e) => {
-      if (menuRow === rid) { setMenuRow(null); return; }
-      const rect = e.currentTarget.getBoundingClientRect();
-      setMenuPos({ top: rect.bottom + 4, left: rect.right - 192 });
-      setMenuRow(rid);
-    };
-    return (
-    <div className="relative flex items-center justify-end">
+  const rowActions = (r) => (
+    <div className="flex items-center justify-end gap-1.5">
       {!enriched ? (
         <span className="text-[10px] font-bold uppercase tracking-wider text-text-3 po-pulse pr-1" role="status">Checking…</span>
-      ) : (
-        <>
-        <span className="relative inline-flex">
-        {DS.VButton ? React.createElement(DS.VButton, {
-          severity: 'secondary', outlined: true, 'aria-label': `More actions for ${r.skuCode}`, 'aria-expanded': menuRow === rid,
-          icon: React.createElement('i', { className: 'pi pi-ellipsis-v', 'aria-hidden': true }),
-          onClick: openMenu,
-        }) : null}
-        {!DS.VButton && (
-          <button onClick={openMenu} aria-label={`More actions for ${r.skuCode}`}
-            className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-border-soft text-text-2 hover:text-text-1 hover:bg-surface-2 transition-colors">
-            <span className="w-4 h-4 inline-flex">{Icon.more || <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>}</span>
-          </button>
-        )}
-        {/* VButton (DS bundle) drops onClick — overlay a transparent hit target as a workaround */}
-        {DS.VButton && (
-          <button onClick={openMenu} aria-label={`More actions for ${r.skuCode}`} className="absolute inset-0 w-full h-full" style={{ background: 'transparent' }} />
-        )}
-        </span>
-        {menuRow === rid && menuPos && ReactDOM.createPortal(
-          <>
-            <div className="fixed inset-0 z-40" onClick={() => setMenuRow(null)} />
-            <div style={{ top: menuPos.top, left: menuPos.left }} className="fixed z-50 w-48 bg-surface border border-border-soft rounded-xl shadow-qp-lg overflow-hidden anim-in py-1">
-              <button disabled={!isCricket(r.skuCode)} onClick={() => { setMenuRow(null); onActivate(r); }} className={'w-full flex items-center gap-2.5 px-3.5 py-2.5 text-[13px] font-semibold transition-colors text-left ' + (!isCricket(r.skuCode) ? 'text-text-3 cursor-not-allowed' : 'text-text-1 hover:bg-surface-2')}>
-                <span className="w-4 h-4 inline-flex text-text-2">{Icon.activate}</span>Activate device
-              </button>
-              <button disabled={out} onClick={() => { setMenuRow(null); onCart(r); }} className={'w-full flex items-center gap-2.5 px-3.5 py-2.5 text-[13px] font-semibold transition-colors text-left ' + (out ? 'text-text-3 cursor-not-allowed' : 'text-text-1 hover:bg-surface-2')}>
-                <span className="w-4 h-4 inline-flex text-text-2">{Icon.cart}</span>Add to cart
-              </button>
-              <button onClick={() => { setMenuRow(null); onRetire(r); }} className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-[13px] font-semibold text-text-1 hover:bg-surface-2 transition-colors text-left">
-                <span className="w-4 h-4 inline-flex text-text-2">{Icon.trash}</span>Retire
-              </button>
-            </div>
-          </>, document.body
-        )}
-        </>
-      )}
+      ) : isCricket(r.skuCode) ? (
+        <ActionBtn label={`Activate ${r.skuCode} · serial ${r.serialNumber || 'n/a'}`} tone="amber" onClick={() => onActivate(r)}>{Icon.activate}</ActionBtn>
+      ) : null}
+      {(() => {
+        const { total, inCart, left } = qtyInfo(r);
+        const out = left === 0;
+        return (
+          <ActionBtn tone="sage" disabled={out} onClick={() => onCart(r)}
+            label={out ? `${r.skuCode} — all ${total} in cart, nothing left to add` : `Add ${r.skuCode} to cart · ${left} of ${total} available${inCart ? `, ${inCart} in cart` : ''}`}>{Icon.cart}</ActionBtn>
+        );
+      })()}
+      <ActionBtn label={`Retire ${r.skuCode}${r.serialNumber ? ' · serial ' + r.serialNumber : ''}`} tone="red" onClick={() => onRetire(r)}>{Icon.trash}</ActionBtn>
     </div>
   );
-  };
 
   return (
     <div className="bg-surface border border-border-soft rounded-2xl shadow-qp-sm overflow-hidden">
@@ -176,14 +137,18 @@ function InventoryListView({ units, demo, presetView = 'serial', presetScan = fa
       <div className="px-4 py-3 border-b border-border-soft flex items-center gap-2 flex-wrap">
         <div className="relative flex-1 min-w-[260px]">
           <span className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 inline-flex text-text-3 pointer-events-none" aria-hidden="true">{Icon.search}</span>
-          <input ref={skuInput} aria-label="Search SKU, description or serial #" value={q} onChange={e => { setQ(e.target.value); setPage(1); }}
-            placeholder={scanArmed ? 'Scanner armed — scan a barcode (Esc to stop)' : 'Search SKU, description or serial #'}
-            className={invFilterCls + ' w-full pl-9 pr-11' + (scanArmed ? ' border-qp-red' : '')} />
-          <button onClick={() => setScanArmed(v => !v)} aria-pressed={scanArmed} aria-label={scanArmed ? 'Stop scanning' : 'Scan barcode'}
-            className={'absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 inline-flex items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:ring-qp-red ' + (scanArmed ? 'text-qp-red' : 'text-text-3 hover:text-text-1')}>
-            <span className="w-4 h-4 inline-flex">{Icon.scan}</span>
-          </button>
+          <input ref={skuInput} aria-label="Search SKU code or serial number" value={q} onChange={e => { setQ(e.target.value); setPage(1); }}
+            placeholder={scanArmed ? 'Scanner armed — scan a barcode (Esc to stop)' : (view === 'sku' ? 'Search SKU code' : 'Search SKU code or serial number')}
+            className={invFilterCls + ' w-full pl-9' + (scanArmed ? ' border-qp-red' : '')} />
         </div>
+        <button onClick={() => setScanArmed(v => !v)} aria-pressed={scanArmed}
+          className={'h-11 px-3 rounded-lg flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider flex-shrink-0 transition-colors focus-visible:ring-2 focus-visible:ring-qp-red bg-qp-red text-white hover:brightness-110'}>
+          <span className="w-4 h-4 inline-flex">{Icon.scan}</span>{scanArmed ? 'Listening' : 'Scan'}
+        </button>
+        <select aria-label="Inventory view mode" value={view} onChange={e => switchView(e.target.value)} className={invFilterCls}>
+          <option value="serial">By serial</option>
+          <option value="sku">By SKU</option>
+        </select>
       </div>
 
       {view === 'sku' && (

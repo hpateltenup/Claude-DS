@@ -12,7 +12,7 @@ function spFmtPhone(n) {
   return `(${p.slice(0, 3)}) ${p.slice(3, 6)}-${p.slice(6, 10)}`;
 }
 
-function ServicePay({ tr, carrierId, onCancel, onChangeCarrier, onAdd, onCricket, onUltra, onSpectrum }) {
+function ServicePay({ tr, carrierId, onCancel, onChangeCarrier, onAdd, onCricket, onUltra, onCharter, onGen }) {
   const [carrier, setCarrier] = React.useState(carrierId || null);
   const [phone, setPhone] = React.useState('');
   const [confirm, setConfirm] = React.useState('');
@@ -39,7 +39,6 @@ function ServicePay({ tr, carrierId, onCancel, onChangeCarrier, onAdd, onCricket
   const step = !carrier ? 1 : (stage === 'pay' ? 3 : 2);
 
   const press = (k) => {
-    if (k === 'clr') { setPhone(''); setConfirm(''); setActive('enter'); return; }
     if (k === 'del') {
       if (active === 'enter') setPhone(p => p.slice(0, -1));
       else setConfirm(p => p.slice(0, -1));
@@ -74,6 +73,8 @@ function ServicePay({ tr, carrierId, onCancel, onChangeCarrier, onAdd, onCricket
 
   const presets = [
     { id: 'full', label: 'Balance', amt: SP_BALANCE, hint: 'Recommended' },
+    { id: 'p40', label: 'Top-up', amt: 40 },
+    { id: 'p60', label: 'Top-up', amt: 60 },
   ];
   const amt = amtMode === 'full' ? SP_BALANCE
     : amtMode === 'p40' ? 40
@@ -122,7 +123,7 @@ function ServicePay({ tr, carrierId, onCancel, onChangeCarrier, onAdd, onCricket
                 const cs = c.comingSoon;
                 return (
                   <button key={c.id}
-                    onClick={() => { if (cs) return; if (c.id === 'cricket' && onCricket) { onCricket(); return; } if (c.id === 'ultra' && onUltra) { onUltra(); return; } if (c.id === 'spectrum' && onSpectrum) { onSpectrum(); return; } setCarrier(c.id); }}
+                    onClick={() => { if (cs) return; if (c.id === 'cricket' && onCricket) { onCricket(); return; } if (c.id === 'ultra' && onUltra) { onUltra(); return; } if (c.id === 'charter' && onCharter) { onCharter(); return; } if (c.id === 'genmobile' && onGen) { onGen(); return; } setCarrier(c.id); }}
                     aria-disabled={cs || undefined}
                     className={
                       'relative p-5 rounded-xl border bg-surface text-left transition-all flex flex-col items-center justify-center gap-2 min-h-[120px] ' +
@@ -130,7 +131,7 @@ function ServicePay({ tr, carrierId, onCancel, onChangeCarrier, onAdd, onCricket
                           : 'border-border-soft hover:border-border-strong hover:-translate-y-0.5 hover:shadow-qp-sm')
                     }>
                     <CarrierLogo id={c.id} size={40} bare />
-                    {c.id === 'spectrum' ? <div className="text-[11px] text-text-2">Monthly service</div> : <div className="text-[11px] text-text-2">Prepaid service</div>}
+                    <div className="text-[11px] text-text-2">{c.id === 'charter' ? 'Spectrum bill' : 'Prepaid service'}</div>
                     {cs && <div className="absolute top-2 right-2 text-[9px] font-bold uppercase tracking-[0.06em] text-qp-orange bg-qp-orange/10 border border-qp-orange/25 rounded-full px-1.5 py-0.5 leading-none">{tr.comingSoon}</div>}
                   </button>
                 );
@@ -185,8 +186,8 @@ function ServicePay({ tr, carrierId, onCancel, onChangeCarrier, onAdd, onCricket
 
               {/* Keypad — fills the active field */}
               <div className="grid grid-cols-3 gap-2 w-[260px]">
-                {['1','2','3','4','5','6','7','8','9','clr',0,'del'].map((k, i) => {
-                  if (k === 'clr') return <KeypadClearKey key={i} onClick={() => press('clr')} disabled={!phone && !confirm} />;
+                {['1','2','3','4','5','6','7','8','9','',0,'del'].map((k, i) => {
+                  if (k === '') return <div key={i} />;
                   if (k === 'del') return (
                     <button key={i} onClick={() => press('del')}
                       className="h-[60px] rounded-xl bg-surface-2 border border-border-soft text-text-2 grid place-items-center hover:bg-qp-red/10 hover:border-qp-red/40 hover:text-qp-red active:translate-y-px transition-all">
@@ -267,6 +268,7 @@ function ServicePay({ tr, carrierId, onCancel, onChangeCarrier, onAdd, onCricket
               body="All sales are final. No cancellation or refunds will be accepted after the payment is processed."
               acked={ack}
               onAck={setAck}
+              terms
               label="I read this disclosure to the customer." />
 
             {/* Footer */}

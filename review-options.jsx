@@ -237,4 +237,4 @@ function ReviewD() {
   );
 }
 
-Object.assign(window, { ReviewBefore, ReviewA, ReviewB, ReviewC, ReviewD });
+Object.assign(window, { ReviewBefore, ReviewA, ReviewB, ReviewC, ReviewD, FlowShell, ReviewCard, Row, Totals, ConsentCard, CustomerCard, formatPhone });

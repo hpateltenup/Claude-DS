@@ -1,7 +1,6 @@
 // SPIFD Inventory — layout: tabs, shared state, intake submission
 
-function SpifdInventory({ theme, setTheme, onAddToCart, onCancel }) {
-  const DS = window.QpayDesignSystem_d083ea || {};
+function SpifdInventory({ theme, setTheme, onAddToCart }) {
   const toast = useToast();
   const [tab, setTab] = React.useState('list'); // list | import | skus
   const [units, setUnits] = React.useState(SPIFD_INVENTORY);
@@ -98,16 +97,13 @@ function SpifdInventory({ theme, setTheme, onAddToCart, onCancel }) {
 
   return (
     <div className="flex flex-col gap-5">
-      {tab !== 'import' && (DS.VFlowHead ? React.createElement(DS.VFlowHead, { title: 'Inventory', sub: 'Look up on-hand stock, intake new devices, and maintain the SKU catalog for this branch.', showBack: true, onBack: onCancel }) : (
-        <header className="flex items-end gap-4 flex-wrap">
-          <div className="min-w-0 flex-1">
-            <h1 className="text-[22px] sm:text-[26px] font-bold tracking-tight-3 text-text-1 m-0 leading-tight">Inventory</h1>
-            <p className="text-[13px] text-text-2 m-0 mt-1.5">Look up on-hand stock, intake new devices, and maintain the SKU catalog for this branch.</p>
-          </div>
-        </header>
-      ))}
+      <header className="flex items-end gap-4 flex-wrap">
+        <div className="min-w-0 flex-1">
+          <h1 className="text-[22px] sm:text-[26px] font-bold tracking-tight-3 text-text-1 m-0 leading-tight">Inventory</h1>
+          <p className="text-[13px] text-text-2 m-0 mt-1.5">Look up on-hand stock, intake new devices, and maintain the SKU catalog for this branch.</p>
+        </div>
+      </header>
 
-      {tab !== 'import' && (
       <div className="flex items-center gap-3 flex-wrap">
       <div ref={tabsRef} role="tablist" aria-label="Inventory sections" onKeyDown={onTabKey}
         className="flex gap-1 p-1 bg-surface-2 border border-border-soft rounded-xl w-full sm:w-fit overflow-x-auto scroll-thin">
@@ -122,14 +118,10 @@ function SpifdInventory({ theme, setTheme, onAddToCart, onCancel }) {
           );
         })}
       </div>
-        <BtnGhost onClick={() => { setTweak({ screen: 'skus', sku: 'add' }); }} className="border border-border-soft bg-surface !h-11 flex-shrink-0 ml-auto">
-          <span className="w-4 h-4 inline-flex mr-1.5">{Icon.plus}</span>Add SKU
-        </BtnGhost>
-        <BtnPrimary onClick={() => setTweak({ screen: 'import' })} disabled={tab === 'import'} className="!h-11 flex-shrink-0">
+        <BtnPrimary onClick={() => setTweak({ screen: 'import' })} disabled={tab === 'import'} className="!h-11 flex-shrink-0 ml-auto">
           <span className="w-4 h-4 inline-flex mr-1.5">{Icon.truck}</span>Add inventory
         </BtnPrimary>
       </div>
-      )}
 
       <div role="tabpanel" id="panel-list" aria-labelledby="tab-list" hidden={tab !== 'list'} tabIndex={-1}>
         {tab === 'list' && (
@@ -146,7 +138,6 @@ function SpifdInventory({ theme, setTheme, onAddToCart, onCancel }) {
           <ManualImportView key={'imp-' + tw.importStage + tw.upload + tw.confirm}
             preset={{ stage: tw.importStage, upload: tw.upload, confirm: tw.confirm }}
             onCloseUpload={() => setTweak({ upload: 'closed' })} onCloseConfirm={() => setTweak({ confirm: false })}
-            onBack={() => setTweak({ screen: 'list' })}
             staged={staged} setStaged={setStaged} onIntake={submitIntake}
             intakeError={intakeError} clearIntakeError={() => setIntakeError('')} />
         )}

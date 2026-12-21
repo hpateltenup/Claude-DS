@@ -1,0 +1,600 @@
+{
+  "submitOrderAndCreateInvoice":"Enviar pedido",
+  "productSelection": {
+    "title": "Selección de Productos",
+    "selectProduct": "Seleccione el Producto"
+  },
+  "cancelOrder": "Cancelar Orden",
+  "clear": "Borrar",
+  "search": "Buscar",
+  "enterWirelessNumber": "Ingrese el número del móvil",
+  "confirmWirelessNumber": "Confirme el número del móvil",
+  "cancellationPolicy": {
+    "title": "Se debe leer al cliente",
+    "message": "Todas las ventas son finales. No se acepta cancelaciones ni reembolsos una vez procesado el pago",
+    "agreement": "El cliente está de acuerdo y acepta la política de cancelación"
+  },
+  "paymentHistory": {
+    "title": "Historial de pagos",
+    "show": "Despliegue historial de pagos",
+    "hide": "Esconda historial de pagos"
+  },
+  "purchaseDetail": {
+    "title": "Detalles de la Compra",
+    "noItems": "No hay artículos en el carrito de compras",
+    "saleType": "Tipo de Venta",
+    "brand": "GenMobile",
+    "planName": "Nombre del Plan",
+    "payment": "Pago",
+    "fee": "Tarifa",
+    "total": "Total",
+    "totalPayment": "Total",
+    "makePayment": "Realizar Pago",
+    "changedue": "Cambio",
+    "amountReceived": "Monto recibido",
+    "paymentMethod": "Forma de pago",
+    "planCost": "Costo del Plan",
+    "taxes": {
+      "StateSalesTax": "Impuesto sobre las Ventas del Estado",
+      "CountySalesTax": "Impuesto sobre las Ventas del Condado",
+      "NcPrepaidWireless911Fee": "Tarifa de 911 de NC para Servicios Inalámbricos Prepagados"
+    }
+  },
+  "validation": {
+    "required": "Se requiere el Número Inalámbrico",
+    "phone": "El Número Inalámbrico debe ser válido",
+    "confirm": "Los Números Inalámbricos no coinciden",
+    "confirmRequired": "Se requiere el número de confirmación",
+    "amountReceivedRequired": "Por favor ingrese el monto recibido",
+    "amountAtLeast": "El monto debe ser por lo menos {amount}",
+    "amountCannotExceed": "El monto recibido no puede exceder los $2000",
+    "pinRequired": "Se requiere el PIN",
+    "pinLength": "El PIN debe tener 6 dígitos",
+    "pinRepeatedDigits": "El PIN no puede tener todos los dígitos repetidos",
+    "pinSequentialDigits": "El PIN no puede tener todos los dígitos secuenciales",
+    "cityRequired": "Se requiere la Ciudad",
+    "stateRequired": "Se requiere el Estado",
+    "pinConfirmRequired": "Se requiere confirmar el PIN",
+    "pinConfirmLength": "La confirmación del PIN debe tener 6 dígitos",
+    "pinMatch": "El PIN y la confirmación del PIN deben ser iguales",
+    "simRequired": "Se requiere la SIM",
+    "simLenght": "Por favor, ingrese solo números de tarjeta SIM. No incluya la \"F\" al final.",
+    "imeiRequired": "Se requiere el IMEI",
+    "imeiLenght": "El IMEI debe tener 15 dígitos",
+    "zipRequired": "Se requiere el código postal",
+    "zipLenght": "El código postal debe tener 5 dígitos",
+    "esimError": "Este teléfono no permite la activación de Esim: ",
+    "deviceIncompatible": "Este dispositivo no es compatible con la activación eSIM ni con la SIM física.",
+    "genericError": "Estamos teniendo un problema:",
+    "simInvalid": "SIM es Inválida",
+    "simUseAlternate": "SIM inválida; utilice una SIM alternativa",
+    "paymentTypeRequired": "Seleccione cantidad de pago",
+    "enterAmountReceived": "Entre el total pagado",
+    "firstNameRequired": "Se requiere el primer nombre",
+    "lastNameRequired": "Se requiere el monto recibido",
+    "accountRequired": "Se requiere el monto recibido",
+    "addressRequired": "Se requiere la dirección"
+  },
+  "enterAmount": "Ingresa el Monto",
+  "loaderTopUps": {
+    "gettingBrandInfo": "Obteniendo información de la marca... Por favor espere",
+    "loggingIn": "Iniciando sesión en nuestro sistema...",
+    "lookingUpCustomer": "Buscando al cliente... Por favor espere",
+    "performingOrderPayment": "Realizando el Pago del Pedido.",
+    "receiptRetrieval": "Recuperación del Recibo."
+  },
+  "snackbarTopUps": {
+    "unknownError": "Ocurrió un error desconocido",
+    "successPayment": "¡ÉXITO! Ha realizado un pago con éxito.",
+    "paymentFailed": "El pago falló. Error:",
+    "receiptRetrievalFailed": "La recuperación del recibo falló. Error:",
+    "fetchBrandInfo": "Error al obtener información de la marca. Error:",
+    "fetchPaymentHistory": "Error al obtener el historial de pagos. Error:"
+  },
+  "datatable": {
+    "dateTime": "Fecha y Hora EST",
+    "brand": "Marca",
+    "product": "Producto",
+    "totalAmount": "Monto Total",
+    "rtpayConfId": "ID de Confirmación RTPay",
+    "action": "Acción"
+  },
+  "paymentMethods": {
+    "cash": "Efectivo",
+    "cashBack": "Reembolso",
+    "check": "Cheque",
+    "balanceAdjustment": "Ajuste de Saldo",
+    "americanExpress": "American Express",
+    "debitCard": "Tarjeta de Débito",
+    "discover": "Discover",
+    "giftCard": "Tarjeta de Regalo",
+    "masterCard": "MasterCard",
+    "moneyOrder": "Giro Postal",
+    "refundApplied": "Reembolso Aplicado",
+    "refundCredit": "Crédito de Reembolso",
+    "visa": "Visa",
+    "storeCredit": "Crédito de Tienda",
+    "credit": "Crédito"
+  },
+  "paymentConfirmationTopUps": {
+    "title": "Confirmación del Plan",
+    "newPayment": "Nuevo Pago",
+    "paymentAmount": "Monto pagado",
+    "rt2": "Confirmación  de Rt2",
+    "carrier": "Confirmación del Operador",
+    "print": {
+      "english": "Imprimir Recibo Inglés",
+      "spanish": "Imprimir Recibo Español"
+    }
+  },
+  "lookup": {
+    "title": "Búsqueda de Cuenta",
+    "buttonTitle": "Buscar Número"
+  },
+  "phoneNumber": "Número de Teléfono",
+  "balance": "Saldo",
+  "minAmount": "Monto mínimo",
+  "maxAmount": "Monto máximo",
+  "amount": "Monto",
+  "amountValidation": "El monto debe estar entre",
+  "welcome": "Bienvenido {name}",
+  "newLineActivation": "Nueva Activación",
+  "startNewLine": "Iniciar Nueva Línea",
+  "landingHeaderSubtitle": "Activación de nueva línea y consulta de cuenta",
+  "activationHeaderSubtitle": "Activación de nueva línea y configuración de cuenta",
+  "howCanWeHelp": "¿Cómo podemos ayudar hoy?",
+  "setupDevice": "Configurar Dispositivo",
+  "newLineActivationNote": "Activa una nueva línea GenMobile. Te guiaremos por la configuración del dispositivo, selección de plan y revisión del pedido en un solo flujo.",
+  "lookupAccount": "Búsqueda de Cuenta",
+  "phoneNumberLabel": "Número de Teléfono",
+  "submit": "Enviar",
+  "dealerSupport": {
+    "needHand": "¿Necesitas ayuda? Soporte para distribuidores disponible.",
+    "phone": "1-888-424-6344",
+    "referencePin": "Referencia #/PIN: 56827",
+    "hours": "Lunes – Domingo  9:00am – 11:45pm EST",
+    "callNow": "Llamar Ahora"
+  },
+  "btnCancel": "Cancelar",
+  "planConfiguration": "Configuración del Plan",
+  "accountSetup": "Configuración de Cuenta",
+  "back": "Atrás",
+  "accountInformation": {
+    "tittle": "Información de la Cuenta",
+    "city": "Ciudad",
+    "state": "Estado",
+    "pin": "Ingrese un PIN de 6 dígitos",
+    "confirmPin": "Confirme el PIN de 6 dígitos",
+    "buttonNext": "Ahora, Configura el Dispositivo"
+  },
+  "deviceInformation": {
+    "title": "Información del dispositivo",
+    "validateImeiLink": "VALIDAR IMEI",
+    "radioBtnPhysical": "Física",
+    "radioBtnEsim": "eSIM",
+    "radioBtnNewNumber": "Nuevo número",
+    "radioBtnPort": "Número portado",
+    "continue": "Siguiente",
+    "portinDetails": "INFORMACIÓN DE PORTABILIDAD",
+    "network": "Red",
+    "zipCode": "Código postal",
+    "phoneNumber": "Número de teléfono",
+    "firstName": "Nombre",
+    "lastName": "Apellido",
+    "accountNumber": "Número de cuenta",
+    "pin": "PIN",
+    "address": "Dirección",
+    "imeiBlockedTitle": "IMEI en lista negra",
+    "imeiBlockedMessage": "El IMEI del dispositivo que ingresó está en la lista negra. Ingrese un IMEI diferente para continuar",
+    "imeiCarrierLockedTitle": "Bloqueado por operador",
+    "imeiCarrierLockedMessage": "El IMEI del dispositivo que ingresó podría estar bloqueado por el operador. Continúe con precaución",
+    "imeiReenter": "Reingresar IMEI",
+    "proceed": "Continuar",
+    "cancel": "Cancelar"
+  },
+  "planSelection": {
+    "title": "Selección de Plan",
+    "subtitle": "Seleccione un plan que se ajuste a sus necesidades.",
+    "card": {
+      "title": "SELECCIONA UN PLAN",
+      "plan": "Plan",
+      "data": "Datos",
+      "details": "DETALLES DEL PLAN",
+      "talk": "Llamadas",
+      "text": "Mensajes",
+      "planName": "Nombre del Plan",
+      "talkTime": "Tiempo de Llamada",
+      "dataDetails": "Detalles de Datos",
+      "textTime": "Número de Mensajes",
+      "select": "Seleccionar Este Plan",
+      "selectAnother": "Elige Otro",
+      "disclaimerShort": " Para conocer los términos y condiciones completos, visite",
+      "disclaimerHeader": "Aviso del Plan. Debe Leerse en Voz Alta.",
+      "disclaimerFull": "Las llamadas y mensajes de texto internacionales no incluyen redes fuera de cobertura o ubicaciones especiales. Las llamadas ilimitadas a más de 100 destinos permiten llamadas ilimitadas a los primeros 20 números internacionales únicos marcados en un mes. Las recargas del plan de Gen Mobile se aplican al final de la fecha de vencimiento de tu plan. Si tu plan ya ha expirado, la recarga comenzará inmediatamente. Para que tu recarga comience antes de la fecha de vencimiento de tu plan, llama al 611. Para ver los términos y condiciones completos, visita",
+      "checkbox": "He leído la información anterior al cliente.",
+      "planRate": "Tarifa del Plan",
+      "perMonth": "/ 30 Días",
+      "planCode": "Código del Plan",
+      "noPlanInformation": "No hay información del plan disponible.",
+      "planInformation": "Información del Plan",
+      "close": "Cerrar"
+    },
+    "payahead": "¿PAGAR POR ADELANTADO?",
+    "months": "Elige cuántos meses:",
+    "thanks": "No, gracias",
+    "additionalMonth": "mes adicional",
+    "payAheadQuestion": "¿PAGAR POR ADELANTADO?",
+    "chooseMonths": "Elige cuántos meses:",
+    "selectNumberOfMonths": "Selecciona el número de meses",
+    "options": [
+      { "label": "1", "value": 0 },
+      { "label": "3", "value": 2 },
+      { "label": "6", "value": 5 },
+      { "label": "12", "value": 11 }
+    ]
+  },
+  "continuebtn": "Continuar",
+  "reviewAndAccept": {
+    "title": "Revisar y Aceptar",
+    "location": "DIRECCIÓN",
+    "portInfo": "INFORMACIÓN DE PORTABILIDAD",
+    "deviceInfo": "INFORMACIÓN DEL DISPOSITIVO",
+    "ratePlanInfo": "INFORMACIÓN DEL PLAN TARIFARIO",
+    "product": "Producto",
+    "termsAccepted": "He leído la siguiente información al cliente."
+  },
+  "paymentConfirmation": {
+    "title": "Confirmación de Pago",
+    "accountInformation": "Información de la Cuenta",
+    "phoneNumber": "Número de Teléfono",
+    "rtPayConfirmationId": "ID de Confirmación RtPay",
+    "carrierConfirmationId": "ID de Confirmación del Operador",
+    "ratePlanInfo": "INFORMACIÓN DEL PLAN TARIFARIO",
+    "product": "Producto",
+    "planCode": "Código del Plan",
+    "sim": "SIM",
+    "imei": "IMEI",
+    "newActivation": "Nueva Activación",
+    "printSpanishReceipt": "Imprimir Recibo en Español",
+    "printEnglishReceipt": "Imprimir Recibo en Inglés"
+  },
+  "esim": {
+    "information": "INFORMACIÓN DE eSIM",
+    "qrCode": "Código QR",
+    "activationInstructions": "Instrucciones de Activación eSIM",
+    "androidDevices": "Para Dispositivos Android",
+    "androidSteps": {
+      "step1": "Abrir Configuración: Comience abriendo la aplicación Configuración en su dispositivo Android.",
+      "step2": "Ir a Conexiones: Desplácese hacia abajo y toque en Conexiones.",
+      "step3": "Abrir Administrador de SIM: En el menú de Conexiones, seleccione Administrador de SIM.",
+      "step4": "Agregar eSIM: Toque en el botón + Agregar eSIM.",
+      "step5": "Escanear Código QR: Su teléfono le pedirá que escanee un Código QR. Coloque el código QR proporcionado en este recibo frente a su cámara para escanearlo.",
+      "step6": "Código de Activación: El código QR completará automáticamente el Código de Activación requerido. Siga cualquier instrucción adicional en pantalla para completar el proceso de activación.",
+      "step7": "Confirmación: Una vez completado el proceso, verá un mensaje de confirmación indicando que su eSIM está activa."
+    },
+    "iosDevices": "Para Dispositivos iOS",
+    "iosSteps": {
+      "step1": "Abrir Configuración: Comience abriendo la aplicación Configuración en su iPhone.",
+      "step2": "Ir a Datos Móviles: Desplácese hacia abajo y toque en Datos Móviles.",
+      "step3": "Agregar eSIM: Seleccione Agregar eSIM.",
+      "step4": "Escanear Código QR: Su teléfono le pedirá que escanee un Código QR. Coloque el código QR proporcionado en este recibo frente a su cámara para escanearlo.",
+      "step5": "Código de Activación: El código QR completará automáticamente el Código de Activación requerido. Siga cualquier instrucción adicional en pantalla para completar el proceso de activación.",
+      "step6": "Confirmación: Una vez completado el proceso, verá un mensaje de confirmación indicando que su eSIM está activa."
+    },
+    "importantTips": "Consejos Importantes:",
+    "tips": {
+      "tip1": "Asegúrese de que su teléfono esté conectado a Internet (a través de Wi-Fi o datos móviles) durante el proceso de activación.",
+      "tip2": "Si encuentra algún problema, reinicie su dispositivo y repita los pasos."
+    }
+  },
+  "servicePage": {
+    "accountInformation": "Información de la cuenta",
+    "planInformation": "Información del plan",
+    "simSwap": "Cambio de tarjeta SIM",
+    "changePhoneNumber": "Cambio de número de teléfono",
+    "loaderMessage": "...Por favor espere",
+    "loaderMessages": {
+      "gettingAddons": "Obteniendo complementos disponibles"
+    },
+    "errorMessages": {
+      "customerDataBalance": "Estamos teniendo problemas para obtener el saldo de datos del cliente",
+      "availableProducts": "Estamos teniendo problemas para recuperar los productos disponibles",
+      "unableToFindCustomer": "No se puede encontrar al cliente"
+    }
+  },
+  "servicePageHeader": {
+    "todaysDate": "Fecha de Hoy",
+    "portStatus": "Estado de la Portabilidad",
+    "primaryAccount": "Cuenta Principal",
+    "makePayment": "Realizar Pago",
+    "chips": {
+      "simSwap": "Cambio de SIM",
+      "mdnSwap": "Cambio de Número",
+      "changePlan": "Cambiar Plan",
+      "addons": "Complementos"
+    }
+  },
+  "cpni": {
+    "title": "Verificación CPNI",
+    "description": "Para proteger la privacidad del cliente, se requiere verificación CPNI antes de acceder a información sensible.",
+    "enterPin": "Ingrese el PIN",
+    "submit": "Verificar",
+    "invalidPin": "PIN inválido. Inténtelo de nuevo."
+  },
+  "cpniPin": {
+    "enterPinMessage": "Por favor ingrese el PIN de la cuenta para acceder a funciones adicionales.",
+    "enterPin": "Ingrese PIN",
+    "validatePin": "Validar PIN",
+    "forgetPassword": "¿Olvidó su contraseña?",
+    "resetPasswordLink": "Reenviar enlace de contraseña para restablecer.",
+    "sendLink": "Enviar Enlace",
+    "notifications": {
+      "invalidPin": "PIN inválido, por favor intente de nuevo",
+      "linkSent": "¡ÉXITO! Ha enviado correctamente el enlace de contraseña",
+      "linkError": "Tenemos un problema al enviar el enlace"
+    },
+    "validation": {
+      "pinRequired": "El PIN es requerido"
+    }
+  },
+  "servicePaymentAccountInformation": {
+    "phoneNumber": "Número de Teléfono",
+    "name": "Nombre",
+    "simNumber": "Número de SIM",
+    "imeiNumber": "Número de IMEI",
+    "portStatus": "Estado de la Portabilidad"
+  },
+  "accountLocation": {
+    "title": "Datos de la Cuenta",
+    "phoneNumber": "Número de Teléfono",
+    "customerId": "ID del Cliente",
+    "productCode": "Código del Producto",
+    "sim": "SIM"
+  },
+  "planChangeConfirmation": {
+    "title": "Comparación de Planes",
+    "noPlanChange": {
+      "header": "SIN CAMBIO DE PLAN",
+      "message": "Ha elegido no cambiar su plan."
+    },
+    "plans": {
+      "currentPlan": "Plan Actual",
+      "newSelectedPlan": "Nuevo Plan Seleccionado",
+      "selectedPlan": "Plan Seleccionado"
+    },
+    "alert": {
+      "changePlanWarning": "El CAMBIO DE PLAN ocurrirá INMEDIATAMENTE al realizar el PAGO."
+    },
+    "changeEffectiveDate": {
+      "label": "Fecha efectiva del cambio:",
+      "nextBilling": "Próxima Facturación",
+      "immediately": "Inmediatamente",
+      "warning": "*Tenga en cuenta - Se perderá todo el saldo restante y/o días restantes en el plan actual."
+    },
+    "actions": {
+      "confirmChange": "CONFIRMAR CAMBIO"
+    }
+  },
+  "mdnSwap": {
+    "title": "Cambiar Número de Teléfono del Dispositivo",
+    "instructions": {
+      "main": "Por favor complete el formulario para cambiar el número de teléfono del cliente.",
+      "details": "El número de teléfono actual del cliente será reemplazado con el nuevo número."
+    },
+    "errorBanner": "¡Oh no! Algo sucedió al intentar comunicarse con GenMobile. Por favor haga clic en \"Continuar\" para intentar de nuevo.",
+    "form": {
+      "pin": {
+        "label": "Ingrese el Número PIN",
+        "required": "El PIN es requerido",
+        "length": "El PIN debe tener 4 dígitos o 6 dígitos"
+      },
+      "zipCode": {
+        "label": "Ingrese el Código Postal",
+        "required": "El código postal es requerido",
+        "length": "El código postal debe tener 5 dígitos"
+      },
+      "buttons": {
+        "cancel": "Cancelar",
+        "continue": "Continuar",
+        "confirm": "Confirmar"
+      }
+    },
+    "loader": {
+      "header": "Cambio de Número de Teléfono en Progreso",
+      "message": "...Por favor Espere"
+    },
+    "notifications": {
+      "success": "¡Cambio de Número de Teléfono Exitoso!",
+      "invalidPin": "La Contraseña/PIN es inválida."
+    }
+  },
+  "simSwap": {
+    "title": "Transferir el número de teléfono del cliente a una nueva tarjeta SIM.",
+    "instructions": {
+      "main": "Complete el formulario a continuación. Tras el éxito, coloque la SIM de reemplazo en la parte posterior del teléfono del cliente y enciéndalo.",
+      "details": "El número existente del cliente se transferirá a la nueva SIM."
+    },
+    "errorBanner": "¡Oh no! Algo debe haber sucedido al intentar comunicarse con GenMobile. Por favor haga clic en \"Activar SIM\" para intentarlo de nuevo.",
+    "form": {
+      "pin": {
+        "label": "Ingrese el Número PIN",
+        "required": "El PIN es requerido",
+        "length": "El PIN debe tener 4 dígitos o 6 dígitos"
+      },
+      "sim": {
+        "label": "Ingrese el nuevo número de SIM",
+        "required": "El número de SIM es requerido",
+        "length": "La SIM debe tener entre 19 y 20 dígitos"
+      },
+      "buttons": {
+        "cancel": "Cancelar",
+        "activateSim": "Activar SIM"
+      }
+    },
+    "loader": {
+      "header": "Cambio de SIM en progreso",
+      "message": "...Por favor Espere"
+    },
+    "notifications": {
+      "success": "¡Cambio de SIM exitoso!",
+      "invalidPin": "La Contraseña/PIN es inválida."
+    }
+  },
+  "servicePaymentConfirmation": {
+    "title": "Confirmación de Pago",
+    "accountInformation": {
+      "title": "Información de la Cuenta",
+      "phoneNumber": "Número de Teléfono",
+      "rtPayConfirmationId": "ID de Confirmación RtPay",
+      "carrierConfirmationId": "ID de Confirmación del Operador"
+    },
+    "ratePlanInformation": {
+      "title": "Información del Plan Tarifario",
+      "product": "Producto",
+      "planCode": "Código del Plan",
+      "sim": "SIM",
+      "imei": "IMEI"
+    },
+    "actions": {
+      "newActivation": "Nueva Activación",
+      "printSpanishReceipt": "Imprimir Recibo en Español",
+      "printEnglishReceipt": "Imprimir Recibo en Inglés"
+    }
+  },
+  "servicePaymentTermsAndConditions": {
+    "title": "REVISAR TÉRMINOS Y CONDICIONES CON EL CLIENTE",
+    "mustRead": "¡DEBE LEERSE EN VOZ ALTA AL CLIENTE! Todas las ventas son finales. No se aceptarán cancelaciones ni reembolsos después del procesamiento del pago.",
+    "checkboxLabel": "He leído la siguiente información al cliente. El cliente acepta.",
+    "buttons": {
+      "cancel": "Cancelar",
+      "back": "Atrás"
+    }
+  },
+  "servicePaymentPurchaseDetails": {
+    "title": "Detalles de la Compra",
+    "noItems": "No hay artículos en el carrito",
+    "saleType": "Tipo de Venta",
+    "genMobileTopUp": "Recarga GenMobile",
+    "total": "TOTAL",
+    "paymentDetails": {
+      "title": "Detalles del Pago",
+      "paymentType": "Forma de Pago",
+      "selectPaymentType": "Seleccione Forma de Pago",
+      "amountReceived": "Monto Recibido",
+      "enterAmountReceived": "Ingrese Monto Recibido",
+      "changeDue": "Cambio"
+    },
+    "placeOrderAndPay": "Realizar Pedido y Pagar",
+    "validation": {
+      "selectPaymentType": "Debe seleccionar una Forma de Pago",
+      "amountReceivedRequired": "El Monto Recibido es requerido",
+      "paymentAmountRequired": "El Monto de Pago es requerido",
+      "greaterThanMin": "El valor debe ser mayor que {min}",
+      "lessThan2000": "El monto recibido debe ser menor que 2000",
+      "lessThanMax": "El valor debe ser menor que {max}",
+      "moreThanMin": "El valor debe ser mayor que el mínimo"
+    },
+    "loader": {
+      "header": "Procesando Pedido",
+      "message": "...Por favor Espere"
+    },
+    "errorMessage": "Estamos teniendo un problema: {detail}"
+  },
+  "planSelectionPage": {
+    "title": "Información del Plan",
+    "next": "Siguiente",
+    "selectPlanError": "Por favor seleccione un plan",
+    "buttons": {
+      "cancel": "Cancelar"
+    }
+  },
+  "paymentStepper": {
+    "steps": {
+      "accountPlanInfo": "Información de Cuenta / Plan",
+      "planChangeConfirmation": "Confirmación de Cambio de Plan",
+      "termsAndConditions": "Aceptar / Términos y Condiciones"
+    }
+  },
+  "serviceConfirmation": {
+    "title": "Confirmación de Pago",
+    "accountInformation": {
+      "title": "Información de la Cuenta",
+      "phoneNumber": "Número de Teléfono",
+      "rtPayConfirmationId": "ID de Confirmación RtPay",
+      "carrierConfirmationId": "ID de Confirmación del Operador"
+    },
+    "ratePlanInformation": {
+      "title": "Información del Plan Tarifario",
+      "product": "Producto",
+      "planCode": "Código del Plan",
+      "sim": "SIM"
+    },
+    "buttons": {
+      "customerDetails": "Detalles del Cliente",
+      "printSpanishReceipt": "Imprimir Recibo en Español",
+      "printEnglishReceipt": "Imprimir Recibo en Inglés"
+    },
+    "receipt": {
+      "title": "Recibo de GenMobile"
+    },
+    "errors": {
+      "printError": "Algo sucedió: {error} ¡Inténtalo de nuevo!"
+    }
+  },
+  "servicePaymentConfirmationHeader": {
+    "title": "Pago de Servicio"
+  },
+  "planInformation": {
+    "pricing": "Precio",
+    "planName": "Nombre del Plan",
+    "dataDetails": "Detalles de Datos",
+    "talkTime": "Tiempo de Llamada",
+    "unlimited": "Ilimitado",
+    "currentDataBalance": "Saldo Actual de Datos",
+    "currentPlanExpirationDate": "Fecha de Vencimiento del Plan Actual",
+    "numberOfAdvanceMonths": "Número de Meses Pagados por Adelantado (Planes Apilados)",
+    "lastStackedPlanExpiryDate": "Última Fecha de Vencimiento (Planes Apilados)",
+    "additionalDetails": "Detalles Adicionales",
+    "customerPlanNotOffered": "El plan del cliente ya no está disponible."
+  },
+  "addons": {
+    "title": "Complemento de cuenta",
+    "steps": {
+      "chooseAddon": "Elegir complemento",
+      "deviceInformation": "Información del dispositivo"
+    },
+    "confirmation": {
+      "addonInfo": "Información del complemento"
+    }
+  },
+  "addonPurchaseDetails": {
+    "title": "Detalles de la Compra",
+    "noItems": "No hay artículos en el carrito",
+    "saleType": "Tipo de Venta",
+    "genMobileAddon": "Complemento GenMobile",
+    "total": "TOTAL",
+    "paymentDetails": {
+      "title": "Detalles del Pago",
+      "paymentType": "Forma de Pago",
+      "selectPaymentType": "Seleccione Forma de Pago",
+      "amountReceived": "Monto Recibido",
+      "enterAmountReceived": "Ingrese Monto Recibido",
+      "changeDue": "Cambio"
+    },
+    "placeOrderAndPay": "Realizar Pedido y Pagar",
+    "validation": {
+      "selectPaymentType": "Debe seleccionar una Forma de Pago",
+      "amountReceivedRequired": "El Monto Recibido es requerido",
+      "paymentAmountRequired": "El Monto de Pago es requerido",
+      "greaterThanMin": "El valor debe ser mayor que {min}",
+      "lessThan2000": "El monto recibido debe ser menor que 2000",
+      "lessThanMax": "El valor debe ser menor que {max}",
+      "moreThanMin": "El valor debe ser mayor que el mínimo"
+    },
+    "loader": {
+      "header": "Procesando Pedido",
+      "message": "...Por favor Espere"
+    },
+    "errorMessage": "Estamos teniendo un problema: {detail}"
+  }
+}

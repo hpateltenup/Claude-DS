@@ -104,6 +104,17 @@ function Tweaks({ theme, setTheme, accent, setAccent, dealer, setDealer, fluidSt
             />
           </button>
         </div>
+        <div className="flex items-start justify-between py-1.5 gap-3 border-t border-border-soft mt-2 pt-2.5">
+          <div className="min-w-0">
+            <div className="text-[13px] font-semibold text-text-1">GenMobile activation</div>
+            <div className="text-[11px] text-text-2 mt-0.5 leading-snug">Shows the New Activation tile in the GenMobile service menu.</div>
+          </div>
+          <button
+            onClick={() => setDealer({ ...dealer, genmobileActivation: dealer?.genmobileActivation === false })}
+            className={'relative w-11 h-6 rounded-full transition-colors flex-shrink-0 mt-0.5 ' + (dealer?.genmobileActivation !== false ? 'bg-qp-red' : 'bg-border-strong')}>
+            <div className={'absolute top-0.5 w-5 h-5 rounded-full bg-white shadow-qp-sm transition-transform ' + (dealer?.genmobileActivation !== false ? 'translate-x-[22px]' : 'translate-x-0.5')} />
+          </button>
+        </div>
       </div>
     </div>
     </aside>

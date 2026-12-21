@@ -72,7 +72,7 @@ function BulkActivation({ tr, carrierId, onCancel, onChangeCarrier, onAdd }) {
             <h3 className="text-[16px] font-bold tracking-tight-2 text-text-1 mb-1">Select Carrier</h3>
             <div className="text-[12px] text-text-2 mb-4">Pick the wireless carrier for this batch.</div>
             <div className="grid grid-cols-3 gap-3">
-              {CARRIERS.map(c => {
+              {CARRIERS.filter(c => !c.paymentOnly).map(c => {
                 const cs = c.comingSoon;
                 return (
                   <button key={c.id}

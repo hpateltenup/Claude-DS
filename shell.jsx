@@ -18,6 +18,22 @@ const CART_CATS = {
 const CART_ORDER = ['account', 'activation', 'service', 'device', 'accessory', 'protection'];
 // Derive a category from an item. Flows can set `cat` directly; otherwise
 // SIM cards are accessories and everything else is a wireless service.
+// One total function for Cart, app.jsx and PayDrawer. The $0.99 carrier fee and
+// 7% tax skip GenMobile / Charter lines and any line flagged meta.noTax / meta.noCarrierFee.
+function cartTotals(items) {
+  const billable = items.filter((i) => !i.info && typeof i.price === 'number');
+  const legacyFree = (i) => !!(i.meta && (i.meta.genmobile || i.meta.charter));
+  const taxable = billable.filter((i) => !legacyFree(i) && !(i.meta && i.meta.noTax));
+  const feeLines = billable.filter((i) => !legacyFree(i) && !(i.meta && i.meta.noCarrierFee));
+  const subtotal = billable.reduce((s, i) => s + i.price, 0);
+  const taxBase = taxable.reduce((s, i) => s + i.price, 0);
+  const fees = feeLines.length ? +(feeLines.length * 0.99).toFixed(2) : 0;
+  const tax = +(taxBase * 0.07).toFixed(2);
+  return { billable, subtotal, fees, tax, total: +(subtotal + fees + tax).toFixed(2) };
+}
+// GenMobile lines prefix their sub-label with the legacy sale type.
+const cartSubOf = (it) => (it.meta && it.meta.genmobile ? `${it.meta.genmobile.saleType} · ${it.sub}` : it.sub);
+
 function cartCatOf(it) {
   if (it.cat) return it.cat;
   if (it.icon === Icon.sim) return 'accessory';
@@ -60,8 +76,10 @@ function Rail({ active, onNav }) {
   }, [cog]);
   const items = [
     { id: 'home',      label: t[window.LANG || 'en'].home,         icon: Icon.home },
-    { id: 'inventory', label: t[window.LANG || 'en'].invTitle,     icon: Icon.inventory },
+    { id: 'orders',    label: 'Pending Orders',                    icon: Icon.receipt },
     { id: 'invoices',  label: 'Invoices',                          icon: Icon.card },
+    { id: 'transactions', label: 'Transactions',                   icon: Icon.history },
+    { id: 'inventory', label: t[window.LANG || 'en'].invTitle,     icon: Icon.inventory },
     { id: 'sales',     label: t[window.LANG || 'en'].sales,        icon: Icon.sales },
     { id: 'customers', label: t[window.LANG || 'en'].customers,    icon: Icon.users },
     { id: 'reports',   label: t[window.LANG || 'en'].reports,      icon: Icon.reports },
@@ -156,23 +174,7 @@ function Topbar({ lang, setLang, theme, setTheme, tr }) {
   );
 }
 
-// One total function for Cart, app.jsx and PayDrawer. The $0.99 carrier fee and
-// 7% tax skip GenMobile / Charter lines and any line flagged meta.noTax / meta.noCarrierFee.
-function cartTotals(items) {
-  const billable = items.filter((i) => !i.info && typeof i.price === 'number');
-  const legacyFree = (i) => !!(i.meta && (i.meta.genmobile || i.meta.charter));
-  const taxable = billable.filter((i) => !legacyFree(i) && !(i.meta && i.meta.noTax));
-  const feeLines = billable.filter((i) => !legacyFree(i) && !(i.meta && i.meta.noCarrierFee));
-  const subtotal = billable.reduce((s, i) => s + i.price, 0);
-  const taxBase = taxable.reduce((s, i) => s + i.price, 0);
-  const fees = feeLines.length ? +(feeLines.length * 0.99).toFixed(2) : 0;
-  const tax = +(taxBase * 0.07).toFixed(2);
-  return { billable, subtotal, fees, tax, total: +(subtotal + fees + tax).toFixed(2) };
-}
-// GenMobile lines prefix their sub-label with the legacy sale type.
-const cartSubOf = (it) => (it.meta && it.meta.genmobile ? `${it.meta.genmobile.saleType} · ${it.sub}` : it.sub);
-
-function Cart({ items, tr, onCharge, onRemove, onClear, spApproval = null, onSpApproval, onAddInventory }) {
+function Cart({ items, tr, onCharge, onRemove, onClear, spApproval = null, onSpApproval, onAddInventory, onCollapse, headerV3 }) {
   // Info rows (account details, IMEI, ZIP) carry no price and don't bill.
   const { billable, subtotal, fees, tax, total } = cartTotals(items);
   const fmt = (n) => '$' + n.toFixed(2);
@@ -226,8 +228,32 @@ function Cart({ items, tr, onCharge, onRemove, onClear, spApproval = null, onSpA
   }, [items]);
 
   return (
-    <aside className="w-[360px] flex flex-col bg-surface border-l border-border-soft">
+    <aside id="qpay-cart" tabIndex={-1} aria-label="Cart" className="w-[360px] flex flex-col bg-surface border-l border-border-soft outline-none">
       {spShown && sp.drawers}
+      {headerV3 ? (
+      <div className="pl-3 pr-4 py-3 border-b border-border-soft flex items-center gap-2">
+        {onCollapse && (
+          <button onClick={onCollapse} aria-label="Collapse cart" title="Collapse cart"
+            className="w-8 h-8 grid place-items-center rounded-md text-text-2 hover:text-text-1 hover:bg-surface-2 transition-colors">
+            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        )}
+        <span className="w-[18px] h-[18px] inline-flex text-text-2 ml-0.5" role="img" aria-label={tr.cart}>{CART_BASKET}</span>
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-text-3 tabular-nums">{items.length} {items.length === 1 ? 'item' : 'items'}</span>
+        {sp.active && sp.financedCount > 0 && <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.07em] text-qp-sage bg-qp-sage/12 px-1.5 py-0.5 rounded"><span className="w-3 h-3 inline-flex">{SP_SHIELD}</span>SmartPay</span>}
+        <div className="flex-1" />
+        <button onClick={onAddInventory} aria-label="Add inventory" title="Add inventory"
+          className="w-8 h-8 grid place-items-center rounded-md text-text-2 hover:text-text-1 hover:bg-surface-2 transition-colors">
+          <span className="w-4 h-4 inline-flex">{Icon.inventory}</span>
+        </button>
+        {items.length > 0 && (
+          <button onClick={() => setEditing((e) => !e)} aria-label={editing ? 'Done editing' : 'Edit cart'} title={editing ? 'Done' : 'Edit cart'}
+            className={'w-8 h-8 grid place-items-center rounded-md transition-colors ' + (editing ? 'text-qp-red bg-[rgba(185,35,29,0.10)]' : 'text-text-2 hover:text-text-1 hover:bg-surface-2')}>
+            <span className="w-4 h-4 inline-flex">{editing ? Icon.check : Icon.edit}</span>
+          </button>
+        )}
+      </div>
+      ) : (
       <div className="px-5 py-4 border-b border-border-soft flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <span className="w-[18px] h-[18px] inline-flex text-text-2">{CART_BASKET}</span>
@@ -251,8 +277,15 @@ function Cart({ items, tr, onCharge, onRemove, onClear, spApproval = null, onSpA
         ) : (
           <span className="text-[11px] font-semibold text-text-3 uppercase tracking-wider">0 items</span>
         )}
+        {onCollapse && (
+          <button onClick={onCollapse} aria-label="Collapse cart" title="Collapse cart"
+            className="w-8 h-8 ml-2 grid place-items-center rounded-md text-text-2 hover:text-text-1 hover:bg-surface-2 transition-colors">
+            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        )}
         </div>
       </div>
+      )}
 
       <div className="flex-1 overflow-y-auto scroll-thin px-5 py-1">
         {items.length === 0 ? (
@@ -295,7 +328,7 @@ function Cart({ items, tr, onCharge, onRemove, onClear, spApproval = null, onSpA
                         style={{ transitionDelay: o ? `${60 + i * 45}ms` : '0ms' }}>
                         {field ? (
                           <>
-                            <span className="text-[12px] font-normal text-text-2 w-[90px] flex-shrink-0 truncate">{it.sub}</span>
+                            <span className="text-[12px] font-normal text-text-2 w-[90px] flex-shrink-0 truncate" title={cartSubOf(it)}>{cartSubOf(it)}</span>
                             <span className="flex-1 min-w-0 text-[12px] font-normal text-text-1 truncate text-right" title={it.title}>{it.title}</span>
                             {info && it.note && <span className="text-[12px] font-mono tabular-nums text-text-2 flex-shrink-0 whitespace-nowrap">{it.note}</span>}
                             {!info && <span className={`text-[12px] font-mono tabular-nums flex-shrink-0 inline-flex items-center gap-1.5 ${on ? 'text-qp-sage font-semibold' : 'text-text-1 font-normal'}`}>{on && <span className="text-[9.5px] font-bold uppercase tracking-[0.04em] bg-qp-sage/[0.12] text-qp-sage px-1.5 py-0.5 rounded-full">Leased</span>}{fmt(it.price)}</span>}
@@ -304,7 +337,7 @@ function Cart({ items, tr, onCharge, onRemove, onClear, spApproval = null, onSpA
                           <>
                             <div className="flex-1 min-w-0">
                               <div className="text-[12px] font-semibold text-text-1 truncate leading-tight">{it.title}</div>
-                              <div className="text-[10px] text-text-2 truncate">{it.sub}</div>
+                              <div className="text-[10px] text-text-2 truncate" title={cartSubOf(it)}>{cartSubOf(it)}</div>
                             </div>
                             <span className="w-9 flex justify-end">{it.qty > 1 && <span className="text-[11px] font-mono tabular-nums text-text-2 bg-surface-2 border border-border-soft rounded px-1.5 py-0.5">×{it.qty}</span>}</span>
                             <div className={`text-[12px] font-bold font-mono tabular-nums text-right inline-flex items-center justify-end gap-1.5 ${on ? 'text-qp-sage' : 'text-text-1 w-[56px]'}`}>{on && <span className="text-[9.5px] font-bold uppercase tracking-[0.04em] bg-qp-sage/[0.12] text-qp-sage px-1.5 py-0.5 rounded-full">Leased</span>}{fmt(it.price)}</div>
@@ -359,4 +392,4 @@ function Cart({ items, tr, onCharge, onRemove, onClear, spApproval = null, onSpA
   );
 }
 
-Object.assign(window, { Rail, Topbar, Cart, cartTotals, cartSubOf });
+Object.assign(window, { Rail, Topbar, Cart, CART_BASKET, cartTotals, cartSubOf });

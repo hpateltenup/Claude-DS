@@ -1,4 +1,86 @@
-// Simple Mobile Number Change confirm drawer (the other shared parts already exist in gm-parts.jsx / ga-flow.jsx).
+// Shared parts used by the Simple Mobile Number Change and Device Upgrade flows, copied as-is from the reference
+// design (gm-parts.jsx: gmFmtPhone, GMField, GMSeg, GMRow, GMGroup, useFlowPanelDrag · ga-flow.jsx: GAReviewCard).
+const gmFmtPhone = (n) => { const p = (n || '').padEnd(10, '•'); return `(${p.slice(0, 3)}) ${p.slice(3, 6)}-${p.slice(6, 10)}`; };
+
+function GMField({ label, children, mono, className }) {
+  return (
+    <div className={'min-w-0 ' + (className || '')}>
+      <dt className="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-1 whitespace-nowrap truncate">{label}</dt>
+      <dd className={'m-0 text-[13px] font-semibold text-text-1 break-words ' + (mono ? 'font-mono tabular-nums' : '')}>{children}</dd>
+    </div>
+  );
+}
+
+function GMSeg({ options, value, onChange, label }) {
+  return (
+    <div role="radiogroup" aria-label={label} className="flex bg-surface-2 border border-border-soft rounded-xl p-1 gap-0.5 mt-1.5">
+      {options.map(o => {
+        const on = value === o.value;
+        return (
+          <button key={String(o.value)} type="button" role="radio" aria-checked={on} onClick={() => onChange(o.value)} title={o.label}
+            className={'flex-1 min-w-0 px-1.5 py-1.5 rounded-lg text-[11.5px] font-semibold truncate transition-all focus-visible:ring-2 focus-visible:ring-qp-red ' + (on ? 'bg-surface text-text-1 shadow-qp-sm' : 'text-text-2 hover:text-text-1')}>{o.label}</button>
+        );
+      })}
+    </div>
+  );
+}
+
+const GMRow = ({ title, note, children, first }) => (
+  <div className={first ? '' : 'border-t border-border-soft mt-2 pt-2.5'}>
+    <div className="text-[12.5px] font-semibold text-text-1 truncate" title={typeof title==='string'?title:undefined}>{title}</div>
+    {note && <div className="text-[11px] text-text-2 mt-0.5 leading-snug">{note}</div>}
+    {children}
+  </div>
+);
+
+const GMGroup = ({ children }) => <div className="text-[10px] font-bold uppercase tracking-[0.08em] text-qp-red mt-4 mb-1.5">{children}</div>;
+
+function useFlowPanelDrag() {
+  const ref = React.useRef(null);
+  const [off, setOff] = React.useState({ x: 0, y: 0 });
+  const onPointerDown = (e) => {
+    const el = ref.current; if (!el) return;
+    e.preventDefault();
+    const r = el.getBoundingClientRect();
+    const sc = r.width / el.offsetWidth || 1;
+    const sx = e.clientX, sy = e.clientY, base = { ...off }, m = 8;
+    const move = (ev) => {
+      let dx = ev.clientX - sx, dy = ev.clientY - sy;
+      dx = Math.min(Math.max(dx, m - r.left), window.innerWidth - m - r.right);
+      dy = Math.min(Math.max(dy, m - r.top), window.innerHeight - m - r.bottom);
+      setOff({ x: base.x + dx / sc, y: base.y + dy / sc });
+    };
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); document.body.style.cursor = ''; };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+    document.body.style.cursor = 'grabbing';
+  };
+  const style = { translate: off.x + 'px ' + off.y + 'px' };
+  const handle = (
+    <button type="button" onPointerDown={onPointerDown} aria-label="Drag to move panel" title="Drag to move"
+      className="w-7 h-7 grid place-items-center rounded-lg border border-border-soft bg-surface text-text-3 hover:text-text-1 hover:bg-surface-2 hover:border-border-strong cursor-grab active:cursor-grabbing touch-none transition-colors focus-visible:ring-2 focus-visible:ring-qp-red">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><circle cx="5" cy="3" r="1.2"/><circle cx="9" cy="3" r="1.2"/><circle cx="5" cy="7" r="1.2"/><circle cx="9" cy="7" r="1.2"/><circle cx="5" cy="11" r="1.2"/><circle cx="9" cy="11" r="1.2"/></svg>
+    </button>
+  );
+  return { ref, style, handle };
+}
+
+function GAReviewCard({ label, children, sub, sub2, subMono, mono, onEdit, onOpen, extra }) {
+  return (
+    <div className="bg-surface-2 border border-border-soft rounded-xl p-4 h-full">
+      <div className="flex items-start justify-between gap-2">
+        <div className="text-[10px] font-bold uppercase tracking-[0.08em] text-text-3 mb-1.5">{label}</div>
+        {onEdit && <button type="button" onClick={onEdit} title="Edit" aria-label="Edit" className="w-8 h-8 -mt-2 -mr-2 grid place-items-center rounded-lg text-text-2 hover:bg-qp-red/10 hover:text-qp-red flex-shrink-0 focus-visible:ring-2 focus-visible:ring-qp-red"><span className="w-4 h-4 inline-flex">{Icon.edit}</span></button>}
+        {onOpen && <button type="button" onClick={onOpen} title="Change" aria-label="Change" className="w-8 h-8 -mt-2 -mr-2 grid place-items-center rounded-lg text-text-2 hover:bg-qp-red/10 hover:text-qp-red flex-shrink-0 focus-visible:ring-2 focus-visible:ring-qp-red"><span className="w-4 h-4 inline-flex -rotate-90">{Icon.chevronDown}</span></button>}
+      </div>
+      {children != null && children !== false && <div className={'text-[15px] font-semibold text-text-1 break-words ' + (mono ? 'font-mono tabular-nums' : '')}>{children}</div>}
+      {sub && <div className="text-[11px] text-text-2 mt-1">{sub}</div>}
+      {sub2 && <div className="text-[11px] text-text-2 mt-0.5">{sub2}</div>}
+      {subMono && <div className="text-[11px] text-text-2 mt-1 font-mono first:mt-0">{subMono}</div>}
+      {extra}
+    </div>
+  );
+}
+
 // Number Change confirm drawer — copied from the reference sm-numberchange.jsx (legacy question · Cancel · YES, Change Number).
 function SmNcConfirmDrawer({ T, onYes, onCancel }) {
   React.useEffect(() => {
@@ -33,4 +115,4 @@ function SmNcConfirmDrawer({ T, onYes, onCancel }) {
     </>, stage);
 }
 
-Object.assign(window, { SmNcConfirmDrawer });
+Object.assign(window, { SmNcConfirmDrawer, gmFmtPhone, GMField, GMSeg, GMRow, GMGroup, useFlowPanelDrag, GAReviewCard });

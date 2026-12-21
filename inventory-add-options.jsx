@@ -44,10 +44,10 @@ function AddInventoryModal({ items, onClose, onAdd }) {
           ) : <EmptyPick />}
         </div>
 
-        <div className="flex items-center gap-2 px-6 py-4 border-t border-border-soft flex-shrink-0">
-          <BtnGhost onClick={onClose}>Cancel</BtnGhost>
+        <div className="flex items-center gap-2 px-6 py-3.5 border-t border-border-soft flex-shrink-0">
           <div className="flex-1" />
-          {selected ? <BtnPrimary onClick={add}>Add · ${lineTotal.toFixed(2)}</BtnPrimary> : <div className="h-11" />}
+          <button type="button" onClick={onClose} className="inv-btn-text !h-10 !px-4">Cancel</button>
+          {selected && <BtnPrimary onClick={add}>Add · ${lineTotal.toFixed(2)}</BtnPrimary>}
         </div>
       </div>
     </>
@@ -97,10 +97,10 @@ function AddInventoryDrawer({ items, onClose, onAdd }) {
           ) : <EmptyPick />}
         </div>
 
-        <div className="flex items-center gap-2 px-6 py-4 border-t border-border-soft flex-shrink-0">
-          <BtnGhost onClick={onClose}>Cancel</BtnGhost>
+        <div className="flex items-center gap-2 px-6 py-3.5 border-t border-border-soft flex-shrink-0">
           <div className="flex-1" />
-          {selected ? <BtnPrimary onClick={add}>Add · ${lineTotal.toFixed(2)}</BtnPrimary> : <div className="h-11" />}
+          <button type="button" onClick={onClose} className="inv-btn-text !h-10 !px-4">Cancel</button>
+          {selected && <BtnPrimary onClick={add}>Add · ${lineTotal.toFixed(2)}</BtnPrimary>}
         </div>
       </div>
     </>
@@ -213,10 +213,10 @@ function AddInventoryBottomSheet({ items, onClose, onAdd }) {
           ) : <EmptyPick />}
         </div>
 
-        <div className="flex items-center gap-2 px-6 py-4 border-t border-border-soft flex-shrink-0">
-          <BtnGhost onClick={onClose}>Cancel</BtnGhost>
+        <div className="flex items-center gap-2 px-6 py-3.5 border-t border-border-soft flex-shrink-0">
           <div className="flex-1" />
-          {selected ? <BtnPrimary onClick={add}>Add · ${lineTotal.toFixed(2)}</BtnPrimary> : <div className="h-11" />}
+          <button type="button" onClick={onClose} className="inv-btn-text !h-10 !px-4">Cancel</button>
+          {selected && <BtnPrimary onClick={add}>Add · ${lineTotal.toFixed(2)}</BtnPrimary>}
         </div>
       </div>
     </>

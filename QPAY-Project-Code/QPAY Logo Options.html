@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head><script src="../_runtime/open-from-disk.js" data-key="3db2ca6a-0388-4ff5-a135-49bbec009afe"></script>
+<meta charset="utf-8" />
+<title>QPAY Logo Options</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Geist+Mono:wght@400..700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --qp-black: #181812;
+    --qp-red: #B9231D;
+    --qp-yellow: #FAAE42;
+    --qp-offwhite: #F6F4F0;
+    --qp-sage: #168B6A;
+  }
+  html, body { margin: 0; padding: 0; font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.005em; }
+
+  /* Rail — exact match to current shell (72px wide, qp-black bg) */
+  .rail {
+    width: 72px;
+    background: var(--qp-black);
+    color: var(--qp-offwhite);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 0;
+    gap: 4px;
+    border-radius: 16px;
+    height: 360px;
+  }
+  .rail-icon {
+    width: 48px; height: 48px;
+    display: grid; place-items: center;
+    border-radius: 12px;
+    color: rgba(255,255,255,0.55);
+  }
+  .rail-icon.active { background: rgba(255,255,255,0.10); color: #fff; }
+  .rail-icon svg { width: 22px; height: 22px; }
+  .rail-divider { width: 32px; height: 1px; background: rgba(255,255,255,0.08); margin: 8px 0; }
+
+  /* Logo slot — sits at top of rail */
+  .logo-slot {
+    width: 44px; height: 44px;
+    margin-bottom: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  /* Big preview (zoomed-in version of same logo for clarity) */
+  .preview-stage {
+    background: var(--qp-black);
+    border-radius: 16px;
+    padding: 56px;
+    display: grid;
+    place-items: center;
+    min-height: 220px;
+  }
+  .preview-stage.light { background: var(--qp-offwhite); }
+  .preview-stage.surface { background: #FFFFFF; border: 1px solid #E8E4DC; }
+
+  /* Card layout */
+  .opt-card {
+    background: #FFFFFF;
+    border: 1px solid #E8E4DC;
+    border-radius: 18px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 96px;
+    gap: 0;
+    height: 100%;
+  }
+  .opt-card .preview-col {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .opt-card .rail-col {
+    background: var(--qp-black);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 0;
+    gap: 4px;
+    color: rgba(255,255,255,0.55);
+  }
+  .opt-card .rail-col .logo-slot { margin-bottom: 10px; }
+  .opt-card .rail-col .stub {
+    width: 44px; height: 44px;
+    border-radius: 11px;
+    background: rgba(255,255,255,0.06);
+  }
+  .opt-card .rail-col .stub.active { background: rgba(255,255,255,0.10); }
+
+  .meta {
+    border-top: 1px solid #E8E4DC;
+    padding: 18px 28px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 24px;
+    align-items: start;
+    background: #FAF8F4;
+    grid-column: 1 / -1;
+  }
+  .meta .name {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--qp-black);
+  }
+  .meta .desc {
+    font-size: 11.5px;
+    color: #5A5A55;
+    line-height: 1.5;
+    grid-column: 1 / -1;
+  }
+  .meta .tag {
+    font-family: 'Geist Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 500;
+    color: #8A8A82;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    align-self: center;
+  }
+
+  .row-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    color: #8A8A82;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 4px;
+  }
+
+  /* === LOGO IMPLEMENTATIONS === */
+
+  /* 01 — Refined single Q (current, but optical adjustments) */
+  .logo-01 {
+    font-family: 'Geist', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -0.06em;
+    color: var(--qp-yellow);
+    line-height: 1;
+    transform: translateY(-1px);
+  }
+
+  /* 02 — Q monogram in red rounded square */
+  .logo-02 {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--qp-red);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 4px 10px -2px rgba(185,35,29,0.5);
+  }
+
+  /* 03 — Stacked qp wordmark */
+  .logo-03 {
+    font-family: 'Geist', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    color: var(--qp-offwhite);
+    text-align: center;
+  }
+  .logo-03 .top { color: var(--qp-yellow); font-size: 16px; }
+  .logo-03 .bot { font-size: 9px; font-weight: 600; letter-spacing: 0.18em; color: rgba(255,255,255,0.55); margin-top: 3px; text-transform: uppercase; }
+
+  /* 04 — Geometric Q (circle + slash) */
+  .logo-04 svg { width: 32px; height: 32px; }
+
+  /* 05 — Q with caret/dot accent */
+  .logo-05 {
+    position: relative;
+    font-family: 'Geist', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -0.06em;
+    color: var(--qp-offwhite);
+    line-height: 1;
+  }
+  .logo-05::after {
+    content: '';
+    position: absolute;
+    right: -6px; bottom: 4px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--qp-yellow);
+  }
+
+  /* 06 — qp lockup (lowercase, two-tone) */
+  .logo-06 {
+    font-family: 'Geist', sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    display: inline-flex;
+    align-items: baseline;
+  }
+  .logo-06 .q { color: var(--qp-yellow); }
+  .logo-06 .p { color: var(--qp-offwhite); }
+
+  /* 07 — Outlined Q ring */
+  .logo-07 {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--qp-yellow);
+    color: var(--qp-yellow);
+    display: grid;
+    place-items: center;
+    font-family: 'Geist', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    position: relative;
+  }
+  .logo-07::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; right: 4px;
+    width: 8px; height: 2px;
+    background: var(--qp-yellow);
+    transform: rotate(-45deg);
+    transform-origin: right center;
+    border-radius: 1px;
+  }
+
+  /* 08 — Q with red dot bullet */
+  .logo-08 {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Geist', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -0.06em;
+    color: var(--qp-offwhite);
+    line-height: 1;
+  }
+  .logo-08 .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--qp-red);
+    transform: translateY(8px);
+  }
+
+  /* 09 — Pill wordmark "qp" */
+  .logo-09 {
+    background: var(--qp-yellow);
+    color: var(--qp-black);
+    font-family: 'Geist', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: -0.03em;
+    padding: 5px 9px;
+    border-radius: 999px;
+    line-height: 1;
+  }
+
+  /* 10 — Custom geometric Q-mark (SVG) */
+  .logo-10 svg { width: 34px; height: 34px; }
+
+  /* === Page chrome === */
+  .page {
+    min-height: 100vh;
+    background: #F6F4F0;
+    padding: 48px 56px 96px;
+  }
+  .page-header {
+    max-width: 1280px;
+    margin: 0 auto 36px;
+  }
+  .page-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--qp-black);
+    margin: 0 0 6px;
+  }
+  .page-header p {
+    font-size: 14px;
+    color: #5A5A55;
+    margin: 0;
+    max-width: 720px;
+    line-height: 1.55;
+  }
+  .grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+  .section-title {
+    grid-column: 1 / -1;
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: #8A8A82;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin: 16px 0 -8px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="page-header">
+    <h1>Logo treatments for the side rail</h1>
+    <p>The current single yellow “Q” reads thin against the 72&nbsp;px black rail. Below: ten directions, each shown <em>in context</em> on the actual rail (right column) and at preview scale (left). All variants use only existing brand tokens — yellow <code>#FAAE42</code>, red <code>#B9231D</code>, off-white <code>#F6F4F0</code>.</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- Section: Tightened single mark -->
+    <div class="section-title">A · Tightened single mark</div>
+
+    <!-- 01 -->
+    <div class="opt-card">
+      <div class="preview-col">
+        <div class="row-label">Preview</div>
+        <div class="preview-stage">
+          <div class="logo-01" style="font-size:96px">Q</div>
+        </div>
+      </div>
+      <div class="rail-col">
+        <div class="logo-slot"><div class="logo-01">Q</div></div>
+        <div class="stub active"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+      </div>
+      <div class="meta">
+        <div class="name">01 · Tightened Q</div>
+        <span class="tag">Geist 800 · −6% tracking</span>
+        <div class="desc">Same idea as today, but heavier weight and tighter tracking so the glyph fills the 44&nbsp;px slot. Lowest-risk fix.</div>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="opt-card">
+      <div class="preview-col">
+        <div class="row-label">Preview</div>
+        <div class="preview-stage">
+          <div class="logo-02" style="width:120px;height:120px;font-size:64px;border-radius:32px">Q</div>
+        </div>
+      </div>
+      <div class="rail-col">
+        <div class="logo-slot"><div class="logo-02">Q</div></div>
+        <div class="stub active"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+      </div>
+      <div class="meta">
+        <div class="name">02 · Red Q tile</div>
+        <span class="tag">Brand red · 10px radius</span>
+        <div class="desc">Q sits inside a red rounded tile that mirrors the Charge button. Strong brand anchor; matches the nav-button silhouette so the logo and active-tab states share a visual language.</div>
+      </div>
+    </div>
+
+    <!-- Section: Wordmark micro-lockup -->
+    <div class="section-title">B · Micro wordmark</div>
+
+    <!-- 03 -->
+    <div class="opt-card">
+      <div class="preview-col">
+        <div class="row-label">Preview</div>
+        <div class="preview-stage">
+          <div class="logo-03" style="transform:scale(3.5);transform-origin:center">
+            <div class="top">Q</div>
+            <div class="bot">PAY</div>
+          </div>
+        </div>
+      </div>
+      <div class="rail-col">
+        <div class="logo-slot">
+          <div class="logo-03">
+            <div class="top">Q</div>
+            <div class="bot">PAY</div>
+          </div>
+        </div>
+        <div class="stub active"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+      </div>
+      <div class="meta">
+        <div class="name">03 · Stacked Q / PAY</div>
+        <span class="tag">Yellow Q + caps caption</span>
+        <div class="desc">Yellow Q over a tiny tracked “PAY” caption. Reads as a full wordmark even at this size and gives the brand a little more presence than a single letter.</div>
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="opt-card">
+      <div class="preview-col">
+        <div class="row-label">Preview</div>
+        <div class="preview-stage">
+          <div class="logo-06" style="font-size:80px">
+            <span class="q">q</span><span class="p">p</span>
+          </div>
+        </div>
+      </div>
+      <div class="rail-col">
+        <div class="logo-slot">
+          <div class="logo-06">
+            <span class="q">q</span><span class="p">p</span>
+          </div>
+        </div>
+        <div class="stub active"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+      </div>
+      <div class="meta">
+        <div class="name">04 · Lowercase qp lockup</div>
+        <span class="tag">Two-tone · −5% tracking</span>
+        <div class="desc">Two letters, two colors — the ascender of the “p” gives the mark vertical balance the lone Q lacks. Friendliest of the wordmarks.</div>
+      </div>
+    </div>
+
+    <!-- 09 -->
+    <div class="opt-card">
+      <div class="preview-col">
+        <div class="row-label">Preview</div>
+        <div class="preview-stage">
+          <div class="logo-09" style="font-size:48px;padding:18px 28px;border-radius:999px">qp</div>
+        </div>
+      </div>
+      <div class="rail-col">
+        <div class="logo-slot"><div class="logo-09">qp</div></div>
+        <div class="stub active"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+      </div>
+      <div class="meta">
+        <div class="name">05 · Yellow pill</div>
+        <span class="tag">Inverted on yellow chip</span>
+        <div class="desc">Inverts the contrast — black ink on a yellow pill, sized like a chip. Punchier; reads more like a “sticker” brand stamp.</div>
+      </div>
+    </div>
+
+    <!-- Section: Glyph + accent -->
+    <div class="section-title">C · Glyph with accent</div>
+
+    <!-- 05 -->
+    <div class="opt-card">
+      <div class="preview-col">
+        <div class="row-label">Preview</div>
+        <div class="preview-stage">
+          <div class="logo-05" style="font-size:96px">Q<style>.preview-stage .logo-05::after{right:8px;bottom:18px;width:18px;height:18px}</style></div>
+        </div>
+      </div>
+      <div class="rail-col">
+        <div class="logo-slot"><div class="logo-05">Q</div></div>
+        <div class="stub active"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+      </div>
+      <div class="meta">
+        <div class="name">06 · Q with status dot</div>
+        <span class="tag">Off-white Q · yellow dot</span>
+        <div class="desc">White Q anchored by a yellow dot. Doubles as a system-status cue — color of the dot can encode online / offline / sync state.</div>
+      </div>
+    </div>
+
+    <!-- 08 -->
+    <div class="opt-card">
+      <div class="preview-col">
+        <div class="row-label">Preview</div>
+        <div class="preview-stage">
+          <div class="logo-08" style="font-size:96px;gap:14px">
+            <span>Q</span><span class="dot" style="width:18px;height:18px;transform:translateY(28px)"></span>
+          </div>
+        </div>
+      </div>
+      <div class="rail-col">
+        <div class="logo-slot"><div class="logo-08"><span>Q</span><span class="dot"></span></div></div>
+        <div class="stub active"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+      </div>
+      <div class="meta">
+        <div class="name">07 · Q · red bullet</div>
+        <span class="tag">Off-white Q · red dot baseline</span>
+        <div class="desc">Cooler, more financial-software take. The red dot ties to the primary action color (Charge) and sits on the baseline rather than the tail.</div>
+      </div>
+    </div>
+
+    <!-- Section: Custom marks -->
+    <div class="section-title">D · Custom marks</div>
+
+    <!-- 04 -->
+    <div class="opt-card">
+      <div class="preview-col">
+        <div class="row-label">Preview</div>
+        <div class="preview-stage">
+          <div class="logo-04">
+            <svg viewBox="0 0 32 32" style="width:120px;height:120px" fill="none">
+              <circle cx="16" cy="16" r="11" stroke="#FAAE42" stroke-width="3"/>
+              <rect x="20" y="20" width="9" height="3" rx="1.5" fill="#FAAE42" transform="rotate(45 20 20)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="rail-col">
+        <div class="logo-slot">
+          <div class="logo-04">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="11" stroke="#FAAE42" stroke-width="3"/>
+              <rect x="20" y="20" width="9" height="3" rx="1.5" fill="#FAAE42" transform="rotate(45 20 20)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="stub active"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+      </div>
+      <div class="meta">
+        <div class="name">08 · Geometric Q ring</div>
+        <span class="tag">Stroked circle · slash tail</span>
+        <div class="desc">Reductive, near-iconographic. Reads at any size, scales cleanly, and pairs well with the existing line-icon nav set in the rail.</div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="opt-card">
+      <div class="preview-col">
+        <div class="row-label">Preview</div>
+        <div class="preview-stage">
+          <div class="logo-10">
+            <svg viewBox="0 0 34 34" style="width:120px;height:120px" fill="none">
+              <path d="M17 4 A13 13 0 1 1 17 30" stroke="#FAAE42" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M9 22 L9 30" stroke="#FAAE42" stroke-width="3.6" stroke-linecap="round"/>
+              <circle cx="22" cy="26" r="2.4" fill="#B9231D"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="rail-col">
+        <div class="logo-slot">
+          <div class="logo-10">
+            <svg viewBox="0 0 34 34" fill="none">
+              <path d="M17 4 A13 13 0 1 1 17 30" stroke="#FAAE42" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M9 22 L9 30" stroke="#FAAE42" stroke-width="3.6" stroke-linecap="round"/>
+              <circle cx="22" cy="26" r="2.4" fill="#B9231D"/>
+            </svg>
+          </div>
+        </div>
+        <div class="stub active"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+      </div>
+      <div class="meta">
+        <div class="name">09 · Open Q with red node</div>
+        <span class="tag">Two strokes · brand-red node</span>
+        <div class="desc">An open Q drawn from two arcs with a small red “transaction node.” More distinctive than a typeset glyph; feels closer to a system mark / icon-family member.</div>
+      </div>
+    </div>
+
+    <!-- 07 -->
+    <div class="opt-card">
+      <div class="preview-col">
+        <div class="row-label">Preview</div>
+        <div class="preview-stage">
+          <div class="logo-07" style="width:120px;height:120px;font-size:60px">Q
+            <style>.preview-stage .logo-07::after{bottom:-6px;right:14px;width:28px;height:6px}</style>
+          </div>
+        </div>
+      </div>
+      <div class="rail-col">
+        <div class="logo-slot"><div class="logo-07">Q</div></div>
+        <div class="stub active"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+        <div class="stub"></div>
+      </div>
+      <div class="meta">
+        <div class="name">10 · Outlined Q ring</div>
+        <span class="tag">Hollow · 2px stroke</span>
+        <div class="desc">Same idea as today but reversed — hollow ring instead of solid letter. Lighter weight on the rail; pairs well with the line-icon nav.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

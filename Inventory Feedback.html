@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="3db2ca6a-0388-4ff5-a135-49bbec009afe" data-libraries="react react-dom babel"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventory — Design Feedback</title>
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/colors.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/typography.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/radii.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/shadows.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/tokens/base.css">
+<link rel="stylesheet" href="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="_ds/qpay-ds-final-v2-d083ea46-4844-4018-a79c-b70ecf7bd4f3/_ds_bundle.js"></script>
+<style>
+body{margin:0;background:var(--p-surface-50);color:var(--app-qp-color-black);font-family:var(--app-font-sans);-webkit-font-smoothing:antialiased}
+a{color:var(--p-primary-500)}a:hover{color:var(--p-primary-600)}
+.fb-wrap{max-width:1240px;margin:0 auto;padding:40px 24px 80px;display:flex;flex-direction:column;gap:40px}
+.fb-head h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-0.02em}
+.fb-head p{margin:6px 0 0;color:var(--p-surface-500);font-size:14px;max-width:720px;text-wrap:pretty}
+.fb-sec{display:flex;flex-direction:column;gap:14px}
+.fb-sec-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.fb-num{font-family:var(--app-font-mono);font-size:12px;font-weight:700;color:var(--p-primary-500)}
+.fb-sec h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-0.01em}
+.fb-where{font-size:13px;color:var(--p-surface-500)}
+.fb-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.fb-card{background:var(--p-surface-0);border:1px solid var(--p-surface-200);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.fb-card-h{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--p-surface-200);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.fb-card-h .dot{width:8px;height:8px;border-radius:99px}
+.fb-now .dot{background:var(--p-surface-400)}.fb-new .dot{background:var(--p-sage-500)}
+.fb-now .fb-card-h{color:var(--p-surface-500)}.fb-new .fb-card-h{color:var(--p-sage-600,var(--p-sage-500))}
+.fb-stage{padding:20px;background:var(--p-surface-50);flex:1;min-width:0;overflow:visible}
+.fb-notes{margin:0;padding:12px 16px 14px 32px;font-size:13px;line-height:1.5;color:var(--p-surface-600,#5A5A55);border-top:1px solid var(--p-surface-200)}
+.fb-notes li+li{margin-top:4px}
+.fb-notes b{color:var(--app-qp-color-black)}
+.ic{width:16px;height:16px;display:inline-flex;flex-shrink:0}.ic svg{width:100%;height:100%}
+/* current-state recreation */
+.old-tabs{display:flex;gap:4px;padding:4px;background:var(--p-surface-50);border:1px solid var(--p-surface-200);border-radius:12px;width:260px;overflow-x:scroll}
+.old-tab{height:44px;padding:0 16px;border-radius:8px;border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--p-surface-500);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.old-tab.on{background:var(--p-surface-0);color:var(--app-qp-color-black);box-shadow:var(--app-shadow-qp-sm)}
+.old-red{height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--p-primary-500);color:#fff;font:inherit;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.old-input{height:44px;flex:1;min-width:160px;padding:0 12px 0 34px;border:1px solid var(--p-surface-200);border-radius:8px;background:var(--p-surface-50);font:inherit;font-size:12.5px;color:var(--p-surface-500);display:flex;align-items:center;position:relative}
+.old-input .ic{position:absolute;left:11px;color:var(--p-surface-400)}
+.old-select{height:44px;padding:0 30px 0 12px;border:1px solid var(--p-surface-200);border-radius:8px;background:var(--p-surface-50);font-size:12.5px;display:flex;align-items:center;position:relative}
+.old-select:after{content:"";position:absolute;right:12px;top:18px;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.tbl{width:100%;border-collapse:collapse;background:var(--p-surface-0);border:1px solid var(--p-surface-200);border-radius:10px;overflow:hidden;font-size:13px}
+.tbl th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--p-surface-500);text-align:left;padding:10px 12px;border-bottom:1px solid var(--p-surface-200);white-space:nowrap}
+.tbl td{padding:12px;border-bottom:1px solid var(--p-surface-200);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .r{text-align:right}
+.mono{font-family:var(--app-font-mono);font-size:12px;color:var(--p-surface-500)}
+.num{font-variant-numeric:tabular-nums;font-weight:600}
+.old-qty{display:inline-flex;min-width:24px;height:20px;padding:0 6px;border-radius:99px;background:var(--p-surface-50);border:1px solid var(--p-surface-200);font-family:var(--app-font-mono);font-size:11px;font-weight:700;color:var(--p-surface-500);align-items:center;justify-content:center}
+.old-acts{display:inline-flex;gap:6px}
+.old-act{width:44px;height:44px;border-radius:8px;border:1px solid var(--p-surface-200);background:var(--p-surface-0);display:grid;place-items:center}
+.old-act.y{color:#8A6A00}.old-act.g{color:var(--p-sage-500)}.old-act.rd{color:var(--p-primary-500)}
+.callout{outline:2px dashed var(--p-primary-500);outline-offset:3px;border-radius:10px}
+.tag{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;color:var(--p-primary-500)}
+/* proposed helpers */
+.new-acts{display:inline-flex;gap:6px;align-items:center;justify-content:flex-end}
+.stepper{display:inline-flex;align-items:center;height:36px;border:1px solid var(--p-surface-200);border-radius:8px;background:var(--p-surface-0);overflow:hidden}
+.stepper button{width:34px;height:34px;border:0;background:transparent;font:inherit;font-size:16px;font-weight:600;color:var(--app-qp-color-black);cursor:pointer}
+.stepper button:hover{background:var(--p-surface-100)}
+.stepper span{min-width:26px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;font-size:13px}
+.more{width:36px;height:36px;border-radius:8px;border:1px solid var(--p-surface-200);background:var(--p-surface-0);display:grid;place-items:center;color:var(--p-surface-500);cursor:pointer}
+.more:hover{color:var(--app-qp-color-black);border-color:var(--p-surface-300)}
+.qp-menu--popup{left:auto!important;right:0;text-align:left}
+.icon-act{width:36px!important;height:36px!important;min-width:36px;padding:0!important;display:inline-grid!important;place-items:center}
+.icon-act .ic{width:18px;height:18px}
+.sku-name{font-weight:600}.sku-sub{font-family:var(--app-font-mono);font-size:11.5px;color:var(--p-surface-500);margin-top:2px}
+.in-row td{background:color-mix(in srgb,var(--p-sage-500) 6%,transparent)}
+.bulk{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px 10px 16px;border-radius:12px;background:var(--app-qp-color-black);color:var(--p-surface-0);box-shadow:var(--app-shadow-qp-lg);margin-top:14px}
+.bulk .sp{flex:1}
+.bulk b{font-variant-numeric:tabular-nums}
+.cart-btn{position:relative;display:inline-flex}
+.cart-btn .qp-badge{position:absolute;top:-6px;right:-6px}
+.chk{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--p-surface-300);display:inline-grid;place-items:center;background:var(--p-surface-0)}
+.chk.on{background:var(--app-qp-color-black);border-color:var(--app-qp-color-black);color:#fff}
+.chk.on svg{width:11px;height:11px}
+.mini-cart{width:100%;max-width:300px;margin-left:auto;background:var(--p-surface-0);border:1px solid var(--p-surface-200);border-radius:12px;box-shadow:var(--app-shadow-qp-md);overflow:hidden}
+.mini-cart-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--p-surface-200);font-weight:700;font-size:14px}
+.mini-item{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--p-surface-200);font-size:13px}
+.mini-foot{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.mini-tot{display:flex;justify-content:space-between;font-weight:700;font-variant-numeric:tabular-nums}
+.intake{background:var(--p-surface-0);border:1px solid var(--p-surface-200);border-radius:12px;overflow:hidden}
+.intake-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--p-surface-200)}
+.intake-h h4{margin:0;font-size:14px;font-weight:700}
+.intake-h .sub{font-size:12px;color:var(--p-surface-500)}
+.intake-h .sp{flex:1}
+.drop button,.intake-h button,.scan-in button{white-space:nowrap;flex-shrink:0}
+.empty-old{padding:34px 16px;text-align:center;color:var(--p-surface-500);font-size:13px}
+.empty-old .ic{width:36px;height:36px;color:var(--p-surface-300);margin-bottom:8px}
+.empty-old b{display:block;color:var(--app-qp-color-black);font-weight:600;margin-bottom:4px}
+.blk{width:22px;height:22px;border-radius:99px;background:var(--app-qp-color-black);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.drop{margin:16px;padding:22px 16px;border:1.5px dashed var(--p-surface-300);border-radius:12px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--p-surface-50)}
+.drop .disc{width:44px;height:44px;border-radius:99px;background:var(--p-surface-0);border:1px solid var(--p-surface-200);display:grid;place-items:center;color:var(--app-qp-color-black)}
+.drop .disc .ic{width:20px;height:20px}
+.drop .tx{flex:1;min-width:180px}
+.drop .tx b{display:block;font-size:14px}
+.drop .tx span{font-size:12.5px;color:var(--p-surface-500)}
+.kbd{font-family:var(--app-font-mono);font-size:11px;padding:1px 6px;border:1px solid var(--p-surface-300);border-bottom-width:2px;border-radius:4px;background:var(--p-surface-0);color:var(--app-qp-color-black)}
+.scan-in{display:flex;gap:8px;padding:14px 16px 10px}
+.scan-in .old-input{background:var(--p-surface-0)}
+.prog{height:6px;border-radius:99px;background:var(--p-surface-100);overflow:hidden;flex:1;min-width:80px}
+.prog i{display:block;height:100%;background:var(--p-sage-500);border-radius:99px;transition:width .3s}
+.unit-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--p-surface-200)}
+.unit-list li{display:grid;grid-template-columns:28px minmax(0,1fr) auto 36px;gap:10px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--p-surface-200);font-size:13px;min-height:36px}
+.unit-list li:last-child{border-bottom:0}
+.unit-list li .n{font-family:var(--app-font-mono);font-size:11px;color:var(--p-surface-400)}
+.unit-list li.slot .ln{height:10px;border-radius:4px;background:var(--p-surface-100);width:60%}
+.unit-list li.new{background:color-mix(in srgb,var(--p-sage-500) 7%,transparent)}
+.intake-f{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-size:13px;background:var(--p-surface-50);border-top:1px solid var(--p-surface-200)}
+.idea-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.idea{display:flex;flex-direction:column;gap:10px}
+.idea p{margin:0;font-size:13px;line-height:1.5;color:var(--p-surface-600,#5A5A55)}
+.idea p b{color:var(--app-qp-color-black)}
+.lay{background:var(--p-surface-0);border:1px solid var(--p-surface-200);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.lay-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--p-surface-200);flex-wrap:wrap}
+.lay-h h4{margin:0;font-size:14px;font-weight:700}
+.lay-h .sp{flex:1}
+.lay-h button{white-space:nowrap}
+.grp{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--p-surface-50);border-bottom:1px solid var(--p-surface-200);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--p-surface-500)}
+.grp .ct{font-family:var(--app-font-mono);font-weight:600;letter-spacing:0}
+.grp-empty{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--p-surface-200);font-size:13px;color:var(--p-surface-500)}
+.grp-empty .ic{color:var(--p-surface-400)}
+.grp-empty .sp{flex:1}
+.lay-foot{display:flex;align-items:center;gap:16px;padding:12px 16px;border-top:1px solid var(--p-surface-200);background:var(--p-surface-50);flex-wrap:wrap}
+.lay-foot .sum{display:flex;gap:18px;font-size:13px;color:var(--p-surface-500);flex:1;min-width:180px;flex-wrap:wrap}
+.lay-foot .sum b{color:var(--app-qp-color-black);font-variant-numeric:tabular-nums}
+.lay-foot button{white-space:nowrap}
+.tabbar{padding:10px 16px;border-bottom:1px solid var(--p-surface-200)}
+.fb-stage.idea{container-type:inline-size}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px;align-items:start}
+@container (max-width:560px){.split{grid-template-columns:1fr}}
+.side{background:var(--p-surface-0);border:1px solid var(--p-surface-200);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.side h5{margin:0;font-size:13px;font-weight:700}
+.side .ln{display:flex;justify-content:space-between;font-size:13px;color:var(--p-surface-500)}
+.side .ln b{color:var(--app-qp-color-black);font-variant-numeric:tabular-nums}
+.side .tot{border-top:1px solid var(--p-surface-200);padding-top:10px;font-weight:700;color:var(--app-qp-color-black)}
+.sec-card{background:var(--p-surface-0);border:1px solid var(--p-surface-200);border-radius:12px;overflow:hidden}
+.sec-card+.sec-card{margin-top:10px}
+.bt-flash td{background:color-mix(in srgb,var(--p-sage-500) 10%,var(--p-surface-0))!important}
+.bt-tbl td{transition:background .7s}
+.bt-sub td{background:var(--p-surface-50);padding-top:6px;padding-bottom:6px}
+.bt-exp{width:28px;height:28px;border-radius:99px;border:0;background:transparent;display:grid;place-items:center;color:var(--p-surface-400);cursor:pointer}
+.bt-exp:hover{background:var(--p-surface-100);color:var(--app-qp-color-black)}
+.bt-x{width:30px;height:30px;border-radius:8px;border:0;background:transparent;display:grid;place-items:center;color:var(--p-surface-400);cursor:pointer}
+.bt-x:hover{color:var(--p-primary-500);background:var(--p-surface-0)}
+.vb-click{display:inline-flex}
+.fb-stage .qp-btn,.fb-stage button{white-space:nowrap}
+.label-s{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--p-surface-500);margin-bottom:8px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const DS = window.QpayDesignSystem_d083ea || {};
+const { VTabs, VTabList, VTab, VButton, VSelectButton, VBadge, VMenu } = DS;
+const p = (d) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{d}</svg>;
+const I = {
+  box: p(<><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></>),
+  barcode: p(<path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M20 6v12"/>),
+  truck: p(<><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></>),
+  search: p(<><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></>),
+  scan: p(<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/>),
+  bolt: p(<path d="M13 3 5 13h6l-1 8 8-10h-6l1-8Z"/>),
+  cart: p(<><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></>),
+  trash: p(<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>),
+  more: p(<><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></>),
+  check: p(<path d="m5 12 4.5 4.5L19 7"/>),
+  plus: p(<path d="M12 5v14M5 12h14"/>),
+};
+const Ic = ({ i }) => <span className="ic">{i}</span>;
+
+function Pair({ now, next, nowNotes, newNotes }) {
+  return (
+    <div className="fb-pair">
+      <div className="fb-card fb-now"><div className="fb-card-h"><span className="dot"></span>Now</div><div className="fb-stage">{now}</div><ul className="fb-notes">{nowNotes.map((n, i) => <li key={i}>{n}</li>)}</ul></div>
+      <div className="fb-card fb-new"><div className="fb-card-h"><span className="dot"></span>Proposed · design system</div><div className="fb-stage">{next}</div><ul className="fb-notes">{newNotes.map((n, i) => <li key={i}>{n}</li>)}</ul></div>
+    </div>
+  );
+}
+function Sec({ n, title, where, children }) {
+  return (
+    <section className="fb-sec" data-screen-label={n + ' ' + title}>
+      <div className="fb-sec-top"><span className="fb-num">{n}</span><h2>{title}</h2><span className="fb-where">{where}</span></div>
+      {children}
+    </section>
+  );
+}
+
+function ProposedTabs() {
+  const [v, setV] = React.useState('list');
+  return (
+    <div className="row" style={{ justifyContent: 'space-between' }}>
+      <VTabs value={v} onUpdateValue={setV}>
+        <VTabList>
+          <VTab value="list"><span className="row" style={{ gap: 8 }}><Ic i={I.box} />My inventory</span></VTab>
+          <VTab value="skus"><span className="row" style={{ gap: 8 }}><Ic i={I.barcode} />SKUs</span></VTab>
+        </VTabList>
+      </VTabs>
+      <VButton severity="primary" icon={<Ic i={I.truck} />} label="Add inventory" />
+    </div>
+  );
+}
+
+function ProposedToolbar() {
+  const [view, setView] = React.useState('serial');
+  return (
+    <div className="row">
+      <div className="old-input" style={{ background: 'var(--p-surface-0)', paddingRight: 44 }}>
+        <Ic i={I.search} />Search SKU or serial — or just scan
+        <span style={{ position: 'absolute', right: 6, top: 6 }}><VButton severity="secondary" text icon={<Ic i={I.scan} />} aria-label="Scan" /></span>
+      </div>
+      <VSelectButton variant="segmented" options={[{ label: 'By serial', value: 'serial' }, { label: 'By SKU', value: 'sku' }]} modelValue={view} onChange={setView} />
+    </div>
+  );
+}
+
+function MoreMenu({ cart }) {
+  const items = [...(cart ? [{ label: 'Add to cart', ic: I.cart }] : []), { label: 'Retire', ic: I.trash, danger: true }];
+  return (
+    <VMenu popup trigger={<button className="more" aria-label="More actions"><Ic i={I.more} /></button>}
+      model={items} renderItem={(it, lbl) => <span className="row" style={{ gap: 8, color: it.danger ? 'var(--p-primary-500)' : undefined }}><Ic i={it.ic} />{lbl}</span>} />
+  );
+}
+const IconAct = ({ severity = 'secondary', icon, label, soft, outlined = true }) => <VButton severity={severity} soft={soft} outlined={!soft && outlined} customClass="icon-act" icon={<Ic i={icon} />} aria-label={label} title={label} />;
+
+function ProposedRows() {
+  const [qty, setQty] = React.useState(1);
+  return (
+    <table className="tbl">
+      <thead><tr><th>Product</th><th className="r">Qty</th><th className="r">Cost</th><th className="r">Actions</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><div className="sku-name">Cricket Moto G 5G</div><div className="sku-sub">CRK-MOTOG5G · S/N 3521…8840</div></td>
+          <td className="r num">1</td><td className="r num">$129.00</td>
+          <td className="r"><div className="new-acts"><IconAct severity="warning" soft icon={I.bolt} label="Activate" /><MoreMenu cart /></div></td>
+        </tr>
+        <tr>
+          <td><div className="sku-name">USB-C fast charger 25W</div><div className="sku-sub">ACC-CHG25W</div></td>
+          <td className="r num">14</td><td className="r num">$8.50</td>
+          <td className="r"><div className="new-acts"><IconAct icon={I.cart} label="Add to cart" /><MoreMenu /></div></td>
+        </tr>
+        <tr>
+          <td><div className="sku-name">Tempered glass — iPhone 15</div><div className="sku-sub">ACC-TG-IP15</div></td>
+          <td className="r"><VBadge variant="pill" severity="warn" dot value="3 left" /></td><td className="r num">$2.10</td>
+          <td className="r"><div className="new-acts"><IconAct icon={I.cart} label="Add to cart" /><MoreMenu /></div></td>
+        </tr>
+      </tbody>
+    </table>
+  );
+}
+
+function ProposedCart() {
+  const [qty, setQty] = React.useState(2);
+  const [sel, setSel] = React.useState({ a: true, b: true, c: false });
+  const n = Object.values(sel).filter(Boolean).length;
+  const Chk = ({ k }) => <span className={'chk' + (sel[k] ? ' on' : '')} onClick={() => setSel(s => ({ ...s, [k]: !s[k] }))} style={{ cursor: 'pointer' }}>{sel[k] && I.check}</span>;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <div>
+        <div className="label-s">A · Page header cart button</div>
+        <div className="row" style={{ justifyContent: 'flex-end' }}>
+          <span className="cart-btn"><VButton severity="secondary" outlined icon={<Ic i={I.cart} />} label="Cart" /><VBadge variant="counter" severity="danger" value={qty + 1} /></span>
+          <VButton severity="primary" icon={<Ic i={I.truck} />} label="Add inventory" />
+        </div>
+      </div>
+      <div>
+        <div className="label-s">B · Row once item is in cart</div>
+        <table className="tbl">
+          <thead><tr><th style={{ width: 28 }}></th><th>Product</th><th className="r">Qty</th><th className="r">Actions</th></tr></thead>
+          <tbody>
+            <tr className={sel.a ? 'in-row' : ''}>
+              <td><Chk k="a" /></td>
+              <td><div className="sku-name">USB-C fast charger 25W</div><div className="sku-sub">ACC-CHG25W</div></td>
+              <td className="r"><div className="num">{14 - qty}</div><div style={{ marginTop: 4 }}><VBadge variant="pill" severity="success" value={qty + ' in cart'} /></div></td>
+              <td className="r"><div className="new-acts"><div className="stepper"><button onClick={() => setQty(q => Math.max(0, q - 1))}>−</button><span>{qty}</span><button onClick={() => setQty(q => Math.min(14, q + 1))}>+</button></div><MoreMenu /></div></td>
+            </tr>
+            <tr className={sel.b ? 'in-row' : ''}>
+              <td><Chk k="b" /></td>
+              <td><div className="sku-name">Samsung A15 — Black</div><div className="sku-sub">SAM-A15-BLK · S/N R58W…21K</div></td>
+              <td className="r"><div className="num">0</div><div style={{ marginTop: 4 }}><VBadge variant="pill" severity="success" value="In cart" /></div></td>
+              <td className="r"><div className="new-acts"><IconAct severity="success" soft icon={I.check} label="In cart — tap to remove" /><MoreMenu /></div></td>
+            </tr>
+            <tr className={sel.c ? 'in-row' : ''}>
+              <td><Chk k="c" /></td>
+              <td><div className="sku-name">Tempered glass — iPhone 15</div><div className="sku-sub">ACC-TG-IP15</div></td>
+              <td className="r"><VBadge variant="pill" severity="warn" dot value="3 left" /></td>
+              <td className="r"><div className="new-acts"><IconAct icon={I.cart} label="Add to cart" /><MoreMenu /></div></td>
+            </tr>
+          </tbody>
+        </table>
+        {n > 0 && (
+          <div className="bulk">
+            <span><b>{n}</b> selected</span><span className="sp"></span>
+            <span className="vb-click" onClick={() => setSel({ a: false, b: false, c: false })}><VButton severity="ghost-inverse" size="small" label="Clear" /></span>
+            <VButton severity="ghost-inverse" size="small" outlined label="Retire" />
+            <VButton severity="primary" size="small" icon={<Ic i={I.cart} />} label="Add to cart" />
+          </div>
+        )}
+      </div>
+      <div>
+        <div className="label-s">C · Cart drawer (opens from header button — reuses POS cart)</div>
+        <div className="mini-cart">
+          <div className="mini-cart-h">Cart <VBadge variant="counter" severity="secondary" value={qty + 1} /></div>
+          <div className="mini-item"><span>USB-C charger × {qty}</span><span className="num">${(qty * 19.99).toFixed(2)}</span></div>
+          <div className="mini-item"><span>Samsung A15 — Black</span><span className="num">$149.00</span></div>
+          <div className="mini-foot">
+            <div className="mini-tot"><span>Subtotal</span><span>${(qty * 19.99 + 149).toFixed(2)}</span></div>
+            <VButton severity="primary" fluid label="Go to checkout" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function IntakeIdeas() {
+  const [units, setUnits] = React.useState(['R58W81Q21KX', '352144088840112']);
+  const add = () => setUnits(u => u.length >= 5 ? u : [...u, 'SN' + Math.floor(100000000 + Math.random() * 899999999)]);
+  const rm = (i) => setUnits(u => u.filter((_, j) => j !== i));
+  const pad = (i) => String(i + 1).padStart(2, '0');
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div className="fb-card fb-now">
+        <div className="fb-card-h"><span className="dot"></span>Now</div>
+        <div className="fb-stage">
+          <div className="intake">
+            <div className="intake-h"><h4>Serialized Intake</h4><span className="sp"></span><span className="blk callout">0</span></div>
+            <table className="tbl callout" style={{ border: 0, borderRadius: 0 }}><thead><tr><th>SKU</th><th>Serial number</th><th>Description</th><th>Cost</th><th>Action</th></tr></thead></table>
+            <div className="empty-old"><Ic i={I.box} /><b>No serialized units in this batch</b>Scan a serial above to add units to this batch.</div>
+          </div>
+        </div>
+        <ul className="fb-notes">
+          <li><b>Empty table header</b> with 5 columns over nothing reads as broken.</li>
+          <li>Black <b>“0” counter</b> draws the eye to a zero; the empty state points “above” to a field that is far away.</li>
+          <li>Big blank area, no sense of how many units are expected.</li>
+        </ul>
+      </div>
+      <div className="idea-grid">
+        <div className="fb-card fb-new"><div className="fb-card-h"><span className="dot"></span>Idea A · Scan-first empty state</div>
+          <div className="fb-stage idea">
+            <div className="intake">
+              <div className="intake-h"><h4>Serialized intake</h4><span className="sub">· no units yet</span></div>
+              <div className="drop">
+                <span className="disc"><Ic i={I.scan} /></span>
+                <div className="tx"><b>Scan a serial or IMEI to start</b><span>Each scan adds a unit. Press <span className="kbd">Enter</span> after typing manually.</span></div>
+                <VButton severity="secondary" outlined size="small" label="Upload CSV" />
+              </div>
+            </div>
+            <p>No table header until there is data. The empty state <b>is</b> the action: compact, one line, CSV as fallback. Counter hidden at 0.</p>
+          </div>
+        </div>
+        <div className="fb-card fb-new"><div className="fb-card-h"><span className="dot"></span>Idea B · Expected vs scanned</div>
+          <div className="fb-stage idea">
+            <div className="intake">
+              <div className="intake-h"><h4>Serialized intake</h4><span className="sp"></span><span className="sub num">{units.length} of 5 scanned</span></div>
+              <div className="scan-in"><div className="old-input"><Ic i={I.scan} />Scan serial…</div><span className="vb-click" onClick={add}><VButton severity="secondary" outlined size="small" label="Add" /></span></div>
+              <div style={{ padding: '0 16px 12px', display: 'flex' }}><div className="prog"><i style={{ width: (units.length / 5 * 100) + '%' }}></i></div></div>
+              <ul className="unit-list">
+                {[0, 1, 2, 3, 4].map(i => units[i]
+                  ? <li key={i} className={i === units.length - 1 ? 'new' : ''}><span className="n">{pad(i)}</span><span className="mono" style={{ color: 'var(--app-qp-color-black)' }}>{units[i]}</span><VBadge variant="pill" severity="success" value="Valid" /><button className="more" aria-label="Remove" onClick={() => rm(i)}><Ic i={I.trash} /></button></li>
+                  : <li key={i} className="slot"><span className="n">{pad(i)}</span><span className="ln"></span><span></span><span></span></li>)}
+              </ul>
+            </div>
+            <p>Uses the quantity from the SKU step: shows <b>empty slots</b> to fill plus a progress bar. Best when the PO quantity is known. Click Add to try.</p>
+          </div>
+        </div>
+        <div className="fb-card fb-new"><div className="fb-card-h"><span className="dot"></span>Idea C · Filled state (table)</div>
+          <div className="fb-stage idea">
+            <div className="intake">
+              <div className="intake-h"><h4>Serialized intake</h4><span className="sub num">· {units.length} {units.length === 1 ? 'unit' : 'units'}</span><span className="sp"></span><span className="vb-click" onClick={() => setUnits([])}><VButton severity="secondary" text size="small" label="Clear all" /></span></div>
+              {units.length === 0 ? <div className="empty-old" style={{ padding: 20 }}>Back to Idea A empty state</div> : <>
+              <table className="tbl" style={{ border: 0, borderRadius: 0 }}>
+                <thead><tr><th>Serial</th><th>SKU</th><th className="r">Cost</th><th></th></tr></thead>
+                <tbody>{units.map((u, i) => <tr key={i}><td className="mono" style={{ color: 'var(--app-qp-color-black)' }}>{u}</td><td className="mono">SAM-A15-BLK</td><td className="r num">$149.00</td><td className="r" style={{ width: 44 }}><button className="more" aria-label="Remove" onClick={() => rm(i)}><Ic i={I.trash} /></button></td></tr>)}</tbody>
+              </table>
+              <div className="intake-f"><span>{units.length} units</span><b className="num">${(units.length * 149).toFixed(2)}</b></div></>}
+            </div>
+            <p>Table appears <b>only once a unit exists</b>. 4 columns: serial first, description folded into SKU, total in footer. Muted “2 units” text instead of a black counter.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LayoutIdeas() {
+  const [tab, setTab] = React.useState('non');
+  const Row = () => <tr><td><div className="sku-name">Universal Screen Protector</div><div className="sku-sub">ACC-SCRN-UNI</div></td><td className="r num">×1</td><td className="r num">$2.10</td><td className="r" style={{ width: 52 }}><button className="more" aria-label="Remove"><Ic i={I.trash} /></button></td></tr>;
+  const Head = () => <thead><tr><th>Product</th><th className="r">Qty</th><th className="r">Cost</th><th></th></tr></thead>;
+  const T = ({ children }) => <table className="tbl" style={{ border: 0, borderRadius: 0 }}>{children}</table>;
+  const Foot = () => <div className="lay-foot"><div className="sum"><span>Serialized <b>0</b></span><span>Non-serialized <b>1</b></span><span>Cost <b>$2.10</b></span></div><VButton severity="primary" label="Intake 1 item" /></div>;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div className="fb-card fb-now">
+        <div className="fb-card-h"><span className="dot"></span>Now</div>
+        <div className="fb-stage" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div className="intake"><div className="intake-h"><h4>Serialized Intake</h4><span className="sp"></span><span className="blk" style={{ background: 'var(--p-surface-100)', color: 'var(--p-surface-500)' }}>0</span></div><div className="empty-old callout" style={{ padding: 28 }}><Ic i={I.box} /><b>No serialized units in this batch</b>Add manually or batch import to add units.</div></div>
+          <div className="intake"><div className="intake-h"><h4>Non-Serialized Intake</h4><span className="sp"></span><span className="blk">1</span></div><T><thead><tr><th>SKU</th><th>Description</th><th className="r">Qty</th><th className="r">Action</th></tr></thead><tbody><tr><td className="mono">ACC-SCRN-UNI</td><td>Universal Screen Protector</td><td className="r">×1</td><td className="r"><span className="old-act rd" style={{ display: 'inline-grid' }}><Ic i={I.trash} /></span></td></tr></tbody></T><div className="intake-f callout" style={{ margin: 4 }}><span className="mono">1-1 of 1 rows</span><span className="mono">Per page 10 · ‹ 1 / 1 ›</span></div></div>
+          <div className="intake"><div className="intake-h"><h4>Ready to intake</h4><span className="sp"></span><span className="blk">1</span></div><div style={{ padding: 14 }}><button className="old-red callout" style={{ width: '100%', justifyContent: 'center' }}>Intake devices (1)</button></div></div>
+        </div>
+        <ul className="fb-notes">
+          <li><b>3 stacked cards</b> for one batch — a large empty card takes the most space while holding nothing.</li>
+          <li><b>Pagination</b> for 1 row; 3 different counters (grey, black, black) repeat the same number.</li>
+          <li>“Ready to intake” is a whole card just for one full-width red button; no cost or summary.</li>
+        </ul>
+      </div>
+      <div className="idea-grid">
+        <div className="fb-card fb-new"><div className="fb-card-h"><span className="dot"></span>Option 1 · One batch card, grouped</div>
+          <div className="fb-stage idea">
+            <div className="lay">
+              <div className="lay-h"><h4>Intake batch</h4><span className="sp"></span><VButton severity="secondary" text size="small" label="Batch import" /></div>
+              <div className="grp">Serialized <span className="ct">0</span></div>
+              <div className="grp-empty"><Ic i={I.scan} />Scan a serial or IMEI to add units<span className="sp"></span></div>
+              <div className="grp">Non-serialized <span className="ct">1</span></div>
+              <T><tbody><Row /></tbody></T>
+              <Foot />
+            </div>
+            <p><b>One card</b> for the whole batch. Empty groups shrink to a single line. Intake button + totals live in the card footer. Pagination only appears after 10 rows.</p>
+          </div>
+        </div>
+        <div className="fb-card fb-new"><div className="fb-card-h"><span className="dot"></span>Option 2 · Tabs + footer action</div>
+          <div className="fb-stage idea">
+            <div className="lay">
+              <div className="tabbar">
+                <VTabs value={tab} onUpdateValue={setTab}><VTabList>
+                  <VTab value="ser"><span className="row" style={{ gap: 6 }}>Serialized <span className="mono">0</span></span></VTab>
+                  <VTab value="non"><span className="row" style={{ gap: 6 }}>Non-serialized <span className="mono">1</span></span></VTab>
+                </VTabList></VTabs>
+              </div>
+              {tab === 'ser'
+                ? <div className="drop"><span className="disc"><Ic i={I.scan} /></span><div className="tx"><b>No serialized units yet</b><span>Scan a serial or use batch import.</span></div><VButton severity="secondary" outlined size="small" label="Batch import" /></div>
+                : <T><Head /><tbody><Row /></tbody></T>}
+              <Foot />
+            </div>
+            <p><b>VTabs</b> switch between the two lists — only one table on screen at a time, so it stays short. Counts in the tabs replace the separate counters. Click the tabs.</p>
+          </div>
+        </div>
+        <div className="fb-card fb-new"><div className="fb-card-h"><span className="dot"></span>Option 3 · Lists + summary panel</div>
+          <div className="fb-stage idea">
+            <div className="split">
+              <div>
+                <div className="sec-card"><div className="lay-h"><h4>Serialized</h4><span className="mono" style={{ color: 'var(--p-surface-400)' }}>0</span></div><div className="grp-empty" style={{ borderBottom: 0 }}><Ic i={I.scan} />Scan to add units</div></div>
+                <div className="sec-card"><div className="lay-h"><h4>Non-serialized</h4><span className="mono" style={{ color: 'var(--p-surface-400)' }}>1</span></div><T><tbody><Row /></tbody></T></div>
+              </div>
+              <div className="side">
+                <h5>Batch summary</h5>
+                <div className="ln"><span>Serialized</span><b>0</b></div>
+                <div className="ln"><span>Non-serialized</span><b>1</b></div>
+                <div className="ln tot"><span>Total cost</span><b>$2.10</b></div>
+                <VButton severity="primary" fluid label="Intake 1 item" />
+              </div>
+            </div>
+            <p>Lists stay separate but compact; a sticky <b>summary panel</b> (like checkout) holds totals and the action. Best on wide screens — stacks on narrow ones.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const money = (n) => '$' + n.toFixed(2);
+function BatchTableIdea() {
+  const chev = (open) => <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d={open ? 'M4 6l4 4 4-4' : 'M6 4l4 4-4 4'} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+  const seed = [
+    { k: 'n:chg', type: 'non', name: 'USB-C fast charger 25W', sku: 'ACC-CHG25W', cost: 8.5, qty: 6 },
+    { k: 's:a15', type: 'ser', name: 'Samsung A15 — Black', sku: 'SAM-A15-BLK', cost: 149, serials: ['R58W81Q21KX', 'R58W81Q22MP'] },
+    { k: 'n:scr', type: 'non', name: 'Universal Screen Protector', sku: 'ACC-SCRN-UNI', cost: 2.1, qty: 1 },
+    { k: 's:moto', type: 'ser', name: 'Cricket Moto G 5G', sku: 'CRK-MOTOG5G', cost: 129, serials: ['352144088840112'] },
+  ];
+  const [rows, setRows] = React.useState(seed);
+  const [open, setOpen] = React.useState({ 's:a15': true });
+  const [flash, setFlash] = React.useState(null);
+  const qty = (r) => r.type === 'ser' ? r.serials.length : r.qty;
+  const bump = (k) => { setFlash(k); setTimeout(() => setFlash(f => f === k ? null : f), 1500); };
+  const scan = () => {
+    const sn = 'R58W81Q' + Math.floor(10 + Math.random() * 89) + 'ZT';
+    setRows(rs => { const r = rs.find(x => x.k === 's:a15'); const base = r ? { ...r, serials: [...r.serials, sn] } : { ...seed[1], serials: [sn] }; return [base, ...rs.filter(x => x.k !== 's:a15')]; });
+    bump('s:a15');
+  };
+  const addAcc = () => { setRows(rs => { const r = rs.find(x => x.k === 'n:chg'); const base = r ? { ...r, qty: r.qty + 1 } : { ...seed[0], qty: 1 }; return [base, ...rs.filter(x => x.k !== 'n:chg')]; }); bump('n:chg'); };
+  const rmRow = (k) => setRows(rs => rs.filter(x => x.k !== k));
+  const rmSn = (k, sn) => setRows(rs => rs.map(x => x.k === k ? { ...x, serials: x.serials.filter(s => s !== sn) } : x).filter(x => x.type !== 'ser' || x.serials.length));
+  const ser = rows.filter(r => r.type === 'ser').reduce((a, r) => a + qty(r), 0);
+  const non = rows.filter(r => r.type === 'non').reduce((a, r) => a + qty(r), 0);
+  const cost = rows.reduce((a, r) => a + r.cost * qty(r), 0);
+  return (
+    <div className="fb-card fb-new">
+      <div className="fb-card-h"><span className="dot"></span>Idea · Single batch table, grouped by SKU</div>
+      <div className="fb-stage" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div className="row"><span className="vb-click" onClick={scan}><VButton severity="secondary" outlined size="small" icon={<Ic i={I.scan} />} label="Simulate serial scan" /></span><span className="vb-click" onClick={addAcc}><VButton severity="secondary" outlined size="small" icon={<Ic i={I.plus} />} label="Add 1 charger" /></span><span className="vb-click" onClick={() => { setRows(seed); setOpen({ 's:a15': true }); }}><VButton severity="secondary" text size="small" label="Reset" /></span></div>
+        <div className="lay">
+          <div className="lay-h"><div><h4>Intake batch</h4><div style={{ fontSize: 12, color: 'var(--p-surface-500)', marginTop: 2 }}>Review items before they’re written to branch stock.</div></div></div>
+          {rows.length === 0 ? <div className="grp-empty" style={{ justifyContent: 'center', padding: 24 }}><Ic i={I.scan} />Scan or add items to start</div> :
+          <div style={{ overflowX: 'auto' }}><table className="tbl bt-tbl" style={{ border: 0, borderRadius: 0 }}>
+            <thead><tr><th style={{ width: 36 }}></th><th style={{ paddingLeft: 4 }}>Product</th><th>Type</th><th className="r">Qty</th><th className="r">Unit cost</th><th className="r">Line total</th><th className="r">Action</th></tr></thead>
+            <tbody>{rows.map(r => { const o = r.type === 'ser' && open[r.k]; return (
+              <React.Fragment key={r.k}>
+                <tr className={flash === r.k ? 'bt-flash' : ''}>
+                  <td style={{ paddingRight: 0 }}>{r.type === 'ser' && <button className="bt-exp" aria-expanded={!!o} aria-label="Toggle serials" onClick={() => setOpen(s => ({ ...s, [r.k]: !s[r.k] }))}>{chev(o)}</button>}</td>
+                  <td style={{ paddingLeft: 4 }}><div className="sku-name">{r.name}</div><div className="sku-sub">{r.sku}</div></td>
+                  <td>{r.type === 'ser' ? <VBadge variant="pill" severity="info" value="Serial" /> : <VBadge variant="pill" severity="secondary" value="Qty" />}</td>
+                  <td className="r num">{qty(r)}</td><td className="r num" style={{ fontWeight: 400, color: 'var(--p-surface-500)' }}>{money(r.cost)}</td><td className="r num">{money(r.cost * qty(r))}</td>
+                  <td className="r" style={{ width: 52 }}><button className="more" aria-label="Remove" onClick={() => rmRow(r.k)}><Ic i={I.trash} /></button></td>
+                </tr>
+                {o && r.serials.map((sn, i) => (
+                  <tr key={sn} className="bt-sub"><td></td><td colSpan={5} style={{ paddingLeft: 4 }}><span className="row" style={{ gap: 12 }}><span className="num" style={{ fontSize: 11, color: 'var(--p-surface-400)', width: 16, textAlign: 'right', fontWeight: 400 }}>{i + 1}</span><span className="mono" style={{ color: 'var(--app-qp-color-black)' }}>{sn}</span></span></td><td className="r"><button className="bt-x" aria-label="Remove serial" onClick={() => rmSn(r.k, sn)}>✕</button></td></tr>
+                ))}
+              </React.Fragment>); })}</tbody>
+          </table></div>}
+          <div className="lay-foot"><div className="sum"><span>Serialized <b>{ser}</b></span><span>Non-serialized <b>{non}</b></span><span>Total units <b>{ser + non}</b></span><span>Batch cost <b>{money(cost)}</b></span></div><VButton severity="primary" disabled={!(ser + non)} label={'Intake ' + (ser + non) + ' units'} /></div>
+        </div>
+      </div>
+      <ul className="fb-notes">
+        <li><b>One list, nothing hidden</b> — cashier sees the whole batch before submitting (tabs/accordion can hide half).</li>
+        <li><b>One row per SKU</b>; serialized rows expand to their serials (VDataTable expander pattern) — 20 phones stay one tidy row.</li>
+        <li><b>Newest on top + sage flash</b> gives instant scan feedback. Try “Simulate serial scan”.</li>
+        <li>Type badge keeps Serial vs Qty distinct without splitting the batch. Footer = totals + right-sized Intake button.</li>
+      </ul>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div className="fb-wrap">
+      <div className="fb-head">
+        <h1>Inventory — design feedback</h1>
+        <p>Each section compares the current screen with the proposed version built from Qpay-DS components. The red dashed outline marks the part being discussed. Proposed controls are interactive.</p>
+      </div>
+
+      <Sec n="01" title="Section tabs" where="Top-left of the page: “My inventory / SKUs” and the red “Add inventory” button">
+        <Pair
+          now={<div className="row" style={{ justifyContent: 'space-between' }}><div><div className="old-tabs callout"><button className="old-tab on"><Ic i={I.box} />My inventory</button><button className="old-tab"><Ic i={I.barcode} />SKUs</button></div><div className="tag">↑ horizontal scrollbar appears</div></div><button className="old-red"><Ic i={I.truck} />Add inventory</button></div>}
+          nowNotes={[<>Hand-built tab bar with <b>overflow-x scroll</b> — shows a scrollbar at narrower widths.</>, 'Look is already close to the DS, but it is a copy, not the component.']}
+          next={<ProposedTabs />}
+          newNotes={[<><b>VTabs + VTabList + VTab</b>. Same pill look (correction: DS tabs are pill style, not underline).</>, <>No scrollbar; <b>VButton</b> primary for Add inventory.</>]}
+        />
+      </Sec>
+
+      <Sec n="02" title="Search & view toolbar" where="Row above the table: search, red Scan button, “By serial / By SKU” dropdown">
+        <Pair
+          now={<div className="row"><div className="old-input"><Ic i={I.search} />Search SKU code or serial number</div><button className="old-red callout"><Ic i={I.scan} />Scan</button><div className="old-select callout">By serial</div></div>}
+          nowNotes={[<>Second solid red button competes with <b>Add inventory</b>.</>, <>View switch hidden inside a <b>dropdown</b> — only 2 options.</>]}
+          next={<ProposedToolbar />}
+          newNotes={[<>Scan becomes an icon <b>inside</b> the search field (scanner always listens).</>, <><b>VSelectButton</b> (segmented) — both options visible, one tap.</>]}
+        />
+      </Sec>
+
+      <Sec n="03" title="Row actions & Qty" where="Last column “Actions” and the “Qty” column of the My inventory table">
+        <Pair
+          now={<table className="tbl"><thead><tr><th>SKU</th><th>Description</th><th className="r">Qty</th><th className="r">Actions</th></tr></thead><tbody>
+            <tr><td className="mono">CRK-MOTOG5G</td><td>Cricket Moto G 5G</td><td className="r"><span className="old-qty callout">1</span></td><td className="r"><div className="old-acts callout"><span className="old-act y"><Ic i={I.bolt} /></span><span className="old-act g"><Ic i={I.cart} /></span><span className="old-act rd"><Ic i={I.trash} /></span></div></td></tr>
+            <tr><td className="mono">ACC-CHG25W</td><td>USB-C fast charger 25W</td><td className="r"><span className="old-qty">14</span></td><td className="r"><div className="old-acts"><span className="old-act g"><Ic i={I.cart} /></span><span className="old-act rd"><Ic i={I.trash} /></span></div></td></tr>
+          </tbody></table>}
+          nowNotes={[<>3 icon-only buttons; <b>Retire (trash)</b> sits right next to Add to cart.</>, <>Qty pill on every row isn’t a DS badge and adds noise.</>]}
+          next={<ProposedRows />}
+          newNotes={[<>Same-size icon pair on every row: <b>main action</b> (⚡ Activate for Cricket, 🛒 Add to cart otherwise) + <b>“⋯” VMenu</b> holding the rest (cart, trash) — click it.</>, <>Qty is a plain number; <b>VBadge</b> warn only when stock is low. SKU shown under the product name.</>]}
+        />
+      </Sec>
+
+      <Sec n="04" title="How the cart shows up" where="Today: cart icon on each row only — no indication anything is in the cart">
+        <Pair
+          now={<table className="tbl"><thead><tr><th>Description</th><th className="r">Qty</th><th className="r">Actions</th></tr></thead><tbody>
+            <tr><td>USB-C fast charger 25W</td><td className="r"><span className="old-qty">14</span></td><td className="r"><div className="old-acts"><span className="old-act g callout"><Ic i={I.cart} /></span><span className="old-act rd"><Ic i={I.trash} /></span></div></td></tr>
+            <tr><td>Samsung A15 — Black</td><td className="r"><span className="old-qty">1</span></td><td className="r"><div className="old-acts"><span className="old-act g"><Ic i={I.cart} /></span><span className="old-act rd"><Ic i={I.trash} /></span></div></td></tr>
+          </tbody></table>}
+          nowNotes={[<>After adding, the row looks <b>exactly the same</b> — only a toast confirms.</>, <>Same serial can be added again (in-cart count is hard-wired to 0).</>, 'No cart count or summary on this page.']}
+          next={<ProposedCart />}
+          newNotes={[<><b>A</b> — Cart button with <b>VBadge</b> counter in the page header.</>, <><b>B</b> — In-cart rows get a stepper (or “Added” for serials), a sage tint and an “in cart” badge. Tick rows → dark bulk bar appears.</>, <><b>C</b> — Header button opens the existing POS cart in a <b>VDrawer</b>.</>]}
+        />
+      </Sec>
+
+      <Sec n="05" title="Serialized intake" where="Add inventory → Serialized Intake panel (empty and filled)">
+        <IntakeIdeas />
+      </Sec>
+
+      <Sec n="06" title="Intake page layout" where="Add inventory → Serialized + Non-Serialized + Ready to intake cards">
+        <LayoutIdeas />
+      </Sec>
+
+      <Sec n="07" title="Intake batch — single table idea" where="Add inventory → batch list (alternative to separate Serialized / Non-serialized cards)">
+        <BatchTableIdea />
+      </Sec>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
